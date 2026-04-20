@@ -1,0 +1,33 @@
+@import "../../styles/common.wxss";
+
+.app-page {
+  padding-bottom: calc(176rpx + env(safe-area-inset-bottom));
+}
+
+.search-bar {
+  margin-top: 28rpx;
+  padding: 14rpx 22rpx;
+}
+
+.search-bar__input {
+  min-height: 72rpx;
+  font-size: 28rpx;
+  color: #7a3d11;
+}
+
+.search-bar__placeholder {
+  color: #a59d91;
+}
+
+.chip-scroll {
+  margin-top: 22rpx;
+}
+
+.top-ranked-row {
+  display: inline-flex;
+  gap: 18rpx;
+}
+
+.top-ranked-row__item {
+  width: 560rpx;
+}

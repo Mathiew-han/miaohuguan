@@ -1,0 +1,44 @@
+@import "../../../styles/common.wxss";
+
+.success-page {
+  display: flex;
+  align-items: center;
+}
+
+.success-card {
+  width: 100%;
+  padding: 36rpx 30rpx;
+  text-align: center;
+}
+
+.success-card__icon {
+  width: 92rpx;
+  height: 92rpx;
+  margin: 0 auto;
+  border-radius: 30rpx;
+  background: rgba(47, 125, 87, 0.14);
+  color: #2f7d57;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42rpx;
+  font-weight: 600;
+}
+
+.success-card__title {
+  margin-top: 24rpx;
+  font-size: 42rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.success-card__description {
+  margin-top: 18rpx;
+  color: #9b7a63;
+  line-height: 1.8;
+}
+
+.success-card__button {
+  width: 100%;
+  margin-top: 20rpx;
+}

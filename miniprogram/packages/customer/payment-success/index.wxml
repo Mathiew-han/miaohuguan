@@ -1,0 +1,11 @@
+<view class="app-page success-page">
+  <view class="success-card surface-card">
+    <view class="success-card__icon">✓</view>
+    <view class="success-card__title">订单已提交</view>
+    <view class="success-card__description">
+      支付成功后，订单会进入“待接单”。宠托师确认接单后，你可以在订单详情持续查看服务状态和后续视频凭证。
+    </view>
+    <button class="btn-primary success-card__button" hover-class="none" bindtap="goOrderDetail">查看订单详情</button>
+    <button class="btn-outline success-card__button" hover-class="none" bindtap="backHome">返回首页</button>
+  </view>
+</view>

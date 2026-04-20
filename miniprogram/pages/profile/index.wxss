@@ -1,0 +1,58 @@
+@import "../../styles/common.wxss";
+
+.app-page {
+  padding-bottom: calc(176rpx + env(safe-area-inset-bottom));
+}
+
+.profile-head {
+  padding: 28rpx;
+}
+
+.profile-head__top {
+  display: flex;
+  gap: 20rpx;
+}
+
+.profile-head__main {
+  flex: 1;
+}
+
+.profile-head__name {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.profile-head__login {
+  margin-top: 24rpx;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.quick-grid__item {
+  min-height: 160rpx;
+  padding: 22rpx;
+  display: flex;
+  align-items: flex-end;
+}
+
+.quick-grid__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+}
+
+.logout-btn {
+  width: 100%;
+}

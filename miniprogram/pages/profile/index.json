@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "role-entry-card": "/components/role-entry-card/index"
+  }
+}

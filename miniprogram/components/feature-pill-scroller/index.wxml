@@ -1,0 +1,14 @@
+<scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="feature-scroll">
+  <view class="feature-scroll__row">
+    <view
+      wx:for="{{items}}"
+      wx:key="title"
+      class="feature-pill surface-card-soft"
+      data-index="{{index}}"
+      bindtap="onTapItem"
+    >
+      <view class="feature-pill__title">{{item.title}}</view>
+      <view wx:if="{{item.badge}}" class="feature-pill__badge">{{item.badge}}</view>
+    </view>
+  </view>
+</scroll-view>

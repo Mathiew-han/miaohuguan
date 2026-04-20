@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "宠托师",
+  "usingComponents": {
+    "section-heading": "/components/section-heading/index",
+    "sitter-rank-card": "/components/sitter-rank-card/index",
+    "empty-state-panel": "/components/empty-state-panel/index"
+  }
+}

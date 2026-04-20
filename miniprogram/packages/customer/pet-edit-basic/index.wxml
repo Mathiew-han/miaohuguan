@@ -1,0 +1,27 @@
+<view class="app-page">
+  <view class="form-card surface-card">
+    <view class="page-headline">基础信息</view>
+    <view class="page-description">第一屏只保留高频字段，避免一次性压满表单。</view>
+
+    <view class="form-item">
+      <view class="form-label">宠物名字</view>
+      <input class="form-input" value="{{form.name}}" data-field="name" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">品种</view>
+      <input class="form-input" value="{{form.type}}" data-field="type" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">年龄</view>
+      <input class="form-input" value="{{form.age}}" data-field="age" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">性别</view>
+      <input class="form-input" value="{{form.gender}}" data-field="gender" bindinput="onInput" />
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="btn-primary form-submit" hover-class="none" bindtap="goNext">下一步</button>
+  </view>
+</view>

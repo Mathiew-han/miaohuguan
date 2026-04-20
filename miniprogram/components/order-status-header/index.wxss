@@ -1,0 +1,41 @@
+@import "../../styles/common.wxss";
+
+.order-header {
+  padding: 28rpx;
+  color: #fffdf8;
+}
+
+.tone-success {
+  background: linear-gradient(145deg, #2f7d57, #45695c);
+}
+
+.tone-warning {
+  background: linear-gradient(145deg, #d18b39, #b7782e);
+}
+
+.tone-info {
+  background: linear-gradient(145deg, #455667, #6b7a90);
+}
+
+.tone-danger {
+  background: linear-gradient(145deg, #b9554c, #8a3d36);
+}
+
+.order-header__pill {
+  display: inline-flex;
+  background: rgba(255, 253, 248, 0.18);
+  color: #fffdf8;
+}
+
+.order-header__title {
+  margin-top: 22rpx;
+  font-size: 38rpx;
+  font-weight: 600;
+}
+
+.order-header__subtitle {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: rgba(255, 253, 248, 0.82);
+}

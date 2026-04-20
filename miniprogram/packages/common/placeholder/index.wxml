@@ -1,0 +1,8 @@
+<view class="app-page placeholder-page">
+  <view class="placeholder-card surface-card">
+    <view class="pill">即将开放</view>
+    <view class="placeholder-card__title">{{title}}</view>
+    <view class="placeholder-card__description">{{desc}}</view>
+    <button class="btn-primary placeholder-card__button" hover-class="none" bindtap="navigateBack">稍后再看</button>
+  </view>
+</view>

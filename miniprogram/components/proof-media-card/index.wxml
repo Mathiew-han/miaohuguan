@@ -1,0 +1,18 @@
+<view class="proof-card surface-card">
+  <view wx:if="{{proof}}">
+    <view class="proof-card__video">
+      <view class="proof-card__play">▶</view>
+      <view>
+        <view class="proof-card__title">{{proof.videoTitle}}</view>
+        <view class="caption">时长 {{proof.videoDuration}}</view>
+      </view>
+    </view>
+    <view class="proof-card__gallery">
+      <view wx:for="{{proof.photos}}" wx:key="*this" class="proof-card__photo">{{item}}</view>
+    </view>
+    <view class="proof-card__note">{{proof.note}}</view>
+  </view>
+  <view wx:else class="proof-card__empty">
+    暂无服务凭证，服务结束后会在此展示视频封面和服务备注。
+  </view>
+</view>

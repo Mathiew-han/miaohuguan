@@ -1,0 +1,29 @@
+@import "../../../styles/common.wxss";
+
+.placeholder-page {
+  display: flex;
+  align-items: center;
+}
+
+.placeholder-card {
+  width: 100%;
+  padding: 36rpx 30rpx;
+}
+
+.placeholder-card__title {
+  margin-top: 22rpx;
+  font-size: 44rpx;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.placeholder-card__description {
+  margin-top: 18rpx;
+  color: #9b7a63;
+  line-height: 1.8;
+}
+
+.placeholder-card__button {
+  margin-top: 28rpx;
+}

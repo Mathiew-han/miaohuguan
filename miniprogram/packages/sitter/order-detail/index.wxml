@@ -1,0 +1,41 @@
+<view wx:if="{{detail}}" class="app-page">
+  <view class="surface-card sitter-order-card">
+    <view class="pill">待处理订单</view>
+    <view class="sitter-order-card__title">{{detail.maskedName}} · {{detail.area}}</view>
+    <view class="sitter-order-card__meta">{{detail.schedule}} · 预估收入 {{detail.incomeText}} · {{detail.distanceText}}</view>
+  </view>
+
+  <view class="section surface-card sitter-order-card">
+    <view class="section-title-main">服务要求</view>
+    <view class="sitter-order-card__desc">{{detail.requirement}}</view>
+    <view class="warning-card">
+      <view class="warning-card__title">风险提醒</view>
+      <view class="warning-card__desc">首屏不展示顾客完整隐私信息，仅在确认接单后再查看更完整的入户信息。</view>
+    </view>
+  </view>
+
+  <view wx:if="{{mode !== 'pool'}}" class="section surface-card sitter-order-card">
+    <view class="section-title-main">接单后可见信息</view>
+    <view class="detail-meta"><text>联系电话</text><text>{{detail.customerPhone}}</text></view>
+    <view class="detail-meta"><text>服务地址</text><text>{{detail.address}}</text></view>
+    <view class="detail-meta"><text>补充说明</text><text>{{detail.serviceNotes}}</text></view>
+  </view>
+
+  <view wx:else class="section surface-card sitter-order-card">
+    <view class="section-title-main">接单后可见信息</view>
+    <view class="sitter-order-card__desc">为保护顾客隐私，联系电话、详细地址和补充说明会在确认接单后再展示。</view>
+  </view>
+
+  <view class="bottom-bar action-bar">
+    <button class="btn-outline action-bar__button" hover-class="none" bindtap="rejectOrder">拒单</button>
+    <button class="btn-primary action-bar__button" hover-class="none" bindtap="acceptOrder">{{mode === 'pool' ? '确认接单' : '查看服务执行'}}</button>
+  </view>
+</view>
+
+<view wx:elif="{{accessDenied}}" class="app-page">
+  <view class="surface-card sitter-order-card">
+    <view class="page-headline">当前页面仅宠托师可访问</view>
+    <view class="page-description">开发者工具如果停留在宠托师深页，而当前本地角色不是已通过宠托师，就会只剩背景色。现在这里会给出明确提示。</view>
+    <button class="btn-primary action-bar__button" hover-class="none" bindtap="goOnboarding">前往入驻页</button>
+  </view>
+</view>

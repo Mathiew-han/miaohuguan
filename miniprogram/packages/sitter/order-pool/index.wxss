@@ -1,0 +1,25 @@
+@import "../../../styles/common.wxss";
+
+.pool-card {
+  padding: 24rpx;
+}
+
+.pool-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  align-items: center;
+  color: #7a3d11;
+  font-weight: 500;
+}
+
+.pool-card__meta {
+  margin-top: 12rpx;
+  color: #9b7a63;
+}
+
+.pool-card__desc {
+  margin-top: 12rpx;
+  line-height: 1.7;
+  color: #514942;
+}

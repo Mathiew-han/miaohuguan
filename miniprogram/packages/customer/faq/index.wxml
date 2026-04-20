@@ -1,0 +1,13 @@
+<view class="app-page">
+  <view>
+    <view class="page-headline">常见问题</view>
+    <view class="page-description">把高频解释集中处理，减少用户在下单前的心理成本。</view>
+  </view>
+
+  <view class="section list-column">
+    <view wx:for="{{items}}" wx:key="q" class="faq-card surface-card">
+      <view class="faq-card__q">{{item.q}}</view>
+      <view class="faq-card__a">{{item.a}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "宠托师工作台",
+  "usingComponents": {
+    "approval-status-panel": "/components/approval-status-panel/index"
+  }
+}

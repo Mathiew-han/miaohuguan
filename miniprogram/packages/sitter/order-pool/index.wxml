@@ -1,0 +1,17 @@
+<view class="app-page">
+  <view>
+    <view class="page-headline">订单池</view>
+    <view class="page-description">卡片首屏只展示脱敏姓名、区域、时间、预估收入和距离，不直接暴露完整隐私信息。</view>
+  </view>
+
+  <view class="section list-column">
+    <view wx:for="{{orders}}" wx:key="id" class="pool-card surface-card" data-id="{{item.id}}" bindtap="openDetail">
+      <view class="pool-card__head">
+        <view>{{item.maskedName}} · {{item.area}}</view>
+        <view class="pill">{{item.incomeText}}</view>
+      </view>
+      <view class="pool-card__meta">{{item.schedule}} · {{item.distanceText}}</view>
+      <view class="pool-card__desc">{{item.requirement}}</view>
+    </view>
+  </view>
+</view>

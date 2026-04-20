@@ -1,0 +1,6 @@
+<view class="metric-ribbon surface-card">
+  <view wx:for="{{metrics}}" wx:key="label" class="metric-ribbon__item">
+    <view class="metric-ribbon__value mono">{{item.value}}</view>
+    <view class="metric-ribbon__label">{{item.label}}</view>
+  </view>
+</view>

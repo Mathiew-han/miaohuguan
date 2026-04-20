@@ -1,0 +1,18 @@
+<view class="rank-card surface-card" bindtap="onTapCard">
+  <view class="rank-card__rank">{{rank}}</view>
+  <view class="avatar-badge rank-card__avatar">{{sitter.initials}}</view>
+  <view class="rank-card__main">
+    <view class="rank-card__title-row">
+      <view class="rank-card__name">{{sitter.name}}</view>
+      <view class="caption">{{sitter.distanceText}}</view>
+    </view>
+    <view class="meta-row">
+      <view class="pill">⭐ {{sitter.ratingText}}</view>
+      <view class="caption">{{sitter.serviceCountText}}</view>
+    </view>
+    <view wx:if="{{!compact}}" class="rank-card__intro">{{sitter.intro}}</view>
+    <view class="tag-list">
+      <view wx:for="{{sitter.tags}}" wx:key="*this" class="tag">{{item}}</view>
+    </view>
+  </view>
+</view>

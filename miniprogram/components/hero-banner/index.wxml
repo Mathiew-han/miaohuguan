@@ -1,0 +1,8 @@
+<view class="hero surface-card">
+  <view class="hero__ornament hero__ornament--top"></view>
+  <view class="hero__ornament hero__ornament--bottom"></view>
+  <view class="pill pill-dark hero__eyebrow">{{eyebrow}}</view>
+  <view class="hero__title">{{title}}</view>
+  <view class="hero__subtitle">{{subtitle}}</view>
+  <button class="btn-primary hero__cta" hover-class="none" bindtap="onTapCta">{{ctaText}}</button>
+</view>

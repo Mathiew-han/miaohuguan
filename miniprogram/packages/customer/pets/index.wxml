@@ -1,0 +1,27 @@
+<view class="app-page">
+  <view>
+    <view class="page-headline">宠物档案</view>
+    <view class="page-description">用卡片而不是传统长表单展示宠物信息，降低浏览和编辑压力。</view>
+  </view>
+
+  <view wx:if="{{pets.length}}" class="section list-column">
+    <pet-profile-card
+      wx:for="{{pets}}"
+      wx:key="id"
+      pet="{{item}}"
+      action-text="编辑"
+      bindtapaction="editPet"
+    ></pet-profile-card>
+  </view>
+
+  <empty-state-panel
+    wx:else
+    icon="宠"
+    title="还没有宠物档案"
+    description="添加宠物后，下单页可以直接选择，不需要重复填写基础信息。"
+  ></empty-state-panel>
+
+  <view class="bottom-bar">
+    <button class="btn-primary pets-btn" hover-class="none" bindtap="addPet">新增宠物</button>
+  </view>
+</view>

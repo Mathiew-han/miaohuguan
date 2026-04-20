@@ -1,0 +1,13 @@
+<view class="app-page">
+  <view>
+    <view class="page-headline">账号安全</view>
+    <view class="page-description">保留手机号换绑和注销入口，不再展示传统“修改密码”文案。</view>
+  </view>
+
+  <view class="section list-column">
+    <view wx:for="{{items}}" wx:key="title" class="setting-card surface-card" bindtap="showTip">
+      <view class="setting-card__title">{{item.title}}</view>
+      <view class="setting-card__desc">{{item.desc}}</view>
+    </view>
+  </view>
+</view>

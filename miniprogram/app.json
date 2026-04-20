@@ -1,0 +1,87 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/sitters/index",
+    "pages/community/index",
+    "pages/orders/index",
+    "pages/profile/index",
+    "pages/auth/login/index"
+  ],
+  "subPackages": [
+    {
+      "root": "packages/customer",
+      "pages": [
+        "sitter-detail/index",
+        "booking/index",
+        "payment-success/index",
+        "order-detail/index",
+        "pets/index",
+        "pet-edit-basic/index",
+        "pet-edit-extra/index",
+        "addresses/index",
+        "settings/index",
+        "faq/index"
+      ]
+    },
+    {
+      "root": "packages/common",
+      "pages": [
+        "placeholder/index"
+      ]
+    },
+    {
+      "root": "packages/sitter",
+      "pages": [
+        "onboarding/index",
+        "workbench/index",
+        "order-pool/index",
+        "order-detail/index",
+        "service/index",
+        "proof/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTitleText": "上门喂猫",
+    "navigationBarBackgroundColor": "#FFF3E8",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF3E8",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9B7A63",
+    "selectedColor": "#F08A24",
+    "backgroundColor": "#FFF8F1",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "custom-tab-bar/icons/home.png",
+        "selectedIconPath": "custom-tab-bar/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/sitters/index",
+        "text": "宠托师",
+        "iconPath": "custom-tab-bar/icons/sitter.png",
+        "selectedIconPath": "custom-tab-bar/icons/sitter-active.png"
+      },
+      {
+        "pagePath": "pages/community/index",
+        "text": "社区",
+        "iconPath": "custom-tab-bar/icons/community.png",
+        "selectedIconPath": "custom-tab-bar/icons/community-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "custom-tab-bar/icons/profile.png",
+        "selectedIconPath": "custom-tab-bar/icons/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

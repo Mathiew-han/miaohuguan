@@ -1,0 +1,35 @@
+<view wx:if="{{detail}}" class="app-page">
+  <view class="surface-card service-card">
+    <view class="pill">{{started ? '服务进行中' : '待开始服务'}}</view>
+    <view class="service-card__title">{{detail.maskedName}} · {{detail.area}}</view>
+    <view class="service-card__desc">{{detail.schedule}} · {{detail.address}}</view>
+  </view>
+
+  <view class="section surface-card service-card">
+    <view class="section-title-main">服务执行清单</view>
+    <view class="service-list">
+      <view wx:for="{{checks}}" wx:key="label" class="service-list__item">
+        <view class="service-list__badge {{item.done ? 'done' : ''}}">{{item.done ? '✓' : '·'}}</view>
+        <view>{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section surface-card service-card">
+    <view class="section-title-main">服务提示</view>
+    <view class="service-card__desc">关键动作只保留“开始服务”和“上传凭证并结束服务”，避免执行期出现多余干扰。</view>
+  </view>
+
+  <view class="bottom-bar action-bar">
+    <button class="btn-outline action-bar__button" hover-class="none" bindtap="startService">{{started ? '已开始服务' : '开始服务'}}</button>
+    <button class="btn-primary action-bar__button" hover-class="none" bindtap="uploadProof">上传凭证并结束服务</button>
+  </view>
+</view>
+
+<view wx:elif="{{accessDenied}}" class="app-page">
+  <view class="surface-card service-card">
+    <view class="page-headline">当前页面仅宠托师可访问</view>
+    <view class="page-description">如果开发者工具恢复到了服务执行页，而本地角色不是 `sitter_active`，页面主体会被拦住。这里改成了可见提示。</view>
+    <button class="btn-primary action-bar__button" hover-class="none" bindtap="goOnboarding">前往入驻页</button>
+  </view>
+</view>

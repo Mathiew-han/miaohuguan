@@ -1,0 +1,26 @@
+@import "../../styles/common.wxss";
+
+.price-card {
+  padding: 28rpx;
+}
+
+.price-card__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #7a3d11;
+  margin-bottom: 18rpx;
+}
+
+.price-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14rpx 0;
+  color: #403933;
+}
+
+.price-card__row--strong {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}

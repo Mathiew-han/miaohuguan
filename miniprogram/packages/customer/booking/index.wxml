@@ -1,0 +1,99 @@
+<view wx:if="{{sitter}}" class="app-page">
+  <view class="booking-section surface-card">
+    <view class="booking-section__step">01 选择宠物</view>
+    <view class="list-column">
+      <view
+        wx:for="{{pets}}"
+        wx:key="id"
+        class="select-card {{selectedPetId === item.id ? 'selected' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="selectPet"
+      >
+        <pet-profile-card pet="{{item}}" action-text="查看"></pet-profile-card>
+      </view>
+    </view>
+    <button class="btn-outline booking-inline-btn" hover-class="none" bindtap="goPetEdit">新增宠物档案</button>
+  </view>
+
+  <view class="booking-section surface-card">
+    <view class="booking-section__step">02 选择服务地址</view>
+    <view class="list-column">
+      <view
+        wx:for="{{addresses}}"
+        wx:key="id"
+        class="select-card address-card {{selectedAddressId === item.id ? 'selected' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="selectAddress"
+      >
+        <view class="address-card__head">
+          <view>{{item.title}}</view>
+          <view wx:if="{{item.isDefault}}" class="pill">默认地址</view>
+        </view>
+        <view class="caption">{{item.contact}}</view>
+        <view class="address-card__detail">{{item.detail}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="booking-section surface-card">
+    <view class="booking-section__step">03 选择服务时间</view>
+    <view wx:for="{{timeGroups}}" wx:for-item="group" wx:key="label" class="time-group">
+      <view class="time-group__label">{{group.label}}</view>
+      <view class="time-slot-grid">
+        <view
+          wx:for="{{group.slots}}"
+          wx:for-item="slot"
+          wx:key="label"
+          class="time-slot {{selectedTime === (group.label + ' ' + slot.label) ? 'selected' : ''}} {{slot.disabled ? 'disabled' : ''}}"
+          data-group="{{group.label}}"
+          data-slot="{{slot.label}}"
+          data-disabled="{{slot.disabled ? 1 : 0}}"
+          bindtap="selectTime"
+        >
+          {{slot.label}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="booking-section surface-card">
+    <view class="booking-section__step">04 确认宠托师</view>
+    <view class="booking-sitter">
+      <view class="avatar-badge">{{sitter.initials}}</view>
+      <view class="booking-sitter__main">
+        <view class="booking-sitter__name">{{sitter.name}}</view>
+        <view class="meta-row">
+          <view class="pill">⭐ {{sitter.ratingText}}</view>
+          <view class="caption">{{sitter.distanceText}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="booking-section surface-card">
+    <view class="booking-section__step">05 备注需求</view>
+    <textarea
+      class="booking-textarea"
+      placeholder="例如进门方式、喂食顺序、是否需要陪玩、药物说明等"
+      placeholder-class="booking-placeholder"
+      maxlength="200"
+      bindinput="onNotesInput"
+    ></textarea>
+  </view>
+
+  <view class="section">
+    <price-breakdown-card items="{{priceItems}}" total-text="{{totalText}}"></price-breakdown-card>
+  </view>
+
+  <view class="booking-section surface-card">
+    <view class="booking-section__step">服务须知</view>
+    <view class="caption" bindtap="toggleNotice">{{noticeExpanded ? '收起说明' : '展开说明'}}</view>
+    <view wx:if="{{noticeExpanded}}" class="booking-notice">
+      下单后先支付，支付成功进入待接单。宠托师完成服务后需上传视频凭证，用户可在订单详情查看服务留痕。
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="btn-primary booking-submit" hover-class="none" bindtap="submitBooking">提交并支付</button>
+  </view>
+</view>

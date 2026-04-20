@@ -1,0 +1,32 @@
+@import "../../../styles/common.wxss";
+
+.address-card {
+  padding: 24rpx;
+}
+
+.address-card.default {
+  background: linear-gradient(145deg, rgba(255, 248, 241, 0.62), rgba(255, 220, 186, 0.36));
+}
+
+.address-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  align-items: center;
+}
+
+.address-card__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.address-card__detail {
+  margin-top: 12rpx;
+  color: #514942;
+  line-height: 1.7;
+}
+
+.address-btn {
+  width: 100%;
+}

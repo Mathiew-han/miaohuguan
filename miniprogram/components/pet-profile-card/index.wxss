@@ -1,0 +1,35 @@
+@import "../../styles/common.wxss";
+
+.pet-card {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx;
+}
+
+.pet-card__main {
+  flex: 1;
+}
+
+.pet-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.pet-card__name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.pet-card__action {
+  font-size: 24rpx;
+  color: #b96018;
+}
+
+.pet-card__text {
+  margin-top: 16rpx;
+  color: #6d665b;
+  line-height: 1.6;
+}

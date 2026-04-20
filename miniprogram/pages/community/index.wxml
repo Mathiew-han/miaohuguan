@@ -1,0 +1,73 @@
+<view class="app-page">
+  <view class="community-hero surface-card">
+    <view class="pill pill-dark">养宠交流 · 知识沉淀</view>
+    <view class="community-hero__title">社区</view>
+    <view class="community-hero__desc">
+      把真实喂养经验、服务知识和问答交流放在一个更轻、更透的 Glassmorphism 视觉里，保持内容区友好但不过度喧闹。
+    </view>
+  </view>
+
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="section">
+    <view class="chip-row">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="chip {{activeTab === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTabTap"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{activeTab === 'feeds'}}" class="section">
+    <section-heading title="精选动态" subtitle="真实经验优先，避免社区信息流过于噪杂"></section-heading>
+    <view class="list-column">
+      <view wx:for="{{feeds}}" wx:key="title" class="community-card surface-card">
+        <view class="community-card__head">
+          <view>
+            <view class="community-card__author">{{item.author}}</view>
+            <view class="caption">{{item.role}}</view>
+          </view>
+          <view class="pill">{{item.stats}}</view>
+        </view>
+        <view class="community-card__title">{{item.title}}</view>
+        <view class="community-card__content">{{item.content}}</view>
+        <view class="tag-list">
+          <view wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'knowledge'}}" class="section">
+    <section-heading title="养宠知识" subtitle="内容卡片必须标注来源，正式版可接外部链接"></section-heading>
+    <view class="list-column">
+      <view wx:for="{{knowledge}}" wx:key="title" class="community-card surface-card">
+        <view class="community-card__title">{{item.title}}</view>
+        <view class="community-card__content">{{item.summary}}</view>
+        <view class="community-card__source">{{item.source}}</view>
+        <button class="btn-outline community-card__button" hover-class="none" bindtap="onOpenSource">查看来源</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'qa'}}" class="section">
+    <role-entry-card
+      title="发布你的问题"
+      subtitle="演示版先保留提问入口和氛围样式，正式版可扩展匿名提问、回答和最佳答案。"
+      action-text="去提问"
+      tone="light"
+      bindtapcard="onPostQuestion"
+    ></role-entry-card>
+
+    <view class="section list-column">
+      <view wx:for="{{questions}}" wx:key="title" class="community-card surface-card">
+        <view class="community-card__title">{{item.title}}</view>
+        <view class="community-card__content">{{item.detail}}</view>
+        <view class="caption">{{item.replies}} 条回答</view>
+      </view>
+    </view>
+  </view>
+</view>

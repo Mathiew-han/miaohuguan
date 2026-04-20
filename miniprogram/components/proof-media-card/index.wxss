@@ -1,0 +1,52 @@
+@import "../../styles/common.wxss";
+
+.proof-card {
+  padding: 28rpx;
+}
+
+.proof-card__video {
+  padding: 24rpx;
+  border-radius: 24rpx;
+  display: flex;
+  gap: 18rpx;
+  align-items: center;
+  background: linear-gradient(145deg, #223933, #52655e);
+  color: #fffdf8;
+}
+
+.proof-card__play {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 253, 248, 0.16);
+}
+
+.proof-card__title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.proof-card__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.proof-card__photo {
+  min-height: 120rpx;
+  padding: 18rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 214, 173, 0.28);
+  color: #6a5b44;
+}
+
+.proof-card__note,
+.proof-card__empty {
+  margin-top: 20rpx;
+  line-height: 1.7;
+  color: #6d665b;
+}

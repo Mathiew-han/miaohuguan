@@ -1,0 +1,8 @@
+<view class="approval-panel surface-card status-{{status}}">
+  <view class="approval-panel__eyebrow">{{status === 'approved' ? '已通过' : '审核中'}}</view>
+  <view class="approval-panel__title">{{title}}</view>
+  <view class="approval-panel__description">{{description}}</view>
+  <button wx:if="{{nextActionText}}" class="btn-primary approval-panel__button" hover-class="none" bindtap="onTapAction">
+    {{nextActionText}}
+  </button>
+</view>

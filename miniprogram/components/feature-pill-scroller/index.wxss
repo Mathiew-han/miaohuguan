@@ -1,0 +1,34 @@
+@import "../../styles/common.wxss";
+
+.feature-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.feature-scroll__row {
+  display: inline-flex;
+  gap: 18rpx;
+}
+
+.feature-pill {
+  min-width: 174rpx;
+  padding: 22rpx 22rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.feature-pill__title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #7a3d11;
+}
+
+.feature-pill__badge {
+  align-self: flex-start;
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  color: #98531d;
+  background: rgba(255, 214, 173, 0.34);
+}

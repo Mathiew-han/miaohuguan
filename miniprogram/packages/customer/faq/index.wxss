@@ -1,0 +1,18 @@
+@import "../../../styles/common.wxss";
+
+.faq-card {
+  padding: 26rpx;
+}
+
+.faq-card__q {
+  font-size: 30rpx;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.faq-card__a {
+  margin-top: 14rpx;
+  line-height: 1.8;
+  color: #6d665b;
+}

@@ -1,0 +1,27 @@
+@import "../../../styles/common.wxss";
+
+.form-card {
+  padding: 30rpx 28rpx;
+}
+
+.form-item + .form-item {
+  margin-top: 20rpx;
+}
+
+.form-label {
+  margin-bottom: 10rpx;
+  font-size: 26rpx;
+  color: #6d665b;
+}
+
+.form-input {
+  min-height: 88rpx;
+  padding: 0 22rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 233, 210, 0.34);
+  color: #7a3d11;
+}
+
+.form-submit {
+  width: 100%;
+}

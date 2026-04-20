@@ -1,0 +1,53 @@
+<view wx:if="{{detail}}" class="app-page">
+  <order-status-header
+    status="{{detail.status}}"
+    status-code="{{detail.statusCode}}"
+    title="{{detail.serviceName}} · {{detail.status}}"
+    subtitle="{{detail.schedule}} · {{detail.addressSummary}}"
+  ></order-status-header>
+
+  <view class="section detail-card surface-card">
+    <view class="section-title-main">服务时间与地点</view>
+    <view class="detail-line">{{detail.schedule}}</view>
+    <view class="detail-line">{{detail.addressSummary}}</view>
+  </view>
+
+  <view class="section detail-card surface-card">
+    <view class="section-title-main">宠托师信息</view>
+    <view class="detail-sitter">
+      <view class="avatar-badge">{{detail.sitter.initials}}</view>
+      <view>
+        <view class="detail-sitter__name">{{detail.sitter.name}}</view>
+        <view class="caption">⭐ {{detail.sitter.ratingText}} · {{detail.sitter.distanceText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section detail-card surface-card">
+    <view class="section-title-main">宠物信息</view>
+    <view class="list-column">
+      <pet-profile-card wx:for="{{detail.pets}}" wx:key="id" pet="{{item}}" action-text="查看"></pet-profile-card>
+    </view>
+  </view>
+
+  <view class="section">
+    <proof-media-card proof="{{detail.proof}}"></proof-media-card>
+  </view>
+
+  <view class="section">
+    <price-breakdown-card items="{{detail.priceBreakdown}}" total-text="{{detail.amountText}}"></price-breakdown-card>
+  </view>
+
+  <view class="section detail-card surface-card">
+    <view class="section-title-main">订单信息</view>
+    <view class="detail-meta"><text>订单号</text><text>{{detail.id}}</text></view>
+    <view class="detail-meta"><text>创建时间</text><text>{{detail.createdAt}}</text></view>
+    <view class="detail-meta"><text>更新时间</text><text>{{detail.updatedAt}}</text></view>
+    <view class="detail-notes">{{detail.notes}}</view>
+  </view>
+
+  <view class="bottom-bar action-bar">
+    <button class="btn-outline action-bar__button" hover-class="none">联系平台</button>
+    <button class="btn-primary action-bar__button" hover-class="none" bindtap="handlePrimary">{{primaryAction}}</button>
+  </view>
+</view>

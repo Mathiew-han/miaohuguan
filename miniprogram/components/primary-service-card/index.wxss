@@ -1,0 +1,52 @@
+@import "../../styles/common.wxss";
+
+.service-card {
+  padding: 30rpx;
+  background:
+    linear-gradient(145deg, rgba(255, 248, 241, 0.56) 0%, rgba(255, 224, 193, 0.28) 100%),
+    rgba(255, 250, 246, 0.42);
+}
+
+.service-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.service-card__schedule {
+  font-size: 24rpx;
+  color: #b06e3d;
+}
+
+.service-card__title {
+  margin-top: 20rpx;
+  font-size: 40rpx;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.service-card__description {
+  margin-top: 16rpx;
+  color: #9b7a63;
+  line-height: 1.7;
+}
+
+.service-card__footer {
+  margin-top: 28rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24rpx;
+}
+
+.service-card__price {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.service-card__button {
+  width: 220rpx;
+}

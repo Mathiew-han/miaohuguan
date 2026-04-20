@@ -1,0 +1,18 @@
+<view class="sku-card surface-card">
+  <view class="sku-card__head">
+    <view class="sku-card__title">{{service.title}}</view>
+    <view class="sku-card__badge {{service.available ? 'active' : ''}}">{{service.badge}}</view>
+  </view>
+  <view class="sku-card__description">{{service.description}}</view>
+  <view class="sku-card__footer">
+    <view class="sku-card__price">{{service.priceText}}</view>
+    <button
+      class="{{service.available ? 'btn-primary' : 'btn-secondary'}} sku-card__button"
+      hover-class="none"
+      bindtap="onTapAction"
+      disabled="{{!service.available}}"
+    >
+      {{service.available ? '立即下单' : '敬请期待'}}
+    </button>
+  </view>
+</view>

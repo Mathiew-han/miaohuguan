@@ -1,0 +1,79 @@
+@import "../../../styles/common.wxss";
+
+.login-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(240, 138, 36, 0.24), transparent 32%),
+    linear-gradient(180deg, #fff8f1 0%, #fff3e8 100%);
+}
+
+.login-top {
+  min-height: 420rpx;
+  padding: 36rpx 14rpx 0;
+  color: #7a3d11;
+}
+
+.login-top__pill {
+  display: inline-flex;
+}
+
+.login-top__title {
+  margin-top: 28rpx;
+  font-size: 54rpx;
+  line-height: 1.18;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.login-top__subtitle {
+  margin-top: 24rpx;
+  font-size: 26rpx;
+  line-height: 1.75;
+  color: #9b7a63;
+}
+
+.login-panel {
+  margin-top: -24rpx;
+  padding: 32rpx 28rpx 34rpx;
+}
+
+.login-panel__button {
+  width: 100%;
+}
+
+.login-agree {
+  display: flex;
+  gap: 14rpx;
+  align-items: center;
+  margin-top: 28rpx;
+}
+
+.login-agree__check {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 10rpx;
+  border: 1rpx solid rgba(240, 138, 36, 0.22);
+  color: #fff8f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+}
+
+.login-agree__check.active {
+  background: linear-gradient(135deg, #f08a24, #df6b17);
+}
+
+.login-links {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 22rpx;
+}
+
+.login-links__item {
+  color: #8b4818;
+  font-size: 24rpx;
+}

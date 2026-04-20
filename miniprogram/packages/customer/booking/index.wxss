@@ -1,0 +1,111 @@
+@import "../../../styles/common.wxss";
+
+.booking-section {
+  padding: 28rpx;
+  margin-top: 24rpx;
+}
+
+.booking-section__step {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #7a3d11;
+  margin-bottom: 18rpx;
+}
+
+.select-card.selected {
+  border-radius: 32rpx;
+  box-shadow: 0 0 0 2rpx rgba(240, 138, 36, 0.18);
+}
+
+.booking-inline-btn {
+  margin-top: 18rpx;
+}
+
+.address-card {
+  padding: 24rpx;
+}
+
+.address-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  align-items: center;
+}
+
+.address-card__detail {
+  margin-top: 12rpx;
+  line-height: 1.7;
+  color: #514942;
+}
+
+.time-group + .time-group {
+  margin-top: 20rpx;
+}
+
+.time-group__label {
+  margin-bottom: 12rpx;
+  font-size: 28rpx;
+  color: #7a3d11;
+  font-weight: 500;
+}
+
+.time-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.time-slot {
+  padding: 22rpx 18rpx;
+  border-radius: 24rpx;
+  text-align: center;
+  background: rgba(255, 233, 210, 0.36);
+  color: #7a3d11;
+}
+
+.time-slot.selected {
+  background: linear-gradient(135deg, #f08a24, #ffb15d);
+  color: #fff8f1;
+}
+
+.time-slot.disabled {
+  color: #b8b0a4;
+  background: rgba(255, 233, 210, 0.18);
+}
+
+.booking-sitter {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+}
+
+.booking-sitter__main {
+  flex: 1;
+}
+
+.booking-sitter__name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.booking-textarea {
+  width: 100%;
+  min-height: 180rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.booking-placeholder {
+  color: #a59d91;
+}
+
+.booking-notice {
+  margin-top: 18rpx;
+  line-height: 1.8;
+  color: #6d665b;
+}
+
+.booking-submit {
+  width: 100%;
+}

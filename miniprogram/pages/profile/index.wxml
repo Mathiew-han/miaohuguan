@@ -1,0 +1,79 @@
+<view class="app-page">
+  <view wx:if="{{user}}" class="profile-head surface-card">
+    <view class="profile-head__top">
+      <view class="avatar-badge">{{user.initials}}</view>
+      <view class="profile-head__main">
+        <view class="profile-head__name">{{user.name}}</view>
+        <view class="caption">{{user.maskedPhone}}</view>
+        <view class="caption">{{user.defaultAddress}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="profile-head surface-card">
+    <view class="page-headline">尚未登录</view>
+    <view class="page-description">登录后可查看订单、宠物档案和角色化工作台。</view>
+    <button class="btn-primary profile-head__login" hover-class="none" bindtap="goLogin">去登录</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <view class="section-title-main">角色预览</view>
+      <view class="section-title-sub">演示同一小程序内的角色切换</view>
+    </view>
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="chip-row">
+        <view
+          wx:for="{{roleOptions}}"
+          wx:key="key"
+          class="chip {{role === item.key ? 'active' : ''}}"
+          data-role="{{item.key}}"
+          bindtap="onSelectRole"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section">
+    <role-entry-card
+      title="{{role === 'sitter_active' ? '进入宠托师工作台' : '宠托师入驻与进度'}}"
+      subtitle="{{role === 'sitter_active' ? '接单、开始服务、上传凭证都从这里进入。' : '审核中的账号仅可查看进度，审核通过后开放完整工作台。'}}"
+      action-text="{{role === 'sitter_active' ? '进入' : '查看'}}"
+      bindtapcard="openWorkbench"
+    ></role-entry-card>
+  </view>
+
+  <view wx:if="{{user}}" class="section">
+    <view class="section-title">
+      <view class="section-title-main">高频功能</view>
+    </view>
+    <view class="quick-grid">
+      <view
+        wx:for="{{quickActions}}"
+        wx:key="title"
+        class="quick-grid__item surface-card"
+        data-path="{{item.path}}"
+        data-tab="{{item.tab ? 1 : 0}}"
+        bindtap="onQuickTap"
+      >
+        <view class="quick-grid__title">{{item.title}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{user}}" class="section list-column">
+    <view
+      wx:for="{{settings}}"
+      wx:key="title"
+      class="setting-item surface-card"
+      data-path="{{item.path}}"
+      bindtap="onQuickTap"
+    >
+      <view>{{item.title}}</view>
+      <view class="caption">进入</view>
+    </view>
+    <button class="btn-outline logout-btn" hover-class="none" bindtap="logout">退出登录</button>
+  </view>
+</view>

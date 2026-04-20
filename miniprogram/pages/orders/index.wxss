@@ -1,0 +1,57 @@
+@import "../../styles/common.wxss";
+
+.chip-scroll {
+  margin-top: 24rpx;
+}
+
+.order-card {
+  padding: 26rpx;
+}
+
+.order-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.order-card__service {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.order-card__sitter {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  color: #403933;
+}
+
+.order-card__text {
+  margin-top: 10rpx;
+  color: #9b7a63;
+  line-height: 1.6;
+}
+
+.order-card__footer {
+  margin-top: 22rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20rpx;
+}
+
+.order-card__price {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.order-card__actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.order-card__button {
+  min-width: 168rpx;
+}

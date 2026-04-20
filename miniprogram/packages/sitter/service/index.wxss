@@ -1,0 +1,55 @@
+@import "../../../styles/common.wxss";
+
+.service-card {
+  padding: 28rpx;
+}
+
+.service-card__title {
+  margin-top: 18rpx;
+  font-size: 38rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.service-card__desc {
+  margin-top: 12rpx;
+  line-height: 1.7;
+  color: #6d665b;
+}
+
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.service-list__item {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+  color: #514942;
+}
+
+.service-list__badge {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 233, 210, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-list__badge.done {
+  background: rgba(47, 125, 87, 0.16);
+  color: #2f7d57;
+}
+
+.action-bar {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-bar__button {
+  flex: 1;
+}

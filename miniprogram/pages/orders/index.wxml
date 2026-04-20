@@ -1,0 +1,57 @@
+<view class="app-page">
+  <view>
+    <view class="page-headline">订单与服务进度</view>
+    <view class="page-description">不同状态只保留最关键的主动作，避免操作过多造成判断负担。</view>
+  </view>
+
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chip-scroll">
+    <view class="chip-row">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="chip {{activeTab === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTabTap"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="section">
+    <view wx:if="{{orders.length}}" class="list-column">
+      <view wx:for="{{orders}}" wx:key="id" class="order-card surface-card">
+        <view class="order-card__head">
+          <view class="order-card__service">{{item.serviceName}}</view>
+          <view class="pill">{{item.status}}</view>
+        </view>
+        <view class="order-card__sitter">{{item.sitterName}}</view>
+        <view class="order-card__text">{{item.schedule}}</view>
+        <view class="order-card__text">{{item.addressSummary}}</view>
+        <view class="order-card__footer">
+          <view class="order-card__price">{{item.amountText}}</view>
+          <view class="order-card__actions">
+            <button class="btn-outline order-card__button" hover-class="none" data-id="{{item.id}}" bindtap="openDetail">查看详情</button>
+            <button
+              class="btn-primary order-card__button"
+              hover-class="none"
+              data-id="{{item.id}}"
+              data-status="{{item.status}}"
+              bindtap="onPrimaryTap"
+            >
+              {{item.primaryAction}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+    <empty-state-panel
+      wx:else
+      icon="单"
+      title="当前状态下没有订单"
+      description="订单支付、接单或评价完成后，会在这里按状态聚合展示。"
+      action-text="去首页看看"
+      bindtapaction="onGoHome"
+    ></empty-state-panel>
+  </view>
+</view>

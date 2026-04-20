@@ -1,0 +1,7 @@
+<view class="section-title">
+  <view>
+    <view class="section-title-main">{{title}}</view>
+    <view wx:if="{{subtitle}}" class="section-title-sub">{{subtitle}}</view>
+  </view>
+  <view wx:if="{{actionText}}" class="heading-action" bindtap="onTapAction">{{actionText}}</view>
+</view>

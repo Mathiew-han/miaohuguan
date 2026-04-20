@@ -1,0 +1,67 @@
+@import "../../styles/common.wxss";
+
+.app-page {
+  padding-bottom: calc(176rpx + env(safe-area-inset-bottom));
+}
+
+.community-hero {
+  padding: 32rpx 30rpx;
+  background:
+    linear-gradient(145deg, rgba(255, 214, 173, 0.38), rgba(255, 247, 240, 0.28)),
+    rgba(255, 250, 246, 0.46);
+}
+
+.community-hero__title {
+  margin-top: 22rpx;
+  font-size: 54rpx;
+  line-height: 1.18;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.community-hero__desc {
+  margin-top: 18rpx;
+  color: #9b7a63;
+  line-height: 1.8;
+}
+
+.community-card {
+  padding: 26rpx;
+}
+
+.community-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  align-items: flex-start;
+}
+
+.community-card__author {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.community-card__title {
+  margin-top: 18rpx;
+  font-size: 34rpx;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.community-card__content {
+  margin-top: 14rpx;
+  color: #744d31;
+  line-height: 1.8;
+}
+
+.community-card__source {
+  margin-top: 16rpx;
+  color: #b06e3d;
+  line-height: 1.7;
+}
+
+.community-card__button {
+  margin-top: 20rpx;
+}

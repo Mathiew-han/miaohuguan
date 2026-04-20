@@ -1,0 +1,68 @@
+@import "../../../styles/common.wxss";
+
+.proof-card {
+  padding: 28rpx;
+}
+
+.proof-note {
+  margin-top: 18rpx;
+  display: inline-flex;
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 214, 173, 0.34);
+  color: #6a5b44;
+  font-size: 22rpx;
+}
+
+.upload-box {
+  margin-top: 18rpx;
+  min-height: 180rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 233, 210, 0.34);
+}
+
+.upload-box__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.photo-grid {
+  margin-top: 18rpx;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.photo-grid__item {
+  min-height: 150rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 214, 173, 0.28);
+  color: #6a5b44;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx;
+  text-align: center;
+}
+
+.photo-grid__item--add {
+  background: rgba(255, 233, 210, 0.34);
+  color: #7a3d11;
+  font-size: 48rpx;
+}
+
+.proof-textarea {
+  width: 100%;
+  min-height: 180rpx;
+  margin-top: 18rpx;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 233, 210, 0.32);
+  line-height: 1.7;
+}
+
+.proof-submit {
+  width: 100%;
+}

@@ -1,0 +1,23 @@
+@import "../../../styles/common.wxss";
+
+.onboarding-card {
+  margin-top: 28rpx;
+  padding: 30rpx 28rpx;
+}
+
+.onboarding-card__title {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.onboarding-card__desc {
+  margin-top: 16rpx;
+  line-height: 1.8;
+  color: #6d665b;
+}
+
+.onboarding-card__button {
+  width: 100%;
+  margin-top: 26rpx;
+}

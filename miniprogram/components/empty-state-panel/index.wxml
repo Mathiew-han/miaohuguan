@@ -1,0 +1,8 @@
+<view class="empty-panel surface-card">
+  <view class="empty-panel__icon">{{icon}}</view>
+  <view class="empty-panel__title">{{title}}</view>
+  <view class="empty-panel__description">{{description}}</view>
+  <button wx:if="{{actionText}}" class="btn-outline empty-panel__button" hover-class="none" bindtap="onTapAction">
+    {{actionText}}
+  </button>
+</view>

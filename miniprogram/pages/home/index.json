@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "首页",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "section-heading": "/components/section-heading/index",
+    "feature-pill-scroller": "/components/feature-pill-scroller/index",
+    "metric-ribbon": "/components/metric-ribbon/index",
+    "sitter-featured-card": "/components/sitter-featured-card/index",
+    "service-sku-card": "/components/service-sku-card/index"
+  }
+}

@@ -1,0 +1,40 @@
+<view wx:if="{{detail}}" class="app-page">
+  <view class="surface-card proof-card">
+    <view class="page-headline">服务凭证</view>
+    <view class="page-description">默认引导上传 1 个视频，可附带最多 3 张图片和文字备注。页面文案明确说明“仅用于服务存证”。</view>
+    <view class="proof-note">仅用于服务存证</view>
+  </view>
+
+  <view class="section surface-card proof-card">
+    <view class="section-title-main">视频凭证</view>
+    <view class="upload-box" bindtap="chooseVideo">
+      <view class="upload-box__title">{{videoTitle || '上传 1 个服务视频'}}</view>
+      <view class="caption">优先展示视频封面，帮助用户快速确认是否按时服务。</view>
+    </view>
+  </view>
+
+  <view class="section surface-card proof-card">
+    <view class="section-title-main">补充图片</view>
+    <view class="photo-grid">
+      <view wx:for="{{photos}}" wx:key="*this" class="photo-grid__item">{{item}}</view>
+      <view wx:if="{{photos.length < 3}}" class="photo-grid__item photo-grid__item--add" bindtap="choosePhotos">+</view>
+    </view>
+  </view>
+
+  <view class="section surface-card proof-card">
+    <view class="section-title-main">服务备注</view>
+    <textarea class="proof-textarea" value="{{note}}" maxlength="200" bindinput="onInput"></textarea>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="btn-primary proof-submit" hover-class="none" bindtap="submitProof">提交凭证并结束服务</button>
+  </view>
+</view>
+
+<view wx:elif="{{accessDenied}}" class="app-page">
+  <view class="surface-card proof-card">
+    <view class="page-headline">当前页面仅宠托师可访问</view>
+    <view class="page-description">如果编译时正停在凭证页，而当前角色没有宠托师权限，之前会看起来像空白背景。现在这里会显示原因和入口。</view>
+    <button class="btn-primary proof-submit" hover-class="none" bindtap="goOnboarding">前往入驻页</button>
+  </view>
+</view>

@@ -1,0 +1,5 @@
+<view class="order-header surface-card tone-{{tone}}">
+  <view class="pill order-header__pill">{{status}}</view>
+  <view class="order-header__title">{{title}}</view>
+  <view class="order-header__subtitle">{{subtitle}}</view>
+</view>

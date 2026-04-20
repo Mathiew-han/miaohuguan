@@ -1,0 +1,64 @@
+@import "../../../styles/common.wxss";
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.stats-grid__item {
+  padding: 24rpx;
+}
+
+.stats-grid__value {
+  font-size: 42rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.workbench-block {
+  padding: 28rpx;
+}
+
+.pool-card {
+  padding: 22rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 233, 210, 0.34);
+}
+
+.pool-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  align-items: center;
+  color: #7a3d11;
+  font-weight: 500;
+}
+
+.pool-card__meta {
+  margin-top: 12rpx;
+  color: #9b7a63;
+}
+
+.pool-card__desc {
+  margin-top: 12rpx;
+  color: #514942;
+  line-height: 1.7;
+}
+
+.month-card {
+  padding: 28rpx;
+}
+
+.month-card__grid {
+  margin-top: 20rpx;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14rpx;
+}
+
+.month-card__value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}

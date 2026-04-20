@@ -1,0 +1,30 @@
+<view class="login-page app-page">
+  <view class="login-top">
+    <view class="login-top__pill pill pill-dark">准时上门 · 全程可见</view>
+    <view class="login-top__title">值得托付的精品上门喂猫服务</view>
+    <view class="login-top__subtitle">
+      演示版默认从首页进入。这里保留登录入口，方便后续接入微信登录和手机号登录。
+    </view>
+  </view>
+
+  <view class="login-panel surface-card">
+    <view class="page-headline">欢迎回来</view>
+    <view class="page-description">优先支持微信快捷登录，首次仅收必要信息，宠物档案和地址可在下单前补齐。</view>
+
+    <view class="section list-column">
+      <button class="btn-primary login-panel__button" hover-class="none" bindtap="onWechatLogin">微信快捷登录</button>
+      <button class="btn-outline login-panel__button" hover-class="none" bindtap="onPhoneLogin">手机号登录 / 注册</button>
+      <button class="btn-secondary login-panel__button" hover-class="none" bindtap="goHome">先看首页</button>
+    </view>
+
+    <view class="login-agree" bindtap="toggleAgreement">
+      <view class="login-agree__check {{agreed ? 'active' : ''}}">{{agreed ? '✓' : ''}}</view>
+      <view class="caption">我已阅读并同意平台服务说明与隐私条款</view>
+    </view>
+
+    <view class="login-links">
+      <text class="login-links__item" data-title="用户协议" bindtap="openPolicy">《用户协议》</text>
+      <text class="login-links__item" data-title="隐私政策" bindtap="openPolicy">《隐私政策》</text>
+    </view>
+  </view>
+</view>

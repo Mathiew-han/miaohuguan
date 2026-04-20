@@ -1,0 +1,42 @@
+@import "../../styles/common.wxss";
+
+.featured-card {
+  padding: 28rpx;
+}
+
+.featured-card__head {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+}
+
+.featured-card__head-main {
+  flex: 1;
+}
+
+.featured-card__name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #7a3d11;
+}
+
+.featured-card__stats {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 22rpx;
+  font-size: 24rpx;
+  color: #9b7a63;
+}
+
+.featured-card__intro {
+  margin-top: 20rpx;
+  line-height: 1.7;
+  color: #413a33;
+}
+
+.featured-card__cta {
+  margin-top: 22rpx;
+  color: #b96018;
+  font-size: 26rpx;
+  font-weight: 500;
+}

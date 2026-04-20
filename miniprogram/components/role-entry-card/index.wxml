@@ -1,0 +1,7 @@
+<view class="role-card surface-card tone-{{tone}}" bindtap="onTapCard">
+  <view>
+    <view class="role-card__title">{{title}}</view>
+    <view class="role-card__subtitle">{{subtitle}}</view>
+  </view>
+  <view class="role-card__action">{{actionText}}</view>
+</view>
