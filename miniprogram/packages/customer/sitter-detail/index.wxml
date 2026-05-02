@@ -1,82 +1,58 @@
-<view wx:if="{{detail}}" class="app-page">
-  <view class="detail-hero surface-card">
-    <view class="detail-hero__top">
-      <view class="avatar-badge detail-hero__avatar">{{detail.initials}}</view>
-      <view class="detail-hero__main">
-        <view class="detail-hero__name">{{detail.name}}</view>
-        <view class="meta-row">
-          <view class="pill">⭐ {{detail.ratingText}}</view>
-          <view class="pill pill-line">实名认证</view>
-          <view class="caption">{{detail.distanceText}}</view>
+﻿<view wx:if="{{detail}}" class="detail-page">
+  <view class="profile-card">
+    <view class="profile-card__avatar-wrap">
+      <image class="profile-card__avatar" src="{{detail.avatarUrl}}" mode="aspectFill"></image>
+    </view>
+    <view class="profile-card__name">{{detail.name}}</view>
+    <view class="profile-card__rating-row">
+      <view class="profile-card__stars">
+        <view wx:for="{{starItems}}" wx:key="key" class="star-item">
+          <text class="star-item__base">★</text>
+          <text class="star-item__fill" style="width: {{item.fill}}%;">★</text>
         </view>
       </view>
-      <button class="btn-outline detail-hero__follow" hover-class="none" bindtap="toggleFollow">
-        {{followed ? '已关注' : '关注'}}
-      </button>
+      <view class="profile-card__score">{{detail.ratingText}}分</view>
     </view>
-
-    <view class="detail-hero__stats">
-      <view>{{detail.serviceCountText}}</view>
-      <view>{{detail.praiseCountText}}</view>
+    <view class="profile-card__tags" wx:if="{{topTags.length}}">
+      <view wx:for="{{topTags}}" wx:key="*this" class="profile-card__tag">{{item}}</view>
     </view>
-
-    <view class="tag-list">
-      <view wx:for="{{detail.tags}}" wx:key="*this" class="tag">{{item}}</view>
-    </view>
+    <view class="profile-card__intro">{{detail.bio}}</view>
   </view>
 
-  <view class="section surface-card detail-section">
-    <section-heading title="图文介绍" subtitle="更偏专业、克制的履约能力表达"></section-heading>
-    <view class="detail-copy">{{detail.bio}}</view>
-    <view class="detail-gallery">
-      <view wx:for="{{detail.gallery}}" wx:key="*this" class="detail-gallery__item">{{item}}</view>
+  <view class="info-card">
+    <view class="info-card__head">
+      <view class="info-card__title">服务保障</view>
+      <view class="info-card__link">了解更多</view>
     </view>
-  </view>
-
-  <view class="section">
-    <section-heading title="可服务项目" subtitle="首期开放上门喂猫"></section-heading>
-    <view class="list-column">
-      <service-sku-card
-        wx:for="{{detail.skillsView}}"
-        wx:key="title"
-        service="{{item}}"
-        data-index="{{index}}"
-        bindtapaction="onServiceTap"
-      ></service-sku-card>
-    </view>
-  </view>
-
-  <view class="section surface-card detail-section">
-    <section-heading title="服务日志" subtitle="用时间轴和记录感建立真实信任"></section-heading>
-    <view wx:if="{{detail.logs.length}}" class="timeline">
-      <view wx:for="{{detail.logs}}" wx:key="title" class="timeline__item">
-        <view class="timeline__dot"></view>
-        <view class="timeline__content">
-          <view class="timeline__title">{{item.title}}</view>
-          <view class="caption">{{item.subtitle}}</view>
-        </view>
+    <view class="guarantee-grid">
+      <view wx:for="{{guarantees}}" wx:key="title" class="guarantee-grid__item">
+        <view class="guarantee-grid__icon">{{item.icon}}</view>
+        <view class="guarantee-grid__label">{{item.title}}</view>
       </view>
     </view>
-    <empty-state-panel
-      wx:else
-      icon="记"
-      title="日志模块已预留"
-      description="服务日志后续会由宠托师服务留痕自动生成。"
-    ></empty-state-panel>
   </view>
 
-  <view class="section surface-card detail-section">
-    <section-heading title="家长评价" subtitle="默认只展示精选评价"></section-heading>
-    <view wx:for="{{detail.reviews}}" wx:key="user" class="review-item">
-      <view class="review-item__head">
-        <view>{{item.user}}</view>
-        <view class="caption">⭐ {{item.rating}}</view>
+  <view class="info-card">
+    <view class="info-card__title">提供服务</view>
+    <view class="service-grid">
+      <view wx:for="{{myServices}}" wx:key="label" class="service-grid__item">
+        <image class="service-grid__icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <view class="service-grid__label">{{item.label}}</view>
       </view>
-      <view class="review-item__text">{{item.text}}</view>
     </view>
   </view>
 
-  <view class="bottom-bar">
-    <button class="btn-primary detail-bottom-btn" hover-class="none" bindtap="bookNow">预约该宠托师</button>
+  <view class="info-card">
+    <view class="info-card__title">服务范围</view>
+    <view class="scope-map">
+      <image
+        wx:if="{{amapStaticMapUrl}}"
+        class="scope-map__image"
+        src="{{amapStaticMapUrl}}"
+        mode="aspectFill"
+      ></image>
+      <view wx:else class="scope-map__fallback">请先在 packages/customer/services/amap.js 配置高德 Web API Key</view>
+      <view class="scope-map__label">{{detail.locationName}} {{detail.distanceText}} 内可服务</view>
+    </view>
   </view>
 </view>

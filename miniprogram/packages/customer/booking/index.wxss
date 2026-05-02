@@ -8,13 +8,13 @@
 .booking-section__step {
   font-size: 32rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
   margin-bottom: 18rpx;
 }
 
 .select-card.selected {
   border-radius: 32rpx;
-  box-shadow: 0 0 0 2rpx rgba(240, 138, 36, 0.18);
+  box-shadow: 0 0 0 2rpx rgba(184, 159, 201, 0.18);
 }
 
 .booking-inline-btn {
@@ -35,7 +35,7 @@
 .address-card__detail {
   margin-top: 12rpx;
   line-height: 1.7;
-  color: #514942;
+  color: #c6c2cf;
 }
 
 .time-group + .time-group {
@@ -45,7 +45,7 @@
 .time-group__label {
   margin-bottom: 12rpx;
   font-size: 28rpx;
-  color: #7a3d11;
+  color: #b89fc9;
   font-weight: 500;
 }
 
@@ -59,18 +59,18 @@
   padding: 22rpx 18rpx;
   border-radius: 24rpx;
   text-align: center;
-  background: rgba(255, 233, 210, 0.36);
-  color: #7a3d11;
+  background: rgba(242, 228, 216, 0.36);
+  color: #b89fc9;
 }
 
 .time-slot.selected {
-  background: linear-gradient(135deg, #f08a24, #ffb15d);
-  color: #fff8f1;
+  background: linear-gradient(135deg, #b89fc9, #f2e4d8);
+  color: #f9f7f2;
 }
 
 .time-slot.disabled {
-  color: #b8b0a4;
-  background: rgba(255, 233, 210, 0.18);
+  color: #c6c2cf;
+  background: rgba(242, 228, 216, 0.18);
 }
 
 .booking-sitter {
@@ -86,7 +86,7 @@
 .booking-sitter__name {
   font-size: 34rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .booking-textarea {
@@ -97,13 +97,13 @@
 }
 
 .booking-placeholder {
-  color: #a59d91;
+  color: #c6c2cf;
 }
 
 .booking-notice {
   margin-top: 18rpx;
   line-height: 1.8;
-  color: #6d665b;
+  color: #c6c2cf;
 }
 
 .booking-submit {

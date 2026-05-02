@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "确认下单",
+  "navigationBarTitleText": "",
   "usingComponents": {
     "price-breakdown-card": "/components/price-breakdown-card/index",
     "pet-profile-card": "/components/pet-profile-card/index"

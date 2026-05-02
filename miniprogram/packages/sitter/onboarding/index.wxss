@@ -1,5 +1,39 @@
 @import "../../../styles/common.wxss";
 
+.onboarding-avatar {
+  margin-top: 24rpx;
+  padding: 24rpx;
+}
+
+.onboarding-avatar__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #b89fc9;
+}
+
+.onboarding-avatar__desc {
+  margin-top: 8rpx;
+  color: #c6c2cf;
+}
+
+.onboarding-avatar__body {
+  margin-top: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.onboarding-avatar__image {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 28rpx;
+  background: #ece8df;
+}
+
+.onboarding-avatar__button {
+  flex: 1;
+}
+
 .onboarding-card {
   margin-top: 28rpx;
   padding: 30rpx 28rpx;
@@ -8,13 +42,13 @@
 .onboarding-card__title {
   font-size: 38rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .onboarding-card__desc {
   margin-top: 16rpx;
   line-height: 1.8;
-  color: #6d665b;
+  color: #c6c2cf;
 }
 
 .onboarding-card__button {

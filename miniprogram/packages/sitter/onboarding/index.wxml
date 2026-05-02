@@ -4,6 +4,15 @@
     <view class="page-description">入口保持克制，不抢用户主流程，但一旦进入应快速感知审核状态与下一步动作。</view>
   </view>
 
+  <view class="surface-card onboarding-avatar">
+    <view class="onboarding-avatar__title">宠托师头像</view>
+    <view class="onboarding-avatar__desc">支持上传真实头像，未上传时使用匿名默认头像。</view>
+    <view class="onboarding-avatar__body">
+      <image class="onboarding-avatar__image" src="{{sitterAvatarUrl}}" mode="aspectFill"></image>
+      <button class="btn-outline onboarding-avatar__button" hover-class="none" bindtap="uploadSitterAvatar">上传头像</button>
+    </view>
+  </view>
+
   <approval-status-panel
     wx:if="{{role === 'sitter_active'}}"
     status="approved"

@@ -7,8 +7,8 @@
 .community-hero {
   padding: 32rpx 30rpx;
   background:
-    linear-gradient(145deg, rgba(255, 214, 173, 0.38), rgba(255, 247, 240, 0.28)),
-    rgba(255, 250, 246, 0.46);
+    linear-gradient(145deg, rgba(242, 228, 216, 0.38), rgba(249, 247, 242, 0.28)),
+    rgba(249, 247, 242, 0.46);
 }
 
 .community-hero__title {
@@ -16,12 +16,12 @@
   font-size: 54rpx;
   line-height: 1.18;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .community-hero__desc {
   margin-top: 18rpx;
-  color: #9b7a63;
+  color: #c6c2cf;
   line-height: 1.8;
 }
 
@@ -39,7 +39,7 @@
 .community-card__author {
   font-size: 30rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .community-card__title {
@@ -47,18 +47,18 @@
   font-size: 34rpx;
   line-height: 1.35;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .community-card__content {
   margin-top: 14rpx;
-  color: #744d31;
+  color: #c6c2cf;
   line-height: 1.8;
 }
 
 .community-card__source {
   margin-top: 16rpx;
-  color: #b06e3d;
+  color: #c6c2cf;
   line-height: 1.7;
 }
 

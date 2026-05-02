@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "我的宠物",
+  "navigationBarTitleText": "",
   "usingComponents": {
     "pet-profile-card": "/components/pet-profile-card/index",
     "empty-state-panel": "/components/empty-state-panel/index"

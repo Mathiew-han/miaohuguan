@@ -1,6 +1,6 @@
 <view class="home-page">
   <view class="home-poster-wrap">
-    <image class="home-poster" src="/assets/posters/home-poster.png" mode="widthFix"></image>
+    <image class="home-poster" src="{{homePosterSrc}}" mode="widthFix"></image>
   </view>
 
   <view class="home-content-shell">
@@ -8,20 +8,21 @@
       <view class="section">
         <view class="home-entry-row">
           <view class="home-entry-card" bindtap="goBooking">
-            <image class="home-entry-card__image" src="/assets/buttons/feed-cat.png" mode="aspectFit"></image>
+            <view class="home-entry-card__media">
+              <image class="home-entry-card__image" src="{{feedCatSrc}}" mode="aspectFit"></image>
+            </view>
             <view class="home-entry-card__label">上门喂猫</view>
-            <view class="home-entry-card__overlay"></view>
           </view>
           <view class="home-entry-card" bindtap="goTraining">
-            <image class="home-entry-card__image" src="/assets/buttons/cat-training.png" mode="aspectFit"></image>
+            <view class="home-entry-card__media">
+              <image class="home-entry-card__image" src="{{trainingSrc}}" mode="aspectFit"></image>
+            </view>
             <view class="home-entry-card__label">猫咪洗护</view>
-            <view class="home-entry-card__overlay"></view>
           </view>
         </view>
       </view>
 
       <view class="section">
-        <section-heading title="功能导航" subtitle="保留未来模块入口，但不抢主服务转化"></section-heading>
         <feature-pill-scroller items="{{features}}" binditemtap="onFeatureTap"></feature-pill-scroller>
       </view>
 
@@ -31,21 +32,8 @@
       </view>
 
       <view class="section">
-        <section-heading title="热门宠托师" subtitle="综合好评、服务次数与口碑推荐"></section-heading>
+        <section-heading title="热门宠托师" subtitle="优选高分宠托师推荐" actionText="查看详情" bindtapaction="openSitterList"></section-heading>
         <sitter-featured-card sitter="{{featuredSitter}}" bindtapcard="openFeaturedSitter"></sitter-featured-card>
-      </view>
-
-      <view class="section">
-        <section-heading title="服务项目" subtitle="首期开放上门喂猫，其余项目先展示品牌能力"></section-heading>
-        <view class="list-column">
-          <service-sku-card
-            wx:for="{{services}}"
-            wx:key="id"
-            service="{{item}}"
-            data-index="{{index}}"
-            bindtapaction="onServiceTap"
-          ></service-sku-card>
-        </view>
       </view>
     </view>
   </view>

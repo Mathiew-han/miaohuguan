@@ -1,13 +1,17 @@
 <view class="app-page">
   <view wx:if="{{user}}" class="profile-head surface-card">
     <view class="profile-head__top">
-      <view class="avatar-badge">{{user.initials}}</view>
+      <view class="avatar-badge">
+        <image wx:if="{{user.avatarUrl}}" class="profile-head__avatar" src="{{user.avatarUrl}}" mode="aspectFill"></image>
+        <text wx:else>{{user.initials}}</text>
+      </view>
       <view class="profile-head__main">
         <view class="profile-head__name">{{user.name}}</view>
         <view class="caption">{{user.maskedPhone}}</view>
         <view class="caption">{{user.defaultAddress}}</view>
       </view>
     </view>
+    <button class="btn-outline profile-head__upload" hover-class="none" bindtap="uploadAvatar">上传头像</button>
   </view>
 
   <view wx:else class="profile-head surface-card">
@@ -41,6 +45,7 @@
       title="{{role === 'sitter_active' ? '进入宠托师工作台' : '宠托师入驻与进度'}}"
       subtitle="{{role === 'sitter_active' ? '接单、开始服务、上传凭证都从这里进入。' : '审核中的账号仅可查看进度，审核通过后开放完整工作台。'}}"
       action-text="{{role === 'sitter_active' ? '进入' : '查看'}}"
+      corner-action="{{role !== 'sitter_active'}}"
       bindtapcard="openWorkbench"
     ></role-entry-card>
   </view>
@@ -58,6 +63,7 @@
         data-tab="{{item.tab ? 1 : 0}}"
         bindtap="onQuickTap"
       >
+        <image class="quick-grid__icon" src="{{item.icon}}" mode="aspectFit"></image>
         <view class="quick-grid__title">{{item.title}}</view>
       </view>
     </view>

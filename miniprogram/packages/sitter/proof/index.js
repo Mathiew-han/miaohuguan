@@ -1,5 +1,5 @@
 const { getSitterWorkbenchOrderDetail } = require("../../../services/view-models");
-const { ensureActiveSitterAccess } = require("../../../utils/role-guard");
+const { ensureActiveSitterAccess } = require("../common/role-guard");
 const { completeOrderWithProof } = require("../../../services/order-store");
 
 Page({

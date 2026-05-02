@@ -42,17 +42,18 @@
     }
   ],
   "window": {
-    "navigationBarTitleText": "上门喂猫",
-    "navigationBarBackgroundColor": "#FFF3E8",
+    "navigationBarTitleText": "",
+    "navigationStyle": "custom",
+    "navigationBarBackgroundColor": "#F9F7F2",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#FFF3E8",
+    "backgroundColor": "#F9F7F2",
     "backgroundTextStyle": "light"
   },
   "tabBar": {
     "custom": true,
-    "color": "#9B7A63",
-    "selectedColor": "#F08A24",
-    "backgroundColor": "#FFF8F1",
+    "color": "#C6C2CF",
+    "selectedColor": "#B89FC9",
+    "backgroundColor": "#F9F7F2",
     "borderStyle": "black",
     "list": [
       {

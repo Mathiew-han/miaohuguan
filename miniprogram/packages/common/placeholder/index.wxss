@@ -15,12 +15,12 @@
   font-size: 44rpx;
   line-height: 1.2;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .placeholder-card__description {
   margin-top: 18rpx;
-  color: #9b7a63;
+  color: #c6c2cf;
   line-height: 1.8;
 }
 

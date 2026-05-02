@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "订单",
+  "navigationBarTitleText": "",
   "usingComponents": {
     "empty-state-panel": "/components/empty-state-panel/index"
   }

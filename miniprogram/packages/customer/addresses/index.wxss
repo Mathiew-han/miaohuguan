@@ -5,7 +5,7 @@
 }
 
 .address-card.default {
-  background: linear-gradient(145deg, rgba(255, 248, 241, 0.62), rgba(255, 220, 186, 0.36));
+  background: linear-gradient(145deg, rgba(249, 247, 242, 0.62), rgba(242, 228, 216, 0.36));
 }
 
 .address-card__head {
@@ -18,12 +18,12 @@
 .address-card__title {
   font-size: 30rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .address-card__detail {
   margin-top: 12rpx;
-  color: #514942;
+  color: #c6c2cf;
   line-height: 1.7;
 }
 

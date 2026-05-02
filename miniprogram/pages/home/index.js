@@ -1,5 +1,6 @@
 const { getHomePageViewModel } = require("../../services/view-models");
 const { syncCustomTabBar } = require("../../utils/tab-bar");
+const { getLocalAssets, ensureHomeAssetsOnCloud, resolveCloudTempUrls } = require("../../services/home-assets-cloud");
 
 Page({
   data: {
@@ -7,11 +8,35 @@ Page({
     features: [],
     metrics: [],
     featuredSitter: {},
-    services: []
+    services: [],
+    homePosterSrc: "/assets/posters/home-poster.png",
+    feedCatSrc: "/assets/buttons/feed-cat.png",
+    trainingSrc: "/assets/buttons/cat-training.png"
   },
-  onShow() {
+  async onShow() {
     this.setData(getHomePageViewModel());
+    await this.syncCloudVisualAssets();
     syncCustomTabBar(this, 0);
+  },
+  async syncCloudVisualAssets() {
+    const localAssets = getLocalAssets();
+    this.setData({
+      homePosterSrc: localAssets.poster,
+      feedCatSrc: localAssets.feedCat,
+      trainingSrc: localAssets.training
+    });
+
+    try {
+      const cloudIds = await ensureHomeAssetsOnCloud();
+      const urls = await resolveCloudTempUrls(cloudIds);
+      this.setData({
+        homePosterSrc: urls.poster,
+        feedCatSrc: urls.feedCat,
+        trainingSrc: urls.training
+      });
+    } catch (error) {
+      // Keep local fallback when cloud upload or temp URL resolve fails.
+    }
   },
   goBooking() {
     wx.navigateTo({
@@ -32,6 +57,11 @@ Page({
   openFeaturedSitter() {
     wx.navigateTo({
       url: `/packages/customer/sitter-detail/index?id=${this.data.featuredSitter.id}`
+    });
+  },
+  openSitterList() {
+    wx.switchTab({
+      url: "/pages/sitters/index"
     });
   },
   onServiceTap(event) {

@@ -15,9 +15,9 @@
   gap: 10rpx;
   padding: 14rpx 18rpx;
   border-radius: 36rpx;
-  background: rgba(255, 248, 241, 0.42);
-  border: 1rpx solid rgba(255, 255, 255, 0.58);
-  box-shadow: 0 24rpx 56rpx rgba(229, 126, 24, 0.18);
+  background: rgba(249, 247, 242, 0.42);
+  border: 1rpx solid rgba(198, 194, 207, 0.42);
+  box-shadow: 0 24rpx 56rpx rgba(184, 159, 201, 0.18);
   backdrop-filter: blur(28rpx);
   -webkit-backdrop-filter: blur(28rpx);
   pointer-events: auto;
@@ -41,9 +41,9 @@
   inset: 0;
   border-radius: 28rpx;
   background:
-    radial-gradient(circle at top center, rgba(255, 255, 255, 0.74), transparent 46%),
-    linear-gradient(180deg, rgba(255, 191, 124, 0.82), rgba(240, 138, 36, 0.24));
-  box-shadow: 0 0 30rpx rgba(255, 183, 108, 0.3);
+    radial-gradient(circle at top center, rgba(249, 247, 242, 0.74), transparent 46%),
+    linear-gradient(180deg, rgba(198, 194, 207, 0.82), rgba(184, 159, 201, 0.24));
+  box-shadow: 0 0 30rpx rgba(198, 194, 207, 0.3);
 }
 
 .tab-item__icon-wrap,
@@ -68,10 +68,10 @@
 .tab-item__label {
   font-size: 22rpx;
   line-height: 1.2;
-  color: #a0714e;
+  color: #c6c2cf;
 }
 
 .tab-item.is-active .tab-item__label {
-  color: #7c3d12;
+  color: #b89fc9;
   font-weight: 600;
 }

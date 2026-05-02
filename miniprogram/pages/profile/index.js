@@ -1,6 +1,8 @@
 const { getProfileViewModel } = require("../../services/view-models");
 const { getSession, getUserRole, setSession, setUserRole, clearSession } = require("../../services/session");
 const { syncCustomTabBar } = require("../../utils/tab-bar");
+const { getUserProfile } = require("../../services/cloud-api");
+const { resolveAvatar, chooseAndUploadAvatar } = require("../../services/avatar-cloud");
 
 function placeholderPath(title, desc) {
   return `/packages/common/placeholder/index?title=${encodeURIComponent(title)}&desc=${encodeURIComponent(desc)}`;
@@ -16,9 +18,14 @@ Page({
       { key: "sitter_active", label: "已通过宠托师" }
     ],
     quickActions: [
-      { title: "我的订单", path: "/pages/orders/index", tab: false },
-      { title: "我的宠物", path: "/packages/customer/pets/index", tab: false },
-      { title: "我的收藏", path: placeholderPath("我的收藏", "收藏列表已为后续商品与宠托师收藏预留位置。"), tab: false }
+      { title: "我的订单", icon: "/assets/icons/profile/orders.svg", path: "/pages/orders/index", tab: false },
+      { title: "我的宠物", icon: "/assets/icons/profile/pets.svg", path: "/packages/customer/pets/index", tab: false },
+      {
+        title: "我的收藏",
+        icon: "/assets/icons/profile/favorites.svg",
+        path: placeholderPath("我的收藏", "收藏列表已为后续商品与宠托师收藏预留位置。"),
+        tab: false
+      }
     ],
     settings: [
       { title: "地址管理", path: "/packages/customer/addresses/index" },
@@ -27,14 +34,68 @@ Page({
       { title: "账号安全", path: "/packages/customer/settings/index" }
     ]
   },
-  onShow() {
+  async onShow() {
     const session = getSession();
-    const user = session.loggedIn ? getProfileViewModel() : null;
+    let user = session.loggedIn ? getProfileViewModel() : null;
+    if (session.loggedIn && session.userId) {
+      try {
+        const cloudUser = await getUserProfile(session.userId, getUserRole());
+        if (cloudUser && cloudUser.user) {
+          user = {
+            ...user,
+            name: cloudUser.user.nickname || user.name,
+            initials: cloudUser.user.initials || user.initials,
+            avatarUrl: resolveAvatar(cloudUser.user.avatarFileId || cloudUser.user.avatarUrl || "", "user")
+          };
+        } else if (user) {
+          user.avatarUrl = resolveAvatar(user.avatarUrl || "", "user");
+        }
+      } catch (error) {
+        if (user) {
+          user.avatarUrl = resolveAvatar(user.avatarUrl || "", "user");
+        }
+      }
+    } else if (user) {
+      user.avatarUrl = resolveAvatar(user.avatarUrl || "", "user");
+    }
     this.setData({
       user,
       role: getUserRole()
     });
     syncCustomTabBar(this, 3);
+  },
+  async uploadAvatar() {
+    const session = getSession();
+    if (!session.loggedIn || !session.userId) {
+      wx.showToast({
+        title: "请先登录",
+        icon: "none"
+      });
+      return;
+    }
+
+    try {
+      wx.showLoading({ title: "上传中", mask: true });
+      const profile = await chooseAndUploadAvatar("user", session.userId);
+      const nextUser = {
+        ...(this.data.user || getProfileViewModel()),
+        avatarUrl: resolveAvatar(profile.avatarFileId || profile.avatarUrl || "", "user")
+      };
+      this.setData({
+        user: nextUser
+      });
+      wx.hideLoading();
+      wx.showToast({
+        title: "头像已更新",
+        icon: "success"
+      });
+    } catch (error) {
+      wx.hideLoading();
+      wx.showToast({
+        title: "上传失败",
+        icon: "none"
+      });
+    }
   },
   onSelectRole(event) {
     const role = event.currentTarget.dataset.role;

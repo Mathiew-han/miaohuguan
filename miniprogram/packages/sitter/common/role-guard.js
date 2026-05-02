@@ -1,4 +1,4 @@
-const { getUserRole } = require("../services/session");
+const { getUserRole } = require("../../../services/session");
 
 function redirectToOnboarding() {
   wx.redirectTo({

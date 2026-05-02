@@ -11,8 +11,8 @@
   width: 44rpx;
   height: 44rpx;
   border-radius: 14rpx;
-  background: rgba(255, 214, 173, 0.34);
-  color: #98531d;
+  background: rgba(242, 228, 216, 0.34);
+  color: #b89fc9;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -24,7 +24,8 @@
   width: 82rpx;
   height: 82rpx;
   border-radius: 24rpx;
-  font-size: 30rpx;
+  border: 1rpx solid rgba(198, 194, 207, 0.45);
+  flex-shrink: 0;
 }
 
 .rank-card__main {
@@ -42,12 +43,12 @@
 .rank-card__name {
   font-size: 32rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .rank-card__intro {
   margin: 14rpx 0;
   font-size: 24rpx;
-  color: #6d665b;
+  color: #c6c2cf;
   line-height: 1.6;
 }

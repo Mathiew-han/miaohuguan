@@ -3,16 +3,16 @@
 
 page {
   background:
-    radial-gradient(circle at top left, rgba(255, 200, 145, 0.36), transparent 34%),
-    radial-gradient(circle at top right, rgba(255, 233, 210, 0.74), transparent 38%),
-    linear-gradient(180deg, #fff8f1 0%, #fff3e8 100%);
-  color: #5a3316;
+    radial-gradient(circle at top left, rgba(184, 159, 201, 0.24), transparent 34%),
+    radial-gradient(circle at top right, rgba(242, 228, 216, 0.72), transparent 38%),
+    linear-gradient(180deg, #f9f7f2 0%, #f9f7f2 100%);
+  color: #b89fc9;
   font-size: 28rpx;
   line-height: 1.45;
 }
 
 .app-page {
   min-height: 100vh;
-  padding: 28rpx 28rpx calc(40rpx + env(safe-area-inset-bottom));
+  padding: calc(128rpx + env(safe-area-inset-top)) 28rpx calc(40rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
 }

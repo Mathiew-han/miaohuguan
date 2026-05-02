@@ -1,0 +1,4 @@
+﻿[
+  { "_id": "s1", "name": "林知夏", "rating": 4.9, "distanceKm": 1.6, "status": "active" },
+  { "_id": "s2", "name": "陈牧青", "rating": 4.8, "distanceKm": 2.3, "status": "active" }
+]

@@ -1,21 +1,25 @@
-<view class="featured-card surface-card" bindtap="onTapCard">
-  <view class="featured-card__head">
-    <view class="avatar-badge">{{sitter.initials}}</view>
-    <view class="featured-card__head-main">
-      <view class="featured-card__name">{{sitter.name}}</view>
-      <view class="meta-row">
-        <view class="pill">⭐ {{sitter.ratingText}}</view>
-        <view class="caption">{{sitter.distanceText}}</view>
+﻿<view class="featured-card surface-card" bindtap="onTapCard">
+  <view class="featured-card__body">
+    <image class="featured-card__avatar" src="{{sitter.avatarUrl}}" mode="aspectFill"></image>
+    <view class="featured-card__content">
+      <view class="featured-card__title-row">
+        <view class="featured-card__name">{{sitter.name}}</view>
+        <view class="meta-row featured-card__meta-row">
+          <view class="pill featured-card__rating-pill">
+            <text class="featured-card__star">★</text>
+            <text>{{sitter.ratingText}}</text>
+          </view>
+          <view class="caption featured-card__distance">{{sitter.distanceText}}</view>
+        </view>
+      </view>
+      <view class="featured-card__stats">
+        <view>{{sitter.serviceCountText}}</view>
+        <view>{{sitter.praiseCountText}}</view>
+      </view>
+      <view class="featured-card__intro">{{sitter.intro}}</view>
+      <view class="tag-list" wx:if="{{sitter.primaryTag}}">
+        <view class="featured-card__single-tag">{{sitter.primaryTag}}</view>
       </view>
     </view>
   </view>
-  <view class="featured-card__stats">
-    <view>{{sitter.serviceCountText}}</view>
-    <view>{{sitter.praiseCountText}}</view>
-  </view>
-  <view class="featured-card__intro">{{sitter.intro}}</view>
-  <view class="tag-list">
-    <view wx:for="{{sitter.tags}}" wx:key="*this" class="tag">{{item}}</view>
-  </view>
-  <view class="featured-card__cta">查看详情</view>
 </view>

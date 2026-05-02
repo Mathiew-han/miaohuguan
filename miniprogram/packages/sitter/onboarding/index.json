@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "宠托师入驻",
+  "navigationBarTitleText": "",
   "usingComponents": {
     "approval-status-panel": "/components/approval-status-panel/index"
   }

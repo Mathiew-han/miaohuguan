@@ -1,6 +1,6 @@
 <view class="rank-card surface-card" bindtap="onTapCard">
   <view class="rank-card__rank">{{rank}}</view>
-  <view class="avatar-badge rank-card__avatar">{{sitter.initials}}</view>
+  <image class="rank-card__avatar" src="{{sitter.avatarUrl}}" mode="aspectFill"></image>
   <view class="rank-card__main">
     <view class="rank-card__title-row">
       <view class="rank-card__name">{{sitter.name}}</view>

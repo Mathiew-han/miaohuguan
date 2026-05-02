@@ -9,17 +9,17 @@
   justify-content: space-between;
   gap: 12rpx;
   align-items: center;
-  color: #7a3d11;
+  color: #b89fc9;
   font-weight: 500;
 }
 
 .pool-card__meta {
   margin-top: 12rpx;
-  color: #9b7a63;
+  color: #c6c2cf;
 }
 
 .pool-card__desc {
   margin-top: 12rpx;
   line-height: 1.7;
-  color: #514942;
+  color: #c6c2cf;
 }

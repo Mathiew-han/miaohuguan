@@ -1,4 +1,5 @@
-const { getSession, getUserRole, setSession, setUserRole } = require("../../../services/session");
+const { getSession, getUserRole, setSession, setUserRole, setToken } = require("../../../services/session");
+const { authLogin } = require("../../../services/cloud-api");
 
 Page({
   data: {
@@ -28,7 +29,7 @@ Page({
       url: "/pages/home/index"
     });
   },
-  login(channel) {
+  async login(channel) {
     if (!this.data.agreed) {
       wx.showToast({
         title: "请先同意协议",
@@ -37,20 +38,35 @@ Page({
       return;
     }
 
-    const app = getApp();
-    const role = getUserRole() || "customer";
-    const session = {
-      loggedIn: true,
-      role,
-      channel
-    };
-    setUserRole(role);
-    setSession(session);
-    app.setLoggedIn(true);
-    app.setRole(role);
-    wx.switchTab({
-      url: "/pages/home/index"
-    });
+    try {
+      await wx.login();
+      const app = getApp();
+      const role = getUserRole() || "customer";
+      const result = await authLogin(role);
+
+      const session = {
+        loggedIn: true,
+        role,
+        channel,
+        userId: result.profile && result.profile.userId,
+        userAvatarFileId: result.profile && (result.profile.avatarFileId || result.profile.avatarUrl),
+        sitterId: role.indexOf("sitter") === 0 ? "s1" : ""
+      };
+
+      setUserRole(role);
+      setToken(result.token || "");
+      setSession(session);
+      app.setLoggedIn(true);
+      app.setRole(role);
+      wx.switchTab({
+        url: "/pages/home/index"
+      });
+    } catch (error) {
+      wx.showToast({
+        title: "登录失败，请稍后再试",
+        icon: "none"
+      });
+    }
   },
   openPolicy(event) {
     const title = event.currentTarget.dataset.title;

@@ -8,8 +8,8 @@
 .home-poster-wrap {
   width: 100%;
   overflow: hidden;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 .home-poster {
@@ -23,8 +23,8 @@
   margin-top: -22px;
   border-radius: 40rpx 40rpx 0 0;
   background:
-    linear-gradient(180deg, rgba(255, 241, 226, 1) 0%, rgba(255, 236, 218, 0.84) 18%, rgba(255, 248, 240, 0.78) 100%);
-  box-shadow: 0 -18rpx 40rpx rgba(240, 138, 36, 0.1);
+    linear-gradient(180deg, rgba(249, 247, 242, 1) 0%, rgba(249, 247, 242, 0.84) 18%, rgba(249, 247, 242, 0.78) 100%);
+  box-shadow: 0 -18rpx 40rpx rgba(184, 159, 201, 0.1);
 }
 
 .home-content-inner {
@@ -40,40 +40,51 @@
   position: relative;
   flex: 1;
   height: calc((100vw - 72rpx) / 2);
-  padding: 18rpx 18rpx 20rpx;
+  padding: 14rpx 14rpx 18rpx;
   border-radius: 32rpx;
-  background: #ffffff;
-  border: 1rpx solid rgba(240, 138, 36, 0.1);
-  box-shadow: 0 16rpx 34rpx rgba(240, 138, 36, 0.12);
+  background: rgba(249, 247, 242, 0.5);
+  border: 1rpx solid rgba(249, 247, 242, 0.7);
+  box-shadow: 0 18rpx 36rpx rgba(184, 159, 201, 0.16);
+  backdrop-filter: blur(18rpx);
+  -webkit-backdrop-filter: blur(18rpx);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.home-entry-card__media {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  overflow: hidden;
 }
 
 .home-entry-card__image {
   position: relative;
   z-index: 1;
   width: 100%;
-  flex: 1;
+  height: 100%;
+  flex: 0 0 100%;
+  display: block;
+  background-color: transparent;
 }
 
 .home-entry-card__label {
   position: relative;
   z-index: 1;
-  margin-top: 8rpx;
+  margin-top: 10rpx;
   font-size: 32rpx;
-  line-height: 1.2;
+  line-height: 1.1;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
   text-align: center;
-}
-
-.home-entry-card__overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: 32rpx;
-  background: rgba(240, 138, 36, 0.1);
+  min-height: 36rpx;
+  width: 100%;
 }

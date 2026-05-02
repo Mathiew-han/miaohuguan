@@ -29,12 +29,12 @@
   margin-top: 24rpx;
   font-size: 42rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .success-card__description {
   margin-top: 18rpx;
-  color: #9b7a63;
+  color: #c6c2cf;
   line-height: 1.8;
 }
 

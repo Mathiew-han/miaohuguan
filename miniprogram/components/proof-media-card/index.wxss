@@ -11,7 +11,7 @@
   gap: 18rpx;
   align-items: center;
   background: linear-gradient(145deg, #223933, #52655e);
-  color: #fffdf8;
+  color: #f9f7f2;
 }
 
 .proof-card__play {
@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 253, 248, 0.16);
+  background: rgba(249, 247, 242, 0.16);
 }
 
 .proof-card__title {
@@ -40,13 +40,13 @@
   min-height: 120rpx;
   padding: 18rpx;
   border-radius: 24rpx;
-  background: rgba(255, 214, 173, 0.28);
-  color: #6a5b44;
+  background: rgba(242, 228, 216, 0.28);
+  color: #c6c2cf;
 }
 
 .proof-card__note,
 .proof-card__empty {
   margin-top: 20rpx;
   line-height: 1.7;
-  color: #6d665b;
+  color: #c6c2cf;
 }

@@ -18,18 +18,18 @@
 .order-card__service {
   font-size: 32rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .order-card__sitter {
   margin-top: 16rpx;
   font-size: 28rpx;
-  color: #403933;
+  color: #c6c2cf;
 }
 
 .order-card__text {
   margin-top: 10rpx;
-  color: #9b7a63;
+  color: #c6c2cf;
   line-height: 1.6;
 }
 
@@ -44,7 +44,7 @@
 .order-card__price {
   font-size: 40rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .order-card__actions {

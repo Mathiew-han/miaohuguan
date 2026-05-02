@@ -1,7 +1,10 @@
-<view class="role-card surface-card tone-{{tone}}" bindtap="onTapCard">
+<view class="role-card surface-card tone-{{tone}} {{cornerAction ? 'role-card--corner-action' : ''}}" bindtap="onTapCard">
   <view>
     <view class="role-card__title">{{title}}</view>
     <view class="role-card__subtitle">{{subtitle}}</view>
   </view>
-  <view class="role-card__action">{{actionText}}</view>
+  <view class="role-card__action {{cornerAction ? 'role-card__action--corner' : ''}}">
+    <view>{{actionText}}</view>
+    <view wx:if="{{cornerAction}}" class="role-card__arrow">⌄</view>
+  </view>
 </view>

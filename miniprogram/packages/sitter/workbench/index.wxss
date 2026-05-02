@@ -13,7 +13,7 @@
 .stats-grid__value {
   font-size: 42rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .workbench-block {
@@ -23,7 +23,7 @@
 .pool-card {
   padding: 22rpx;
   border-radius: 24rpx;
-  background: rgba(255, 233, 210, 0.34);
+  background: rgba(242, 228, 216, 0.34);
 }
 
 .pool-card__head {
@@ -31,18 +31,18 @@
   justify-content: space-between;
   gap: 12rpx;
   align-items: center;
-  color: #7a3d11;
+  color: #b89fc9;
   font-weight: 500;
 }
 
 .pool-card__meta {
   margin-top: 12rpx;
-  color: #9b7a63;
+  color: #c6c2cf;
 }
 
 .pool-card__desc {
   margin-top: 12rpx;
-  color: #514942;
+  color: #c6c2cf;
   line-height: 1.7;
 }
 
@@ -60,5 +60,5 @@
 .month-card__value {
   font-size: 36rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }

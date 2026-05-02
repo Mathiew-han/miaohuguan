@@ -8,11 +8,11 @@
   font-size: 30rpx;
   line-height: 1.5;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .faq-card__a {
   margin-top: 14rpx;
   line-height: 1.8;
-  color: #6d665b;
+  color: #c6c2cf;
 }

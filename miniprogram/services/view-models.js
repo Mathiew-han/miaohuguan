@@ -1,9 +1,18 @@
 const { sitters, pets, addresses, homeData, user, workbench } = require("./mock-data");
 const { formatMoney, formatDistance, formatRating, maskName } = require("./formatters");
 const { getOrders } = require("./order-store");
+const { resolveAvatar } = require("./avatar-cloud");
 
 function clone(data) {
   return JSON.parse(JSON.stringify(data));
+}
+
+function truncateText(value, maxLength) {
+  const text = String(value || "");
+  if (!text || text.length <= maxLength) {
+    return text;
+  }
+  return `${text.slice(0, maxLength)}...`;
 }
 
 function getHomePageViewModel() {
@@ -26,18 +35,25 @@ function getHomePageViewModel() {
 
 function buildSitterCard(sitter) {
   const safeSitter = sitter || {};
+  const tags = Array.isArray(safeSitter.tags) ? safeSitter.tags : [];
   return {
     id: safeSitter.id || "",
     name: safeSitter.name || "",
     initials: safeSitter.initials || "",
+    avatarUrl: resolveAvatar(safeSitter.avatarFileId || safeSitter.avatarUrl || "", "sitter"),
     verified: Boolean(safeSitter.verified),
+    rating: Number(safeSitter.rating || 0),
     distanceText: formatDistance(Number(safeSitter.distanceKm || 0)),
     ratingText: formatRating(Number(safeSitter.rating || 0)),
     serviceCountText: `${safeSitter.serviceCount || 0} 次服务`,
     praiseCountText: `${safeSitter.praiseCount || 0} 条好评`,
-    intro: safeSitter.intro || "",
+    intro: truncateText(safeSitter.intro || "", 10),
     summary: safeSitter.summary || "",
-    tags: Array.isArray(safeSitter.tags) ? safeSitter.tags : []
+    longitude: Number(safeSitter.longitude || 121.4737),
+    latitude: Number(safeSitter.latitude || 31.2304),
+    locationName: safeSitter.locationName || "",
+    primaryTag: tags[0] || "",
+    tags
   };
 }
 
@@ -162,6 +178,7 @@ function getOrderDetailViewModel(id) {
 function getProfileViewModel() {
   return {
     ...clone(user),
+    avatarUrl: resolveAvatar(user.avatarFileId || user.avatarUrl || "", "user"),
     maskedPhone: user.phone.slice(0, 3) + "****" + user.phone.slice(-4),
     favorites: ["林知夏", "陈牧青", "零食补给包", "上门喂猫服务"]
   };

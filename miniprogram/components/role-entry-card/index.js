@@ -6,6 +6,10 @@ Component({
       type: String,
       value: "进入"
     },
+    cornerAction: {
+      type: Boolean,
+      value: false
+    },
     tone: {
       type: String,
       value: "dark"

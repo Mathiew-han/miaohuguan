@@ -2,6 +2,6 @@
 
 .heading-action {
   font-size: 24rpx;
-  color: #b96018;
+  color: #b89fc9;
   padding: 10rpx 0;
 }

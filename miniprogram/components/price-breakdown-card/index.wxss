@@ -7,7 +7,7 @@
 .price-card__title {
   font-size: 32rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
   margin-bottom: 18rpx;
 }
 
@@ -16,11 +16,11 @@
   justify-content: space-between;
   align-items: center;
   padding: 14rpx 0;
-  color: #403933;
+  color: #c6c2cf;
 }
 
 .price-card__row--strong {
   font-size: 30rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }

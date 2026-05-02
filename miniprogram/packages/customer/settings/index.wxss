@@ -7,11 +7,11 @@
 .setting-card__title {
   font-size: 30rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .setting-card__desc {
   margin-top: 12rpx;
   line-height: 1.7;
-  color: #9b7a63;
+  color: #c6c2cf;
 }

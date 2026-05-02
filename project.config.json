@@ -37,6 +37,7 @@
   "appid": "wxe323dce5ed7472be",
   "projectname": "cat-care-weapp",
   "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
   "simulatorType": "wechat",
   "condition": {},
   "simulatorPluginLibVersion": {},

@@ -6,7 +6,7 @@
 
 .detail-line {
   margin-top: 14rpx;
-  color: #514942;
+  color: #c6c2cf;
   line-height: 1.7;
 }
 
@@ -19,7 +19,7 @@
 .detail-sitter__name {
   font-size: 32rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .detail-meta {
@@ -27,15 +27,15 @@
   justify-content: space-between;
   gap: 18rpx;
   padding: 14rpx 0;
-  color: #514942;
+  color: #c6c2cf;
 }
 
 .detail-notes {
   margin-top: 18rpx;
   padding: 20rpx;
   border-radius: 24rpx;
-  background: rgba(255, 214, 173, 0.28);
-  color: #6a5b44;
+  background: rgba(242, 228, 216, 0.28);
+  color: #c6c2cf;
   line-height: 1.7;
 }
 

@@ -1,5 +1,6 @@
 const SESSION_KEY = "catCareSession";
 const ROLE_KEY = "catCareRole";
+const TOKEN_KEY = "catCareToken";
 
 function getSession() {
   const session = wx.getStorageSync(SESSION_KEY);
@@ -18,6 +19,7 @@ function setSession(session) {
 
 function clearSession() {
   wx.removeStorageSync(SESSION_KEY);
+  wx.removeStorageSync(TOKEN_KEY);
 }
 
 function getUserRole() {
@@ -28,10 +30,20 @@ function setUserRole(role) {
   wx.setStorageSync(ROLE_KEY, role);
 }
 
+function getToken() {
+  return wx.getStorageSync(TOKEN_KEY) || "";
+}
+
+function setToken(token) {
+  wx.setStorageSync(TOKEN_KEY, token || "");
+}
+
 module.exports = {
   getSession,
   setSession,
   clearSession,
   getUserRole,
-  setUserRole
+  setUserRole,
+  getToken,
+  setToken
 };

@@ -10,11 +10,11 @@
   height: 88rpx;
   margin: 0 auto;
   border-radius: 28rpx;
-  background: rgba(255, 214, 173, 0.32);
+  background: rgba(242, 228, 216, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #98531d;
+  color: #b89fc9;
   font-size: 38rpx;
 }
 
@@ -22,12 +22,12 @@
   margin-top: 20rpx;
   font-size: 32rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .empty-panel__description {
   margin-top: 16rpx;
-  color: #9b7a63;
+  color: #c6c2cf;
   line-height: 1.7;
 }
 

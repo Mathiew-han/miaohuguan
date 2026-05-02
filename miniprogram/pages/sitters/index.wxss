@@ -12,11 +12,11 @@
 .search-bar__input {
   min-height: 72rpx;
   font-size: 28rpx;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .search-bar__placeholder {
-  color: #a59d91;
+  color: #c6c2cf;
 }
 
 .chip-scroll {

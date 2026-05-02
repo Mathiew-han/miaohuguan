@@ -10,12 +10,12 @@
   padding: 20rpx;
   margin-top: 24rpx;
   border-radius: 24rpx;
-  background: rgba(255, 233, 210, 0.34);
+  background: rgba(242, 228, 216, 0.34);
   line-height: 1.7;
 }
 
 .form-placeholder {
-  color: #a59d91;
+  color: #c6c2cf;
 }
 
 .photo-grid {
@@ -27,16 +27,16 @@
 .photo-grid__item {
   min-height: 160rpx;
   border-radius: 24rpx;
-  background: rgba(255, 214, 173, 0.28);
-  color: #6a5b44;
+  background: rgba(242, 228, 216, 0.28);
+  color: #c6c2cf;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .photo-grid__item--add {
-  background: rgba(255, 233, 210, 0.34);
-  color: #7a3d11;
+  background: rgba(242, 228, 216, 0.34);
+  color: #b89fc9;
   font-size: 48rpx;
 }
 

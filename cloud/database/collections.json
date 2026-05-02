@@ -1,0 +1,10 @@
+{
+  "collections": [
+    { "name": "users", "desc": "用户" },
+    { "name": "sitters", "desc": "宠托师" },
+    { "name": "orders", "desc": "订单" },
+    { "name": "pets", "desc": "宠物档案" },
+    { "name": "addresses", "desc": "地址" },
+    { "name": "app_meta", "desc": "系统元数据" }
+  ]
+}

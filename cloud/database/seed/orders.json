@@ -1,0 +1,16 @@
+﻿[
+  {
+    "_id": "o1001",
+    "userId": "u_demo",
+    "status": "待支付",
+    "statusCode": "PENDING_PAYMENT",
+    "serviceName": "上门喂猫",
+    "sitterId": "s1",
+    "sitterName": "林知夏",
+    "schedule": "今天 19:30-20:30",
+    "addressSummary": "浦东新区 花木路近世纪公园",
+    "amount": 88,
+    "createdAt": "2026-04-20 09:35",
+    "updatedAt": "2026-04-20 09:35"
+  }
+]

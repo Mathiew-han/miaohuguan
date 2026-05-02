@@ -1,5 +1,5 @@
 const { getWorkbenchViewModel } = require("../../../services/view-models");
-const { ensureActiveSitterAccess } = require("../../../utils/role-guard");
+const { ensureActiveSitterAccess } = require("../common/role-guard");
 
 Page({
   data: {

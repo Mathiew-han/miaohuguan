@@ -5,6 +5,7 @@
 }
 
 .profile-head {
+  margin-top: 20rpx;
   padding: 28rpx;
 }
 
@@ -17,14 +18,25 @@
   flex: 1;
 }
 
+.profile-head__avatar {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 28rpx;
+}
+
 .profile-head__name {
   font-size: 40rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
 }
 
 .profile-head__login {
   margin-top: 24rpx;
+}
+
+.profile-head__upload {
+  width: 100%;
+  margin-top: 20rpx;
 }
 
 .quick-grid {
@@ -37,13 +49,22 @@
   min-height: 160rpx;
   padding: 22rpx;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.quick-grid__icon {
+  width: 56rpx;
+  height: 56rpx;
 }
 
 .quick-grid__title {
-  font-size: 30rpx;
+  font-size: 28rpx;
   font-weight: 600;
-  color: #7a3d11;
+  color: #b89fc9;
+  text-align: center;
 }
 
 .setting-item {

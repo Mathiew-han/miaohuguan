@@ -1,5 +1,7 @@
 const { getSitterListViewModel } = require("../../services/view-models");
 const { syncCustomTabBar } = require("../../utils/tab-bar");
+const { listSitters } = require("../../services/cloud-api");
+const { resolveAvatar } = require("../../services/avatar-cloud");
 
 Page({
   data: {
@@ -14,8 +16,9 @@ Page({
     topRanked: [],
     sitters: []
   },
-  onShow() {
+  async onShow() {
     this.refresh();
+    await this.syncCloudAvatars();
     syncCustomTabBar(this, 1);
   },
   refresh() {
@@ -49,5 +52,34 @@ Page({
     wx.navigateTo({
       url: `/packages/customer/sitter-detail/index?id=${id}`
     });
+  },
+  async syncCloudAvatars() {
+    try {
+      const res = await listSitters();
+      const map = {};
+      (res.items || []).forEach((item) => {
+        const key = item._id || item.id;
+        if (!key) {
+          return;
+        }
+        map[key] = resolveAvatar(item.avatarFileId || item.avatarUrl || "", "sitter");
+      });
+
+      const topRanked = (this.data.topRanked || []).map((item) => ({
+        ...item,
+        avatarUrl: map[item.id] || resolveAvatar(item.avatarUrl || "", "sitter")
+      }));
+      const sitters = (this.data.sitters || []).map((item) => ({
+        ...item,
+        avatarUrl: map[item.id] || resolveAvatar(item.avatarUrl || "", "sitter")
+      }));
+
+      this.setData({
+        topRanked,
+        sitters
+      });
+    } catch (error) {
+      // use local fallback avatars
+    }
   }
 });

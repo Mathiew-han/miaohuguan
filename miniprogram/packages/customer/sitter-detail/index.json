@@ -1,8 +1,4 @@
 {
-  "navigationBarTitleText": "宠托师详情",
-  "usingComponents": {
-    "section-heading": "/components/section-heading/index",
-    "service-sku-card": "/components/service-sku-card/index",
-    "empty-state-panel": "/components/empty-state-panel/index"
-  }
+  "navigationBarTitleText": "",
+  "usingComponents": {}
 }
