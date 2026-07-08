@@ -1,18 +1,33 @@
 <view class="rank-card surface-card" bindtap="onTapCard">
-  <view class="rank-card__rank">{{rank}}</view>
-  <image class="rank-card__avatar" src="{{sitter.avatarUrl}}" mode="aspectFill"></image>
+  <view class="rank-card__side">
+    <view class="rank-card__avatar-wrap">
+      <image class="rank-card__avatar" src="{{sitter.avatarUrl}}" mode="aspectFill"></image>
+      <view class="rank-card__rank rank-card__rank--{{rank}}">{{rank}}</view>
+    </view>
+  </view>
   <view class="rank-card__main">
     <view class="rank-card__title-row">
       <view class="rank-card__name">{{sitter.name}}</view>
-      <view class="caption">{{sitter.distanceText}}</view>
+      <view class="rank-card__distance">
+        <image class="rank-card__pin-icon" src="/assets/icons/location-pin.svg" mode="aspectFit"></image>
+        <text>{{sitter.distanceText}}</text>
+      </view>
     </view>
-    <view class="meta-row">
-      <view class="pill">⭐ {{sitter.ratingText}}</view>
-      <view class="caption">{{sitter.serviceCountText}}</view>
+    <view class="rank-card__meta-row">
+      <view class="rank-card__stars">
+        <text class="rank-card__star">★</text>
+        <text class="rank-card__star">★</text>
+        <text class="rank-card__star">★</text>
+        <text class="rank-card__star">★</text>
+        <text class="rank-card__star">★</text>
+      </view>
+      <view class="rank-card__rating-text">{{sitter.ratingText}}</view>
+      <view class="rank-card__split"></view>
+      <view class="rank-card__service">{{sitter.serviceCountCompactText || sitter.serviceCountText}}</view>
     </view>
     <view wx:if="{{!compact}}" class="rank-card__intro">{{sitter.intro}}</view>
-    <view class="tag-list">
-      <view wx:for="{{sitter.tags}}" wx:key="*this" class="tag">{{item}}</view>
+    <view class="rank-card__tags">
+      <view wx:for="{{sitter.displayTags}}" wx:key="*this" class="tag rank-card__tag">{{item}}</view>
     </view>
   </view>
 </view>

@@ -1,85 +1,127 @@
-<view class="app-page">
-  <view wx:if="{{user}}" class="profile-head surface-card">
-    <view class="profile-head__top">
-      <view class="avatar-badge">
-        <image wx:if="{{user.avatarUrl}}" class="profile-head__avatar" src="{{user.avatarUrl}}" mode="aspectFill"></image>
-        <text wx:else>{{user.initials}}</text>
-      </view>
-      <view class="profile-head__main">
-        <view class="profile-head__name">{{user.name}}</view>
-        <view class="caption">{{user.maskedPhone}}</view>
-        <view class="caption">{{user.defaultAddress}}</view>
-      </view>
-    </view>
-    <button class="btn-outline profile-head__upload" hover-class="none" bindtap="uploadAvatar">上传头像</button>
+<view class="app-page tab-page profile-page">
+  <view class="profile-cover">
+    <image wx:if="{{profileHeroSrc}}" class="profile-cover__image" src="{{profileHeroSrc}}" mode="aspectFill"></image>
+    <view class="profile-cover__shade"></view>
   </view>
 
-  <view wx:else class="profile-head surface-card">
-    <view class="page-headline">尚未登录</view>
-    <view class="page-description">登录后可查看订单、宠物档案和角色化工作台。</view>
-    <button class="btn-primary profile-head__login" hover-class="none" bindtap="goLogin">去登录</button>
-  </view>
-
-  <view class="section">
-    <view class="section-title">
-      <view class="section-title-main">角色预览</view>
-      <view class="section-title-sub">演示同一小程序内的角色切换</view>
-    </view>
-    <scroll-view scroll-x enhanced show-scrollbar="{{false}}">
-      <view class="chip-row">
-        <view
-          wx:for="{{roleOptions}}"
-          wx:key="key"
-          class="chip {{role === item.key ? 'active' : ''}}"
-          data-role="{{item.key}}"
-          bindtap="onSelectRole"
-        >
-          {{item.label}}
+  <view class="profile-content">
+    <view wx:if="{{profileMode === 'reviews'}}" class="profile-review-hero">
+      <view>
+        <view class="profile-review-hero__eyebrow">客户评价</view>
+        <view class="profile-review-hero__title">服务口碑</view>
+      </view>
+      <view class="profile-review-hero__stats">
+        <view wx:for="{{sitterReviewStats}}" wx:key="label" class="profile-review-hero__stat">
+          <view class="profile-review-hero__stat-value">{{item.value}}</view>
+          <view class="profile-review-hero__stat-label">{{item.label}}</view>
         </view>
       </view>
-    </scroll-view>
-  </view>
-
-  <view class="section">
-    <role-entry-card
-      title="{{role === 'sitter_active' ? '进入宠托师工作台' : '宠托师入驻与进度'}}"
-      subtitle="{{role === 'sitter_active' ? '接单、开始服务、上传凭证都从这里进入。' : '审核中的账号仅可查看进度，审核通过后开放完整工作台。'}}"
-      action-text="{{role === 'sitter_active' ? '进入' : '查看'}}"
-      corner-action="{{role !== 'sitter_active'}}"
-      bindtapcard="openWorkbench"
-    ></role-entry-card>
-  </view>
-
-  <view wx:if="{{user}}" class="section">
-    <view class="section-title">
-      <view class="section-title-main">高频功能</view>
     </view>
-    <view class="quick-grid">
-      <view
-        wx:for="{{quickActions}}"
-        wx:key="title"
-        class="quick-grid__item surface-card"
-        data-path="{{item.path}}"
-        data-tab="{{item.tab ? 1 : 0}}"
-        bindtap="onQuickTap"
-      >
-        <image class="quick-grid__icon" src="{{item.icon}}" mode="aspectFit"></image>
-        <view class="quick-grid__title">{{item.title}}</view>
+
+    <view wx:else class="profile-hero">
+      <view wx:if="{{user}}" class="profile-hero__top">
+        <view class="avatar-badge profile-hero__avatar-wrap">
+          <image wx:if="{{user.avatarUrl}}" class="profile-hero__avatar" src="{{user.avatarUrl}}" mode="aspectFill"></image>
+          <image wx:else class="profile-hero__avatar" src="{{defaultAvatarSrc}}" mode="aspectFill"></image>
+        </view>
+        <view class="profile-hero__main">
+          <view class="profile-hero__name-row">
+            <view class="profile-hero__name">{{user.name}}</view>
+            <view class="profile-hero__gear touchable" bindtap="openProfileEdit" aria-label="设置">
+              <image class="profile-hero__gear-icon" src="/assets/icons/profile/settings-themed.svg" mode="aspectFit"></image>
+            </view>
+          </view>
+          <view class="profile-hero__phone">{{user.maskedPhone}}</view>
+          <view class="profile-hero__intro">{{user.intro || "无个性介绍~"}}</view>
+        </view>
+      </view>
+
+      <view wx:else class="profile-hero__guest">
+        <view class="profile-hero__guest-head">
+          <view class="profile-hero__guest-avatar">
+            <image class="profile-hero__guest-avatar-image" src="{{defaultAvatarSrc}}" mode="aspectFill"></image>
+          </view>
+          <view class="profile-hero__guest-copy">
+            <view class="profile-hero__eyebrow">喵护官账号</view>
+            <view class="profile-hero__name">登录管理你的照护服务</view>
+            <view class="profile-hero__phone">服务记录、常用信息和账号安全会同步保存</view>
+          </view>
+        </view>
+        <view class="profile-hero__guest-actions">
+          <view class="profile-hero__guest-note">开启云端同步与服务提醒</view>
+          <button class="profile-hero__login touchable" hover-class="button-hover" bindtap="goLogin">
+            <text>登录</text>
+            <text class="profile-hero__login-arrow"></text>
+          </button>
+        </view>
       </view>
     </view>
-  </view>
 
-  <view wx:if="{{user}}" class="section list-column">
-    <view
-      wx:for="{{settings}}"
-      wx:key="title"
-      class="setting-item surface-card"
-      data-path="{{item.path}}"
-      bindtap="onQuickTap"
-    >
-      <view>{{item.title}}</view>
-      <view class="caption">进入</view>
+    <view wx:if="{{profileMode === 'reviews'}}" class="section profile-section profile-section--reviews">
+      <view class="profile-section__title">客户评价</view>
+      <view class="review-list">
+        <view wx:for="{{sitterReviews}}" wx:key="user" class="review-card">
+          <view class="review-card__head">
+            <view class="review-card__user">{{item.user}}</view>
+            <view class="review-card__rating">{{item.rating}}</view>
+          </view>
+          <view class="review-card__text">{{item.text}}</view>
+        </view>
+      </view>
     </view>
-    <button class="btn-outline logout-btn" hover-class="none" bindtap="logout">退出登录</button>
+
+    <view wx:if="{{profileMode !== 'reviews'}}" class="section profile-section">
+      <view class="profile-section__title">服务管理</view>
+      <view class="quick-grid">
+        <view
+          wx:for="{{quickActions}}"
+          wx:key="title"
+          class="quick-grid__item touchable"
+          hover-class="button-hover"
+          data-path="{{item.path}}"
+          data-tab="{{item.tab ? 1 : 0}}"
+          bindtap="onQuickTap"
+        >
+          <image class="quick-grid__icon" src="{{item.icon}}" mode="aspectFit"></image>
+          <view class="quick-grid__title">{{item.title}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{profileMode !== 'reviews'}}" class="section profile-section">
+      <view class="profile-section__title">账号服务</view>
+      <view class="profile-setting-list">
+        <block wx:for="{{settings}}" wx:key="title">
+          <view
+            wx:if="{{item.action === 'contact'}}"
+            class="setting-item setting-item--contact touchable"
+            hover-class="button-hover"
+          >
+            <view>{{item.title}}</view>
+            <view class="setting-item__arrow"></view>
+            <button
+              class="setting-item__contact-trigger"
+              open-type="contact"
+              hover-class="none"
+              bindtap="onQuickTap"
+              data-action="{{item.action}}"
+            ></button>
+          </view>
+          <view
+            wx:else
+            class="setting-item touchable"
+            hover-class="button-hover"
+            data-path="{{item.path}}"
+            bindtap="onQuickTap"
+          >
+            <view>{{item.title}}</view>
+            <view class="setting-item__arrow"></view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <button wx:if="{{user && profileMode !== 'reviews'}}" class="logout-btn" hover-class="none" bindtap="logout">退出登录</button>
+    <view wx:if="{{profileMode !== 'reviews'}}" class="profile-icp">沪ICP备2026024846号-1</view>
   </view>
 </view>

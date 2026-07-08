@@ -1,16 +1,34 @@
-<view class="app-page">
-  <view>
-    <view class="page-headline">订单池</view>
-    <view class="page-description">卡片首屏只展示脱敏姓名、区域、时间、预估收入和距离，不直接暴露完整隐私信息。</view>
+<view class="app-page sub-page pool-page">
+  <sub-page-nav title="{{history ? '历史接单' : '订单池'}}"></sub-page-nav>
+
+  <view class="page-hero pool-hero">
+    <view class="page-hero__eyebrow">{{history ? '已结束订单' : '可接订单'}}</view>
+    <view class="page-hero__title">{{history ? '历史接单' : '附近待接单服务'}}</view>
+    <view class="page-hero__desc">{{history ? '仅展示已经完成或结束的接单记录，服务中订单不计入历史。' : '查看时间、区域和服务要求，确认后进入服务流程。'}}</view>
+    <view class="page-hero__metrics">
+      <view class="page-hero__metric">
+        <view class="page-hero__metric-value">{{orders.length}}</view>
+        <view class="page-hero__metric-label">{{history ? '记录' : '可接订单'}}</view>
+      </view>
+      <view class="page-hero__metric">
+        <view class="page-hero__metric-value">{{history ? '结束' : '附近'}}</view>
+        <view class="page-hero__metric-label">{{history ? '只含完成' : '优先展示'}}</view>
+      </view>
+      <view class="page-hero__metric">
+        <view class="page-hero__metric-value">{{history ? '收入' : '隐私'}}</view>
+        <view class="page-hero__metric-label">{{history ? '可核对' : '接单后可见'}}</view>
+      </view>
+    </view>
   </view>
 
   <view class="section list-column">
-    <view wx:for="{{orders}}" wx:key="id" class="pool-card surface-card" data-id="{{item.id}}" bindtap="openDetail">
+    <view wx:for="{{orders}}" wx:key="id" class="pool-card touchable" hover-class="button-hover" data-id="{{item.id}}" bindtap="openDetail">
       <view class="pool-card__head">
-        <view>{{item.maskedName}} · {{item.area}}</view>
-        <view class="pill">{{item.incomeText}}</view>
+        <view class="pool-card__title">{{item.maskedName}} · {{item.area}}</view>
+        <view class="pool-card__income">{{history ? item.statusText : item.incomeText}}</view>
       </view>
-      <view class="pool-card__meta">{{item.schedule}} · {{item.distanceText}}</view>
+      <view class="pool-card__meta">{{item.schedule}} · {{history ? item.finishedAt : item.distanceText}} · {{item.petCountText}}</view>
+      <view wx:if="{{history}}" class="pool-card__history-income">收入 {{item.incomeText}}</view>
       <view class="pool-card__desc">{{item.requirement}}</view>
     </view>
   </view>

@@ -1,55 +1,71 @@
-<view class="app-page">
-  <view>
-    <view class="page-headline">挑选适合你家猫咪的宠托师</view>
-    <view class="page-description">优先呈现可信度、距离与服务履历，帮助你快速判断是否值得下单。</view>
-  </view>
-
-  <view class="search-bar surface-card">
-    <input
-      class="search-bar__input"
-      placeholder="搜索宠托师昵称、擅长方向、服务标签"
-      placeholder-class="search-bar__placeholder"
-      bindinput="onInput"
-    />
-  </view>
-
-  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chip-scroll">
-    <view class="chip-row">
-      <view
-        wx:for="{{sortTabs}}"
-        wx:key="key"
-        class="chip {{sortKey === item.key ? 'active' : ''}}"
-        data-key="{{item.key}}"
-        bindtap="onSortTap"
-      >
-        {{item.label}}
-      </view>
+<view class="app-page tab-page sitters-page" style="padding-top: {{navTop}}px;">
+  <view class="sitters-header" style="height: {{navHeight}}px;">
+    <view class="sitters-back touchable" hover-class="button-hover" style="width: {{navHeight}}px; height: {{navHeight}}px;" bindtap="goBack">
+      <view class="sitters-back__icon"></view>
     </view>
-  </scroll-view>
+    <view class="sitters-title" style="height: {{navHeight}}px; line-height: {{navHeight}}px;">挑选心仪的喵护官</view>
+  </view>
 
-  <view class="section">
-    <section-heading title="排行榜" subtitle="优先展示前 3 位高口碑宠托师"></section-heading>
-    <scroll-view scroll-x enhanced show-scrollbar="{{false}}">
-      <view class="top-ranked-row">
-        <view wx:for="{{topRanked}}" wx:key="id" class="top-ranked-row__item" data-id="{{item.id}}" bindtap="openDetail">
-          <sitter-rank-card sitter="{{item}}" rank="{{index + 1}}" compact="{{false}}"></sitter-rank-card>
+  <view class="search-bar">
+    <view class="search-bar__field">
+      <view class="search-bar__icon"></view>
+      <input
+        class="search-bar__input"
+        placeholder="请输入喵护官昵称"
+        placeholder-class="search-bar__placeholder"
+        bindinput="onInput"
+      />
+    </view>
+    <button class="search-bar__button" hover-class="button-hover" bindtap="refresh">搜索</button>
+  </view>
+
+  <view class="sort-tabs">
+    <view
+      wx:for="{{sortTabs}}"
+      wx:key="key"
+      class="sort-tab touchable {{sortKey === item.key ? 'active' : ''}}"
+      hover-class="button-hover"
+      data-key="{{item.key}}"
+      bindtap="onSortTap"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="section rank-strip">
+    <view class="rank-strip__title">口碑优先</view>
+    <view class="rank-card-scroll">
+      <view class="rank-card-row">
+        <view
+          wx:for="{{activeRankBoard.items}}"
+          wx:key="id"
+          class="rank-mini-card touchable"
+          hover-class="button-hover"
+          data-id="{{item.id}}"
+          bindtap="openDetail"
+        >
+          <view class="rank-mini-card__avatar-wrap">
+            <image class="rank-mini-card__avatar" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+            <view class="rank-mini-card__rank rank-mini-card__rank--{{index + 1}}">{{index + 1}}</view>
+          </view>
+          <view class="rank-mini-card__name">{{item.name}}</view>
         </view>
       </view>
-    </scroll-view>
+    </view>
   </view>
 
   <view class="section">
-    <section-heading title="全部宠托师" subtitle="列表保持更大的留白和卡片层次"></section-heading>
+    <section-heading title="{{activeRankBoard.label}}喵护官"></section-heading>
     <view wx:if="{{sitters.length}}" class="list-column">
-      <view wx:for="{{sitters}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+      <view wx:for="{{sitters}}" wx:key="id" class="touchable" hover-class="button-hover" data-id="{{item.id}}" bindtap="openDetail">
         <sitter-rank-card sitter="{{item}}" rank="{{index + 1}}"></sitter-rank-card>
       </view>
     </view>
     <empty-state-panel
       wx:else
       icon="猫"
-      title="没有找到匹配的宠托师"
-      description="可以换一个关键词，或者改用综合排序浏览精选宠托师。"
+      title="没有找到匹配的喵护官"
+      description="可以换一个关键词，或者改用综合排序浏览精选喵护官。"
     ></empty-state-panel>
   </view>
 </view>

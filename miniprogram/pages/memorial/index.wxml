@@ -1,0 +1,35 @@
+<view class="app-page tab-page community-page memorial-page">
+  <view class="aftercare-store-page" style="padding-top: {{aftercareContentTop}}px;">
+    <view class="aftercare-location-pill touchable" style="top: {{navTop}}px; height: {{navHeight}}px;" hover-class="button-hover" bindtap="chooseAftercareLocation">
+      <view class="aftercare-location__pin"></view>
+      <text class="aftercare-location__text">{{aftercareLocationText}}</text>
+      <view class="aftercare-location__chevron"></view>
+    </view>
+
+    <view class="aftercare-store-list">
+      <view wx:for="{{visibleAftercareStores}}" wx:key="id" class="aftercare-store-card">
+        <view class="aftercare-store-card__body">
+          <view class="aftercare-store-card__image-wrap">
+            <image class="aftercare-store-card__image" src="{{item.image}}" mode="aspectFill"></image>
+            <view class="aftercare-store-card__distance">{{item.distance}}</view>
+          </view>
+
+          <view class="aftercare-store-card__main">
+            <view class="aftercare-store-card__name">{{item.name}}</view>
+            <view class="aftercare-store-card__stars">
+              <text wx:for="{{item.rating}}" wx:for-item="star" wx:key="*this">★</text>
+            </view>
+            <view class="aftercare-store-card__desc">{{item.desc}}</view>
+          </view>
+
+          <view class="aftercare-store-card__price">{{item.priceText}}</view>
+        </view>
+        <view class="aftercare-store-card__footer">
+          <button class="aftercare-store-card__button" hover-class="none" data-id="{{item.id}}" bindtap="enterAftercareStore">进入主页</button>
+        </view>
+      </view>
+
+      <view class="aftercare-store-more">更多门店距离太远，暂不显示</view>
+    </view>
+  </view>
+</view>

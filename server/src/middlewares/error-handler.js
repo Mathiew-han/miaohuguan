@@ -4,9 +4,10 @@
 
 function errorHandler(error, req, res, next) {
   console.error("[server-error]", error);
-  return res.status(500).json({
-    message: "服务异常",
-    detail: process.env.NODE_ENV === "development" ? error.message : undefined
+  return res.status(error.statusCode || 500).json({
+    message: error.statusCode ? error.message : "服务异常",
+    detail: process.env.NODE_ENV === "development" ? error.message : undefined,
+    ...(error.details ? { details: error.details } : {})
   });
 }
 

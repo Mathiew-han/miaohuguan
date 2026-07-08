@@ -6,7 +6,11 @@ Component({
     },
     actionText: {
       type: String,
-      value: "编辑"
+      value: ""
+    },
+    variant: {
+      type: String,
+      value: "standalone"
     }
   },
   methods: {

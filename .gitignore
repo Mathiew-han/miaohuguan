@@ -12,3 +12,25 @@ miniprogram/project.private.config.json
 # OS artifacts
 Thumbs.db
 .DS_Store
+
+# Local agent/runtime artifacts
+.agents/
+.codex/
+tmp/
+
+# Deployment archives / downloaded diagnostics
+*.tar.gz
+cdb_buy.js
+cdb_buy.map
+cdb_price.html
+
+# Generated document build artifacts
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Local business deliverables not needed for code deployment
+/合同/
+/页面demo/
+/登录logo.jpg

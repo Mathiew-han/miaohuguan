@@ -1,10 +1,65 @@
 .theme-page {
-  background: #f9f7f2;
+  background: var(--color-bg);
 }
 
 .glass-panel {
-  background: rgba(249, 247, 242, 0.72);
-  border: 1rpx solid rgba(198, 194, 207, 0.45);
+  background: var(--color-surface-soft);
+  border: 1rpx solid var(--color-border);
+  border-radius: 30rpx;
   backdrop-filter: blur(18rpx);
   -webkit-backdrop-filter: blur(18rpx);
+  box-shadow: var(--shadow-card-soft);
+  box-sizing: border-box;
+}
+
+.glass-shell {
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.76), transparent 28%),
+    radial-gradient(circle at 92% 10%, rgba(184, 159, 201, 0.16), transparent 32%),
+    linear-gradient(180deg, rgba(242, 228, 216, 0.26), rgba(249, 247, 242, 0) 420rpx);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1rpx solid var(--glass-border);
+  border-radius: 30rpx;
+  box-shadow:
+    0 12rpx 28rpx rgba(143, 95, 164, 0.075),
+    var(--glass-highlight);
+  box-sizing: border-box;
+}
+
+.glass-card-strong {
+  background: var(--glass-bg-strong);
+  border: 1rpx solid var(--glass-border);
+  border-radius: 34rpx;
+  box-shadow:
+    0 16rpx 36rpx rgba(143, 95, 164, 0.09),
+    var(--glass-highlight);
+  box-sizing: border-box;
+}
+
+.glass-card-soft {
+  background: var(--glass-bg-soft);
+  border: 1rpx solid var(--glass-border-soft);
+  border-radius: 24rpx;
+  box-sizing: border-box;
+}
+
+.glass-card-embedded {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.glass-row {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.glass-row + .glass-row {
+  border-top: 1rpx solid rgba(184, 159, 201, 0.14);
 }

@@ -1,7 +1,16 @@
 {
   "description": "上门喂猫微信小程序前端原型",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "file",
+        "value": "assets/buttons/pet-custom-3d.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/buttons/pet-custom-uv.png"
+      }
+    ],
     "include": []
   },
   "setting": {

@@ -3,7 +3,14 @@ function syncCustomTabBar(page, selected) {
     return;
   }
   const tabBar = page.getTabBar();
-  if (tabBar && typeof tabBar.setData === "function") {
+  if (!tabBar) {
+    return;
+  }
+  if (typeof tabBar.syncByRoute === "function") {
+    tabBar.syncByRoute(selected);
+    return;
+  }
+  if (typeof tabBar.setData === "function") {
     tabBar.setData({ selected });
   }
 }

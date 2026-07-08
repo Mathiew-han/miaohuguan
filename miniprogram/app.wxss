@@ -2,17 +2,65 @@
 @import "./styles/common.wxss";
 
 page {
-  background:
-    radial-gradient(circle at top left, rgba(184, 159, 201, 0.24), transparent 34%),
-    radial-gradient(circle at top right, rgba(242, 228, 216, 0.72), transparent 38%),
-    linear-gradient(180deg, #f9f7f2 0%, #f9f7f2 100%);
-  color: #b89fc9;
+  --color-bg: #f9f7f2;
+  --color-surface: rgba(255, 250, 252, 0.88);
+  --color-surface-soft: rgba(255, 250, 252, 0.74);
+  --color-primary: #b89fc9;
+  --color-primary-strong: #8f6da4;
+  --color-secondary: #c6c2cf;
+  --color-accent: #f2e4d8;
+  --color-heading: #3f3547;
+  --color-text: #4d4355;
+  --color-muted: #6f6572;
+  --color-subtle: #8f829a;
+  --color-border: rgba(177, 154, 190, 0.38);
+  --color-border-strong: rgba(184, 159, 201, 0.5);
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(255, 250, 252, 0.68)), rgba(255, 250, 252, 0.82);
+  --glass-bg-strong: radial-gradient(circle at 90% 8%, rgba(242, 228, 216, 0.42), transparent 32%), linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 250, 252, 0.68) 58%, rgba(242, 228, 216, 0.48)), rgba(255, 250, 252, 0.84);
+  --glass-bg-soft: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(249, 247, 242, 0.5)), rgba(255, 250, 252, 0.56);
+  --glass-row-bg: rgba(249, 247, 242, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-soft: rgba(184, 159, 201, 0.16);
+  --glass-highlight: inset 0 1rpx 0 rgba(255, 255, 255, 0.88);
+  --glass-blur: blur(16rpx);
+  --shadow-card: 0 24rpx 60rpx rgba(143, 95, 164, 0.14);
+  --shadow-card-soft: 0 14rpx 34rpx rgba(143, 95, 164, 0.1);
+  --shadow-press: 0 10rpx 24rpx rgba(143, 95, 164, 0.12);
+  --gradient-primary: linear-gradient(135deg, #b89fc9, #c6c2cf);
+  --gradient-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.64), rgba(255, 245, 248, 0.74));
+  background: var(--color-bg);
+  color: var(--color-text);
   font-size: 28rpx;
   line-height: 1.45;
 }
 
 .app-page {
   min-height: 100vh;
-  padding: calc(128rpx + env(safe-area-inset-top)) 28rpx calc(40rpx + env(safe-area-inset-bottom));
+  padding: calc(88rpx + env(safe-area-inset-top)) 28rpx calc(40rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
+  background:
+    radial-gradient(circle at 12% 2%, rgba(255, 255, 255, 0.64), transparent 28%),
+    linear-gradient(180deg, rgba(242, 228, 216, 0.28) 0%, rgba(249, 247, 242, 0) 42%);
+}
+
+.app-page.sub-page {
+  padding-top: 0;
+}
+
+.tab-page {
+  position: relative;
+  padding-bottom: calc(15vh + env(safe-area-inset-bottom));
+}
+
+.tab-page::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(15vh + env(safe-area-inset-bottom));
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(249, 247, 242, 0) 0%, rgba(249, 247, 242, 0.9) 42%, var(--color-bg) 100%);
 }

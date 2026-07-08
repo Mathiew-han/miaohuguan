@@ -1,6 +1,3 @@
 {
-  "navigationBarTitleText": "",
-  "usingComponents": {
-    "empty-state-panel": "/components/empty-state-panel/index"
-  }
+  "navigationBarTitleText": ""
 }

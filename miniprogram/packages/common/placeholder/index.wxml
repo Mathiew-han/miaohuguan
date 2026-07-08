@@ -1,4 +1,6 @@
-<view class="app-page placeholder-page">
+<view class="app-page sub-page placeholder-page">
+  <sub-page-nav title="{{title}}"></sub-page-nav>
+
   <view class="placeholder-card surface-card">
     <view class="pill">即将开放</view>
     <view class="placeholder-card__title">{{title}}</view>

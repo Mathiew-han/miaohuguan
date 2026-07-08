@@ -1,12 +1,12 @@
-const { getPetsViewModel } = require("../../../services/view-models");
+const { fetchPetsViewModel } = require("../../../services/business-api");
 
 Page({
   data: {
     pets: []
   },
-  onShow() {
+  async onShow() {
     this.setData({
-      pets: getPetsViewModel()
+      pets: await fetchPetsViewModel()
     });
   },
   addPet() {

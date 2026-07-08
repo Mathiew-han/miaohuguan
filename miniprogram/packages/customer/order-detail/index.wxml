@@ -1,32 +1,28 @@
-<view wx:if="{{detail}}" class="app-page">
-  <order-status-header
-    status="{{detail.status}}"
-    status-code="{{detail.statusCode}}"
-    title="{{detail.serviceName}} · {{detail.status}}"
-    subtitle="{{detail.schedule}} · {{detail.addressSummary}}"
-  ></order-status-header>
+﻿<view wx:if="{{detail}}" class="app-page sub-page order-detail-page">
+  <sub-page-nav title="订单详情"></sub-page-nav>
 
-  <view class="section detail-card surface-card">
-    <view class="section-title-main">服务时间与地点</view>
-    <view class="detail-line">{{detail.schedule}}</view>
-    <view class="detail-line">{{detail.addressSummary}}</view>
+  <view class="order-detail-hero">
+    <view class="order-detail-hero__badge">{{detail.status}}</view>
+    <view class="order-detail-hero__title">{{detail.serviceName}}</view>
+    <view class="order-detail-hero__desc">{{detail.schedule}}</view>
+    <view class="order-detail-hero__desc">{{detail.addressSummary}}</view>
   </view>
 
-  <view class="section detail-card surface-card">
-    <view class="section-title-main">宠托师信息</view>
+  <view class="detail-card">
+    <view class="detail-card__title">喵护官信息</view>
     <view class="detail-sitter">
       <view class="avatar-badge">{{detail.sitter.initials}}</view>
-      <view>
+      <view class="detail-sitter__main">
         <view class="detail-sitter__name">{{detail.sitter.name}}</view>
-        <view class="caption">⭐ {{detail.sitter.ratingText}} · {{detail.sitter.distanceText}}</view>
+        <view class="detail-sitter__meta">{{detail.sitter.ratingText}} · {{detail.sitter.distanceText}}</view>
       </view>
     </view>
   </view>
 
-  <view class="section detail-card surface-card">
-    <view class="section-title-main">宠物信息</view>
+  <view class="detail-card">
+    <view class="detail-card__title">服务宠物</view>
     <view class="list-column">
-      <pet-profile-card wx:for="{{detail.pets}}" wx:key="id" pet="{{item}}" action-text="查看"></pet-profile-card>
+      <pet-profile-card wx:for="{{detail.pets}}" wx:key="id" pet="{{item}}" action-text="查看" variant="embedded"></pet-profile-card>
     </view>
   </view>
 
@@ -38,12 +34,40 @@
     <price-breakdown-card items="{{detail.priceBreakdown}}" total-text="{{detail.amountText}}"></price-breakdown-card>
   </view>
 
-  <view class="section detail-card surface-card">
-    <view class="section-title-main">订单信息</view>
-    <view class="detail-meta"><text>订单号</text><text>{{detail.id}}</text></view>
-    <view class="detail-meta"><text>创建时间</text><text>{{detail.createdAt}}</text></view>
-    <view class="detail-meta"><text>更新时间</text><text>{{detail.updatedAt}}</text></view>
+  <view class="detail-card">
+    <view class="detail-card__title">订单信息</view>
+    <view class="soft-row"><text class="soft-row__label">订单号</text><text class="soft-row__value">{{detail.id}}</text></view>
+    <view class="soft-row"><text class="soft-row__label">创建时间</text><text class="soft-row__value">{{detail.createdAt}}</text></view>
+    <view class="soft-row"><text class="soft-row__label">更新时间</text><text class="soft-row__value">{{detail.updatedAt}}</text></view>
     <view class="detail-notes">{{detail.notes}}</view>
+  </view>
+
+  <view wx:if="{{detail.status === '待评价'}}" class="detail-card review-card">
+    <view class="detail-card__title">完成评价后结束订单</view>
+    <view class="review-card__desc">本次服务已完成，请先评价喵护官和服务过程，评价提交后订单才会进入已完成。</view>
+    <view class="review-stars">
+      <view
+        wx:for="{{reviewStars}}"
+        wx:key="value"
+        class="review-star {{item.active ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="selectReviewRating"
+      >★</view>
+    </view>
+    <textarea
+      class="review-textarea"
+      value="{{reviewContent}}"
+      placeholder="写下本次上门传膳的准时、沟通、凭证和宠物状态反馈"
+      placeholder-class="review-placeholder"
+      maxlength="200"
+      bindinput="onReviewInput"
+    ></textarea>
+  </view>
+
+  <view wx:if="{{detail.review}}" class="detail-card review-result-card">
+    <view class="detail-card__title">我的评价</view>
+    <view class="review-result-card__rating">{{detail.review.rating}} 分</view>
+    <view class="review-result-card__content">{{detail.review.content}}</view>
   </view>
 
   <view class="bottom-bar action-bar">
@@ -51,3 +75,4 @@
     <button class="btn-primary action-bar__button" hover-class="none" bindtap="handlePrimary">{{primaryAction}}</button>
   </view>
 </view>
+

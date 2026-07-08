@@ -1,4 +1,6 @@
-﻿<view wx:if="{{detail}}" class="detail-page">
+<view wx:if="{{detail}}" class="detail-page">
+  <sub-page-nav title="喵护官详情" compact="{{true}}"></sub-page-nav>
+
   <view class="profile-card">
     <view class="profile-card__avatar-wrap">
       <image class="profile-card__avatar" src="{{detail.avatarUrl}}" mode="aspectFill"></image>
@@ -19,25 +21,61 @@
     <view class="profile-card__intro">{{detail.bio}}</view>
   </view>
 
-  <view class="info-card">
-    <view class="info-card__head">
-      <view class="info-card__title">服务保障</view>
-      <view class="info-card__link">了解更多</view>
-    </view>
-    <view class="guarantee-grid">
-      <view wx:for="{{guarantees}}" wx:key="title" class="guarantee-grid__item">
-        <view class="guarantee-grid__icon">{{item.icon}}</view>
-        <view class="guarantee-grid__label">{{item.title}}</view>
+  <view wx:if="{{galleryPhotos.length}}" class="info-card gallery-card">
+    <view class="info-card__title">展示照片</view>
+    <scroll-view class="gallery-card__scroll" scroll-x="true" show-scrollbar="false">
+      <view class="gallery-card__track">
+        <image
+          wx:for="{{galleryPhotos}}"
+          wx:key="id"
+          class="gallery-card__image"
+          src="{{item.url}}"
+          mode="aspectFill"
+        ></image>
       </view>
-    </view>
+    </scroll-view>
   </view>
 
-  <view class="info-card">
-    <view class="info-card__title">提供服务</view>
-    <view class="service-grid">
-      <view wx:for="{{myServices}}" wx:key="label" class="service-grid__item">
-        <image class="service-grid__icon" src="{{item.icon}}" mode="aspectFit"></image>
-        <view class="service-grid__label">{{item.label}}</view>
+  <view class="info-card sitter-story-card">
+    <view class="sitter-story-tabs">
+      <view class="sitter-story-tab {{activeInfoTab === 'diary' ? 'active' : ''}}" data-tab="diary" bindtap="onInfoTabTap">宠托日记</view>
+      <view class="sitter-story-tab {{activeInfoTab === 'reviews' ? 'active' : ''}}" data-tab="reviews" bindtap="onInfoTabTap">家长评价</view>
+    </view>
+
+    <view wx:if="{{activeInfoTab === 'diary'}}" class="diary-list">
+      <view wx:if="{{diaryEntries.length}}">
+        <view wx:for="{{diaryEntries}}" wx:key="id" class="diary-item">
+          <view class="diary-item__time">{{item.time}}</view>
+          <view class="diary-item__text">{{item.text}}</view>
+          <view wx:if="{{item.videoTitle || item.videoPath}}" class="diary-item__video-card">
+            <video
+              wx:if="{{item.videoPath}}"
+              class="diary-item__video"
+              src="{{item.videoPath}}"
+              controls="{{true}}"
+              object-fit="cover"
+              show-center-play-btn="{{true}}"
+            ></video>
+            <view wx:else class="diary-item__video-placeholder">
+              <view class="diary-item__play">▶</view>
+              <view class="diary-item__video-copy">
+                <view class="diary-item__video-title">{{item.videoTitle}}</view>
+                <view wx:if="{{item.videoDuration}}" class="diary-item__video-duration">时长 {{item.videoDuration}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="diary-empty">暂无宠托日记，完成订单后会展示喵护官发布的服务记录。</view>
+    </view>
+
+    <view wx:else class="review-list">
+      <view wx:for="{{reviewItems}}" wx:key="id" class="review-item">
+        <view class="review-item__head">
+          <view class="review-item__user">{{item.user}}</view>
+          <view class="review-item__rating">{{item.rating}}分</view>
+        </view>
+        <view class="review-item__text">{{item.text}}</view>
       </view>
     </view>
   </view>
@@ -45,14 +83,23 @@
   <view class="info-card">
     <view class="info-card__title">服务范围</view>
     <view class="scope-map">
-      <image
-        wx:if="{{amapStaticMapUrl}}"
-        class="scope-map__image"
-        src="{{amapStaticMapUrl}}"
-        mode="aspectFill"
-      ></image>
-      <view wx:else class="scope-map__fallback">请先在 packages/customer/services/amap.js 配置高德 Web API Key</view>
-      <view class="scope-map__label">{{detail.locationName}} {{detail.distanceText}} 内可服务</view>
+      <map
+        id="sitterScopeMap"
+        class="scope-map__native"
+        latitude="{{mapLatitude}}"
+        longitude="{{mapLongitude}}"
+        scale="{{mapScale}}"
+        markers="{{mapMarkers}}"
+        circles="{{mapCircles}}"
+        show-location="{{showUserLocation}}"
+        enable-zoom="{{true}}"
+        enable-scroll="{{true}}"
+      ></map>
+      <view class="scope-map__label">{{detail.locationName}} {{detail.distanceText}} 内可服务 · 微信内置地图</view>
     </view>
+  </view>
+
+  <view class="detail-select-sitter-bar">
+    <button class="detail-select-sitter-button" hover-class="none" bindtap="chooseSitter">选择喵护官</button>
   </view>
 </view>

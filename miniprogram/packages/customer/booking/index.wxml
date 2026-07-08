@@ -1,99 +1,451 @@
-<view wx:if="{{sitter}}" class="app-page">
-  <view class="booking-section surface-card">
-    <view class="booking-section__step">01 选择宠物</view>
-    <view class="list-column">
-      <view
-        wx:for="{{pets}}"
-        wx:key="id"
-        class="select-card {{selectedPetId === item.id ? 'selected' : ''}}"
-        data-id="{{item.id}}"
-        bindtap="selectPet"
-      >
-        <pet-profile-card pet="{{item}}" action-text="查看"></pet-profile-card>
+﻿<view wx:if="{{sitter}}" class="app-page sub-page booking-page">
+  <sub-page-nav title="确认订单"></sub-page-nav>
+
+  <view class="booking-airmail"></view>
+
+  <view class="booking-list">
+    <view class="booking-row booking-address-row" bindtap="onAddressAction">
+      <view class="booking-row__main">
+        <view wx:if="{{hasAddresses && selectedAddress}}" class="booking-row__title">{{selectedAddress.title}}</view>
+        <view wx:else class="booking-row__title">点击添加服务地址</view>
+        <view wx:if="{{hasAddresses && selectedAddress}}" class="booking-row__desc">{{selectedAddress.detail}}</view>
+        <view wx:if="{{hasAddresses && selectedAddress.contact}}" class="booking-row__desc booking-row__desc--contact">{{selectedAddress.contact}}</view>
+      </view>
+      <view class="booking-row__chevron"></view>
+    </view>
+
+    <view class="booking-block">
+      <view class="booking-block__head">
+        <view class="booking-block__title">服务宠物</view>
+        <view wx:if="{{!pets.length}}" class="booking-block__hint">未添加宠物将不提供服务哦~</view>
+        <view class="booking-add-circle" bindtap="goPetEdit">+</view>
+      </view>
+
+      <view wx:if="{{displayPets.length}}" class="booking-pet-list {{petListExpanded ? 'expanded' : 'collapsed'}}">
+        <view
+          wx:for="{{displayPets}}"
+          wx:key="id"
+          class="booking-pet-card {{item.selected ? 'selected' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="selectPet"
+        >
+          <view class="booking-pet-card__avatar">{{item.initials}}</view>
+          <view class="booking-pet-card__name">{{item.name}}</view>
+          <view class="booking-pet-card__meta">{{item.type}}</view>
+          <view wx:if="{{item.selected}}" class="booking-pet-card__check"></view>
+        </view>
+        <view wx:if="{{displayPets.length > 2 && !petListExpanded}}" class="booking-pet-list__fade"></view>
+      </view>
+
+      <view wx:if="{{displayPets.length > 2}}" class="booking-pet-toggle" bindtap="togglePetList">
+        <view>{{petListExpanded ? '收起宠物' : '展开更多宠物'}}</view>
+        <view class="booking-pet-toggle__chevron {{petListExpanded ? 'up' : ''}}"></view>
+      </view>
+
+      <view wx:if="{{!displayPets.length}}" class="booking-empty-pet" bindtap="goPetEdit">
+        <view class="booking-empty-pet__plus"></view>
+        <view class="booking-empty-pet__text">添加宠物</view>
       </view>
     </view>
-    <button class="btn-outline booking-inline-btn" hover-class="none" bindtap="goPetEdit">新增宠物档案</button>
+
+    <view class="booking-row" bindtap="openTimeSheet">
+      <view class="booking-row__title">服务时间</view>
+      <view class="booking-row__right">
+        <view wx:if="{{selectedTime}}" class="booking-row__value">{{selectedTime}}</view>
+        <view wx:else class="booking-row__value">请选择服务时间</view>
+        <view class="booking-row__chevron"></view>
+      </view>
+    </view>
+
+    <view class="booking-row booking-row--sitter">
+      <view class="booking-sitter-head">
+        <view class="booking-row__main">
+          <view class="booking-row__title">喵护官</view>
+          <view class="booking-row__desc">{{sitter.name}} · {{sitter.distanceText}}</view>
+        </view>
+        <view class="booking-sitter-detail-link touchable" hover-class="button-hover" bindtap="openSitterList">
+          <text>查看详情</text>
+          <view class="booking-sitter-detail-link__chevron"></view>
+        </view>
+      </view>
+      <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="booking-sitter-scroll">
+        <view class="booking-sitter-list">
+          <view
+            wx:for="{{sitterOptions}}"
+            wx:key="id"
+            class="booking-sitter-chip {{selectedSitterId === item.id ? 'selected' : ''}} {{item.taskBusy ? 'disabled' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="selectSitter"
+          >
+            <view class="booking-sitter-chip__name">{{item.name}}</view>
+            <view class="booking-sitter-chip__status">{{item.statusText}}</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
   </view>
 
-  <view class="booking-section surface-card">
-    <view class="booking-section__step">02 选择服务地址</view>
-    <view class="list-column">
+  <view class="booking-service-card">
+    <view class="booking-service-card__visual">
+      <view class="booking-service-card__halo">
+      </view>
+      <image wx:if="{{serviceImageSrc}}" class="booking-service-card__image" src="{{serviceImageSrc}}" mode="aspectFit"></image>
+    </view>
+    <view class="booking-service-card__main">
+      <view class="booking-service-card__title">上门传膳</view>
+      <view class="booking-service-card__desc">基础内容：喂食、换水、铲屎</view>
+    </view>
+    <view class="booking-service-card__price">
+      <text>{{baseServicePriceText}}</text><text class="booking-service-card__unit">/次</text>
+    </view>
+  </view>
+
+  <view wx:if="{{serviceExtras.length}}" class="booking-extra-list">
+    <view
+      wx:for="{{serviceExtras}}"
+      wx:key="id"
+      class="booking-extra-card {{item.selected ? 'selected' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="toggleExtra"
+    >
+      <view class="booking-extra-card__icon">{{item.mark}}</view>
+      <view class="booking-extra-card__title">{{item.title}}</view>
+      <view class="booking-extra-card__price">{{item.priceText}}</view>
+      <view class="booking-extra-card__add">{{item.selected ? '✓' : '+'}}</view>
+    </view>
+  </view>
+
+  <view class="booking-info-stack">
+    <view class="booking-info-window">
+      <view class="booking-info-window__chrome">
+        <view class="booking-info-window__controls">
+          <view class="booking-info-window__dot booking-info-window__dot--close"></view>
+          <view class="booking-info-window__dot booking-info-window__dot--min"></view>
+          <view class="booking-info-window__dot booking-info-window__dot--max"></view>
+        </view>
+        <view class="booking-info-window__title">服务内容</view>
+      </view>
+      <view class="booking-info-window__body">
+        <view class="booking-info-row booking-info-row--blue">
+          <view class="booking-info-row__index">01</view>
+          <view class="booking-info-row__text">喂食：按要求给宠物放粮食或罐头零食。</view>
+        </view>
+        <view class="booking-info-row booking-info-row--green">
+          <view class="booking-info-row__index">02</view>
+          <view class="booking-info-row__text">换水：更换饮用水。</view>
+        </view>
+        <view class="booking-info-row booking-info-row--cream">
+          <view class="booking-info-row__index">03</view>
+          <view class="booking-info-row__text">铲屎：清理猫砂盆并打扫周围卫生。</view>
+        </view>
+        <view class="booking-info-row booking-info-row--blue">
+          <view class="booking-info-row__index">04</view>
+          <view class="booking-info-row__text">检查：检查宠物和环境状态，向主人确认异常情况。</view>
+        </view>
+        <view class="booking-info-row booking-info-row--green">
+          <view class="booking-info-row__index">05</view>
+          <view class="booking-info-row__text">报告：观察宠物身体和精神状态，如发现问题及时联系主人。</view>
+        </view>
+        <view class="booking-info-row booking-info-row--cream">
+          <view class="booking-info-row__index">06</view>
+          <view class="booking-info-row__text">异宠喂养：兔子、仓鼠、乌龟、金鱼、鹦鹉等异宠皆可下单此服务。</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="booking-info-window">
+      <view class="booking-info-window__chrome">
+        <view class="booking-info-window__controls">
+          <view class="booking-info-window__dot booking-info-window__dot--close"></view>
+          <view class="booking-info-window__dot booking-info-window__dot--min"></view>
+          <view class="booking-info-window__dot booking-info-window__dot--max"></view>
+        </view>
+        <view class="booking-info-window__title">上门传膳流程</view>
+      </view>
+      <view class="booking-flow">
+        <view class="booking-flow__item">
+          <view class="booking-flow__icon">1</view>
+          <view class="booking-flow__main">
+            <view class="booking-flow__title">专属服务群</view>
+            <view class="booking-flow__desc">平台为每一个客户创建专属服务群沟通。</view>
+          </view>
+        </view>
+        <view class="booking-flow__item">
+          <view class="booking-flow__icon">2</view>
+          <view class="booking-flow__main">
+            <view class="booking-flow__title">检查宠物和环境状态</view>
+            <view class="booking-flow__desc">每次服务开始，喵护官将检查宠物数量、状态和环境状态向主人确认。</view>
+          </view>
+        </view>
+        <view class="booking-flow__item">
+          <view class="booking-flow__icon">3</view>
+          <view class="booking-flow__main">
+            <view class="booking-flow__title">清洁食具及补充食物</view>
+            <view class="booking-flow__desc">每次上门均清洁食具，补充宠粮和饮用水。</view>
+          </view>
+        </view>
+        <view class="booking-flow__item">
+          <view class="booking-flow__icon">4</view>
+          <view class="booking-flow__main">
+            <view class="booking-flow__title">清洁猫砂盆</view>
+            <view class="booking-flow__desc">每次上门均清洁猫砂盆、铲屎，保持环境卫生整洁。</view>
+          </view>
+        </view>
+        <view class="booking-flow__item">
+          <view class="booking-flow__icon">5</view>
+          <view class="booking-flow__main">
+            <view class="booking-flow__title">服务录像</view>
+            <view class="booking-flow__desc">服务结束后，喵护官会反馈服务视频记录。</view>
+          </view>
+        </view>
+        <view class="booking-flow__item">
+          <view class="booking-flow__icon">6</view>
+          <view class="booking-flow__main">
+            <view class="booking-flow__title">发送服务报告</view>
+            <view class="booking-flow__desc">每次服务完成后，喵护官将发送宠物状态、图片视频和环境状态的汇总报告。</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="booking-info-window">
+      <view class="booking-info-window__chrome">
+        <view class="booking-info-window__controls">
+          <view class="booking-info-window__dot booking-info-window__dot--close"></view>
+          <view class="booking-info-window__dot booking-info-window__dot--min"></view>
+          <view class="booking-info-window__dot booking-info-window__dot--max"></view>
+        </view>
+        <view class="booking-info-window__title">收费标准介绍</view>
+      </view>
+      <view class="booking-fee-grid">
+        <view class="booking-fee-card">
+          <view class="booking-fee-card__label">基础服务</view>
+          <view class="booking-fee-card__value">¥68/次</view>
+        </view>
+        <view class="booking-fee-card">
+          <view class="booking-fee-card__label">夜间时段</view>
+          <view class="booking-fee-card__value">+¥20</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="booking-info-window">
+      <view class="booking-info-window__chrome">
+        <view class="booking-info-window__controls">
+          <view class="booking-info-window__dot booking-info-window__dot--close"></view>
+          <view class="booking-info-window__dot booking-info-window__dot--min"></view>
+          <view class="booking-info-window__dot booking-info-window__dot--max"></view>
+        </view>
+        <view class="booking-info-window__title">下单须知</view>
+      </view>
+      <view class="booking-notice-list">
+        <view class="booking-notice-item">预定后平台将在10分钟-5小时内为您分配喵护官，分配成功后客服建立服务群或电话联系您；如若分配失败，将在5小时内退款订单，退款金额原路返还。（客服工作时间：9:30-22:00）</view>
+        <view class="booking-notice-item">您需要提前3小时以上预约上门服务内容，下单之后可以联系客服加急为您分配喵护官。</view>
+        <view class="booking-notice-item">在分配喵护官之前，可直接点击订单详情申请退款，退款将在1个工作日内原路退回。</view>
+        <view class="booking-notice-item">因修改订单日期会影响喵护官的时间安排，如需修改订单日期，请在订单服务日期首天0时前取消订单、重新下单或联系专属客服协助修改。</view>
+        <view class="booking-notice-item">请确认您的宠物已接种疫苗，性格温顺无攻击性，不在发情期、怀孕期或哺乳期，且无任何生命体征或致命性传染性疾病等服务协议中所提及的情况。请确认您填写的信息真实、完整、无误并符合平台上门服务要求。</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="booking-option-section">
+    <view class="booking-option-row">
+      <view class="booking-option-row__title">喵护官性别</view>
+      <view class="booking-segment">
+        <view
+          wx:for="{{sitterGenderOptions}}"
+          wx:key="*this"
+          class="booking-segment__item {{sitterGenderPreference === item ? 'active' : ''}}"
+          data-value="{{item}}"
+          bindtap="selectSitterGender"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="booking-option-row">
+      <view>
+        <view class="booking-option-row__title">提前上门熟悉</view>
+        <view class="booking-option-row__desc">适合胆小、慢热或第一次服务的猫咪</view>
+      </view>
+      <view class="booking-switch-line" bindtap="toggleWarmup">
+        <view class="booking-switch-line__price">{{warmupPriceText}}</view>
+        <view class="booking-switch {{warmupSelected ? 'checked' : ''}}"></view>
+      </view>
+    </view>
+
+    <view class="booking-note">
+      <view class="booking-note__title">备注信息</view>
+      <textarea
+        class="booking-textarea"
+        placeholder="例如进门方式、喂食顺序、多猫分碗和钥匙位置等"
+        placeholder-class="booking-placeholder"
+        maxlength="200"
+        bindinput="onNotesInput"
+      ></textarea>
+    </view>
+  </view>
+
+  <view class="booking-agreement">
+    <view class="booking-agreement__check {{agreementAccepted ? 'checked' : ''}}" bindtap="toggleAgreement"></view>
+    <view class="booking-agreement__text" bindtap="toggleAgreement">
+      我已阅读并同意
+      <text class="booking-agreement__link" catchtap="openAgreement">《购买协议》</text>
+    </view>
+  </view>
+
+  <view class="booking-pay-bar">
+    <view class="booking-pay-bar__meta">
+      <text>合计：</text>
+      <text class="booking-pay-bar__amount">{{totalText}}</text>
+    </view>
+    <button class="booking-submit" hover-class="none" bindtap="submitBooking">提交并支付</button>
+  </view>
+
+  <view wx:if="{{timeSheetVisible}}" class="booking-sheet-mask" bindtap="closeTimeSheet"></view>
+  <view wx:if="{{timeSheetVisible}}" class="booking-time-sheet">
+    <view class="booking-time-sheet__head">
+      <view class="booking-time-sheet__title">选择服务时间</view>
+      <view class="booking-time-sheet__close" bindtap="closeTimeSheet"></view>
+    </view>
+
+    <block wx:if="{{timeSheetStep === 'date'}}">
+      <view class="booking-week-row">
+        <view wx:for="{{weekdays}}" wx:key="*this" class="booking-week-row__item">{{item}}</view>
+      </view>
+
+      <scroll-view scroll-y class="booking-calendar-scroll">
+        <view wx:for="{{timeMonthGroups}}" wx:key="key" class="booking-month">
+          <view class="booking-month__title">{{item.label}}</view>
+          <view class="booking-calendar-grid">
+            <view
+              wx:for="{{item.cells}}"
+              wx:for-item="day"
+              wx:key="key"
+              class="booking-calendar-day {{day.blank ? 'blank' : ''}} {{selectedDateKey === day.key ? 'selected' : ''}}"
+              data-key="{{day.key}}"
+              data-disabled="{{day.disabled ? 1 : 0}}"
+              bindtap="selectDate"
+            >
+              <block wx:if="{{!day.blank}}">
+                <view class="booking-calendar-day__num">{{day.day}}</view>
+                <view class="booking-calendar-day__price">{{day.priceText}}</view>
+              </block>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="booking-time-sheet__actions">
+        <button class="booking-sheet-cancel" hover-class="none" bindtap="closeTimeSheet">取消</button>
+        <button class="booking-sheet-confirm" hover-class="none" bindtap="goTimeSlotStep">下一步</button>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="booking-slot-title">选择上门时间段</view>
+      <view class="booking-slot-grid">
+        <view
+          wx:for="{{timeSlots}}"
+          wx:key="*this"
+          class="booking-slot {{selectedSlot === item ? 'selected' : ''}}"
+          data-slot="{{item}}"
+          bindtap="selectSheetSlot"
+        >
+          {{item}}
+        </view>
+      </view>
+
+      <view class="booking-time-sheet__actions">
+        <button class="booking-sheet-cancel" hover-class="none" bindtap="backTimeDateStep">上一步</button>
+        <button class="booking-sheet-confirm" hover-class="none" bindtap="confirmTimeSheet">确认</button>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{addressPickerVisible}}" class="booking-address-mask" bindtap="closeAddressPicker"></view>
+  <view wx:if="{{addressPickerVisible}}" class="booking-address-picker" catchtap="noop">
+    <view class="booking-address-sheet__handle"></view>
+    <view class="booking-address-picker__head">
+      <view>
+        <view class="booking-address-picker__eyebrow">服务地址</view>
+        <view class="booking-address-picker__title">选择上门位置</view>
+      </view>
+      <view class="booking-address-picker__close" bindtap="closeAddressPicker"></view>
+    </view>
+
+    <view class="booking-address-picker__list">
       <view
         wx:for="{{addresses}}"
         wx:key="id"
-        class="select-card address-card {{selectedAddressId === item.id ? 'selected' : ''}}"
+        class="booking-address-option {{selectedAddressId === item.id ? 'selected' : ''}}"
         data-id="{{item.id}}"
         bindtap="selectAddress"
       >
-        <view class="address-card__head">
-          <view>{{item.title}}</view>
-          <view wx:if="{{item.isDefault}}" class="pill">默认地址</view>
+        <view class="booking-address-option__main">
+          <view class="booking-address-option__title-row">
+            <view class="booking-address-option__title">{{item.title}}</view>
+            <view wx:if="{{item.isDefault}}" class="booking-address-option__tag">默认</view>
+          </view>
+          <view class="booking-address-option__detail">{{item.detail}}</view>
+          <view class="booking-address-option__contact">{{item.contact}}</view>
         </view>
-        <view class="caption">{{item.contact}}</view>
-        <view class="address-card__detail">{{item.detail}}</view>
+        <view class="booking-address-option__check"></view>
       </view>
     </view>
+
+    <view class="booking-address-picker__actions">
+      <button class="booking-address-picker__add" hover-class="button-hover" bindtap="createAddress">新增地址</button>
+    </view>
   </view>
 
-  <view class="booking-section surface-card">
-    <view class="booking-section__step">03 选择服务时间</view>
-    <view wx:for="{{timeGroups}}" wx:for-item="group" wx:key="label" class="time-group">
-      <view class="time-group__label">{{group.label}}</view>
-      <view class="time-slot-grid">
-        <view
-          wx:for="{{group.slots}}"
-          wx:for-item="slot"
-          wx:key="label"
-          class="time-slot {{selectedTime === (group.label + ' ' + slot.label) ? 'selected' : ''}} {{slot.disabled ? 'disabled' : ''}}"
-          data-group="{{group.label}}"
-          data-slot="{{slot.label}}"
-          data-disabled="{{slot.disabled ? 1 : 0}}"
-          bindtap="selectTime"
-        >
-          {{slot.label}}
+  <view wx:if="{{addressFormVisible}}" class="booking-address-mask" catchtap="closeAddressForm"></view>
+  <view wx:if="{{addressFormVisible}}" class="booking-address-sheet" catchtap="noop">
+    <view class="booking-address-sheet__handle"></view>
+    <view class="booking-address-sheet__head">
+      <view>
+        <view class="booking-address-sheet__title">新增服务地址</view>
+        <view class="booking-address-sheet__desc">请补全门牌号、电话和联系人，喵护官会按此信息上门。</view>
+      </view>
+      <view class="booking-address-sheet__close" bindtap="closeAddressForm"></view>
+    </view>
+
+    <view class="booking-address-form">
+      <view class="booking-address-form__field">
+        <view class="booking-address-form__label">地址名称</view>
+        <input class="booking-address-form__input" value="{{addressForm.title}}" data-field="title" placeholder="例如家里、公司附近" placeholder-class="booking-address-form__placeholder" bindinput="onAddressFormInput" />
+      </view>
+
+      <view class="booking-address-form__field">
+        <view class="booking-address-form__label">服务位置</view>
+        <view class="booking-address-form__input-row">
+          <input class="booking-address-form__input booking-address-form__input--inline" value="{{addressForm.baseAddress}}" data-field="baseAddress" placeholder="小区 / 街道 / 楼栋" placeholder-class="booking-address-form__placeholder" bindinput="onAddressFormInput" />
+          <view class="booking-address-form__map" bindtap="chooseLocationForAddressForm">定位</view>
+        </view>
+      </view>
+
+      <view class="booking-address-form__field">
+        <view class="booking-address-form__label">门牌号</view>
+        <input class="booking-address-form__input" value="{{addressForm.houseNumber}}" data-field="houseNumber" placeholder="例如 12 号 803" placeholder-class="booking-address-form__placeholder" bindinput="onAddressFormInput" />
+      </view>
+
+      <view class="booking-address-form__field-row">
+        <view class="booking-address-form__field booking-address-form__field--half">
+          <view class="booking-address-form__label">联系人</view>
+          <input class="booking-address-form__input" value="{{addressForm.contactName}}" data-field="contactName" placeholder="姓名" placeholder-class="booking-address-form__placeholder" bindinput="onAddressFormInput" />
+        </view>
+        <view class="booking-address-form__field booking-address-form__field--half">
+          <view class="booking-address-form__label">联系电话</view>
+          <input class="booking-address-form__input" value="{{addressForm.phone}}" data-field="phone" type="number" maxlength="11" placeholder="手机号" placeholder-class="booking-address-form__placeholder" bindinput="onAddressFormInput" />
         </view>
       </view>
     </view>
-  </view>
 
-  <view class="booking-section surface-card">
-    <view class="booking-section__step">04 确认宠托师</view>
-    <view class="booking-sitter">
-      <view class="avatar-badge">{{sitter.initials}}</view>
-      <view class="booking-sitter__main">
-        <view class="booking-sitter__name">{{sitter.name}}</view>
-        <view class="meta-row">
-          <view class="pill">⭐ {{sitter.ratingText}}</view>
-          <view class="caption">{{sitter.distanceText}}</view>
-        </view>
-      </view>
+    <view class="booking-address-sheet__actions">
+      <button class="booking-address-sheet__cancel" hover-class="none" bindtap="closeAddressForm">取消</button>
+      <button class="booking-address-sheet__save" hover-class="none" bindtap="saveAddressFromForm">保存并使用</button>
     </view>
-  </view>
-
-  <view class="booking-section surface-card">
-    <view class="booking-section__step">05 备注需求</view>
-    <textarea
-      class="booking-textarea"
-      placeholder="例如进门方式、喂食顺序、是否需要陪玩、药物说明等"
-      placeholder-class="booking-placeholder"
-      maxlength="200"
-      bindinput="onNotesInput"
-    ></textarea>
-  </view>
-
-  <view class="section">
-    <price-breakdown-card items="{{priceItems}}" total-text="{{totalText}}"></price-breakdown-card>
-  </view>
-
-  <view class="booking-section surface-card">
-    <view class="booking-section__step">服务须知</view>
-    <view class="caption" bindtap="toggleNotice">{{noticeExpanded ? '收起说明' : '展开说明'}}</view>
-    <view wx:if="{{noticeExpanded}}" class="booking-notice">
-      下单后先支付，支付成功进入待接单。宠托师完成服务后需上传视频凭证，用户可在订单详情查看服务留痕。
-    </view>
-  </view>
-
-  <view class="bottom-bar">
-    <button class="btn-primary booking-submit" hover-class="none" bindtap="submitBooking">提交并支付</button>
   </view>
 </view>
+

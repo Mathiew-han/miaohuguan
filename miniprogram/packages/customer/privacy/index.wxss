@@ -1,0 +1,68 @@
+@import "../../../styles/common.wxss";
+
+.privacy-page {
+  background:
+    radial-gradient(circle at 50% 4%, rgba(255, 255, 255, 0.78), transparent 24%),
+    linear-gradient(180deg, rgba(242, 228, 216, 0.25), var(--color-bg) 420rpx);
+}
+
+.privacy-section {
+  padding: 0 28rpx;
+  border-radius: 30rpx;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 250, 252, 0.68)),
+    rgba(255, 250, 252, 0.8);
+  border: 1rpx solid rgba(184, 159, 201, 0.22);
+  box-shadow: 0 12rpx 28rpx rgba(143, 95, 164, 0.07);
+  box-sizing: border-box;
+}
+
+.privacy-block {
+  padding: 26rpx 0;
+}
+
+.privacy-block + .privacy-block {
+  border-top: 1rpx solid rgba(184, 159, 201, 0.14);
+}
+
+.privacy-block__title {
+  color: #3f3547;
+  font-size: 30rpx;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.privacy-block__list {
+  margin-top: 14rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.privacy-block__item {
+  color: var(--color-muted);
+  font-size: 24rpx;
+  line-height: 1.58;
+}
+
+.privacy-contact {
+  width: 100%;
+  height: 84rpx;
+  margin-top: 26rpx;
+  padding: 0;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: var(--gradient-primary);
+  box-shadow: 0 16rpx 30rpx rgba(143, 95, 164, 0.18);
+  font-size: 28rpx;
+  line-height: 84rpx;
+  font-weight: 800;
+  box-sizing: border-box;
+}
+
+.privacy-contact::after {
+  border: none;
+}

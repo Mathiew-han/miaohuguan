@@ -1,6 +1,6 @@
 # 宠物小程序项目说明
 
-本仓库包含微信小程序前端与后端服务初始化工程，面向「上门喂猫/宠托师灵活用工」场景，支持角色化流程、订单流转、高德地图能力与后台运营入口。
+本仓库包含微信小程序前端与后端服务初始化工程，面向「上门喂猫/宠托师灵活用工」场景，支持角色化流程、订单流转、微信内置地图与定位能力、后台运营入口。
 
 ## 目录结构
 
@@ -16,9 +16,9 @@
 ├─ server/               # 后端服务（本次新增）
 │  ├─ src/
 │  │  ├─ config/         # 环境配置
-│  │  ├─ lib/            # 仓储与高德地图封装
+│  │  ├─ lib/            # 仓储、上传与对象存储封装
 │  │  ├─ middlewares/    # 鉴权与异常处理
-│  │  └─ modules/        # auth/users/sitters/orders/map/admin
+│  │  └─ modules/        # auth/users/sitters/orders/media/admin
 │  ├─ sql/
 │  │  └─ schema.sql      # PostgreSQL 初始表结构
 │  ├─ .env.example
@@ -30,7 +30,7 @@
 
 - 主包页面：`home/sitters/community/orders/profile/auth-login`
 - 分包页面：`packages/customer`、`packages/sitter`、`packages/common`
-- 现有服务层：`services/mock-data.js`、`services/session.js`、`services/order-store.js`、`services/amap.js`
+- 现有服务层：`services/mock-data.js`、`services/session.js`、`services/order-store.js`、`services/cloud-api.js`
 - 角色链路：`customer` → `sitter_pending` → `sitter_active`
 
 ## 后端架构说明（已启动）
@@ -44,29 +44,24 @@
   - `users`：用户信息、宠物、地址
   - `sitters`：宠托师列表、可接订单池
   - `orders`：下单、查单、接单状态流转
-  - `map`：高德静态地图链接生成（服务端持有 Key）
+  - `media`：头像上传、默认头像配置、COS 资源访问
   - `admin`：后台概览、审核列表示例
 
-## 微信云开发架构（本次完成）
+## 头像存储架构（腾讯云 COS + 外部后端）
 
-- 云函数目录：`cloudfunctions/`（已配置到 `project.config.json` 的 `cloudfunctionRoot`）
-- `petApi` 云函数采用单入口多动作：
-  - `authLogin`
-  - `getUserProfile`
-  - `getDefaultAvatars`
-  - `bindAvatar`
-  - `listUserPets`
-  - `listUserAddresses`
-  - `listSitters`
-  - `listOrders`
-  - `createOrder`
-  - `acceptOrder`
-  - `listPoolOrders`
-  - `adminDashboard`
-  - `mapStatic`
-- `dbBootstrap` 云函数用于一键创建集合并灌入种子数据
-- 小程序已新增 `miniprogram/services/cloud-api.js`，登录页已改为调用云函数登录
-- 已新增头像云端机制：用户/宠托师头像上传到云存储，未上传时使用云端匿名默认头像
+- 小程序头像不再写入代码目录，也不依赖 `wx.cloud.uploadFile`
+- 小程序通过 `wx.uploadFile` 上传到外部后端：`POST /api/media/avatar/upload`
+- 后端接收图片后，转存到腾讯云 COS，并返回可直接展示的 `avatarUrl`
+- 数据层只保存头像 URL，便于小程序端和外部管理后台共用
+- 默认头像通过 `GET /api/media/avatar-defaults` 获取，也可以通过 `PUT /api/media/avatar-defaults` 更新
+- 推荐将 `COS_PUBLIC_BASE_URL` 配置为已绑定 COS 的自定义域名或 CDN 域名
+
+当前实现涉及：
+
+- 小程序接口配置：`miniprogram/services/cloud-config.js`
+- 小程序头像上传：`miniprogram/services/avatar-cloud.js`
+- 后端头像路由：`server/src/modules/media/routes.js`
+- 腾讯云 COS 封装：`server/src/lib/cos-client.js`
 
 ## 数据库架构（MVP）
 
@@ -82,12 +77,13 @@
 - `settlements`、`payout_batches`（灵活用工结算）
 - `admin_users`、`admin_roles`、`audit_logs`
 
-## 高德地图 API 接入建议
+## 微信内置地图与定位
 
-- 小程序仅上传经纬度，后端统一调用高德 Web 服务
-- 将 `AMAP_WEB_API_KEY` 存放在 `server/.env`，避免前端明文暴露
-- 现有演示接口：`GET /api/map/static-map`
-- 云函数模式下可调用 `petApi` 的 `mapStatic` action
+- 宠托师详情页使用微信小程序原生 `map` 组件展示服务范围，不再依赖高德静态地图链接
+- 小程序通过 `wx.getLocation({ type: "gcj02" })` 获取用户当前位置，并用 `show-location` 展示用户位置
+- 通过 `wx.openLocation` 打开微信内置地图查看宠托师服务点位
+- `miniprogram/app.json` 已声明 `scope.userLocation` 权限说明和 `requiredPrivateInfos: ["getLocation"]`
+- 不再需要 `AMAP_WEB_API_KEY` 或后端 `/api/map/static-map` 接口
 
 ## 灵活用工（宠托师）关键流程
 
@@ -109,25 +105,45 @@ npm run dev
 
 默认地址：`http://localhost:3000`
 
-### 2) 启用微信云开发（推荐）
+`.env` 需要至少补齐以下配置：
 
-1. 打开微信开发者工具，确认项目已关联云开发环境。
-2. 在 `miniprogram/services/cloud-config.js` 填入你的 `CLOUD_ENV_ID`。
-3. 右键 `cloudfunctions/petApi` 与 `cloudfunctions/dbBootstrap` 分别执行“上传并部署：云端安装依赖”。
-4. 调用一次 `dbBootstrap`（云函数测试）初始化集合和种子数据。
-5. 重新编译小程序，使用登录页触发 `petApi.authLogin`。
+```bash
+COS_SECRET_ID=你的腾讯云密钥 ID
+COS_SECRET_KEY=你的腾讯云密钥 Key
+COS_BUCKET=你的存储桶名
+COS_REGION=ap-shanghai
+COS_PUBLIC_BASE_URL=https://static.your-domain.com
+```
+
+说明：
+
+- `COS_PUBLIC_BASE_URL` 建议使用已绑定到 COS 的自定义源站域名或 CDN 域名
+- 小程序展示头像时直接使用这个域名返回的 URL
+- 外部管理后台也应复用同一套 URL 读写逻辑
+
+### 2) 配置小程序域名
+
+在微信公众平台或开发者工具中，至少配置以下域名：
+
+1. `request` 合法域名：你的后端 API 域名，例如 `https://api.your-domain.com`
+2. `uploadFile` 合法域名：同上，如果头像上传仍走同一后端域名
+3. `downloadFile` 合法域名：你的 COS 自定义域名或 CDN 域名，例如 `https://static.your-domain.com`
+
+本地调试时，`miniprogram/services/cloud-config.js` 里可以暂时指向 `http://127.0.0.1:3000/api`；真机和正式版必须切换到 HTTPS 正式域名。
 
 ### 3) 核心接口示例
 
 - `GET /health`
 - `POST /api/auth/login`
 - `GET /api/users/me`
+- `GET /api/media/avatar-defaults`
+- `PUT /api/media/avatar-defaults`
+- `POST /api/media/avatar/upload`
 - `GET /api/orders/list`
 - `POST /api/orders/create`
 - `POST /api/orders/:orderId/accept`
 - `GET /api/sitters/list`
 - `GET /api/sitters/pool-orders`
-- `GET /api/map/static-map`
 - `GET /admin-api/dashboard`
 
 ## 下一步建议

@@ -1,73 +1,120 @@
-<view class="app-page">
-  <view class="community-hero surface-card">
-    <view class="pill pill-dark">养宠交流 · 知识沉淀</view>
-    <view class="community-hero__title">社区</view>
-    <view class="community-hero__desc">
-      把真实喂养经验、服务知识和问答交流放在一个更轻、更透的 Glassmorphism 视觉里，保持内容区友好但不过度喧闹。
-    </view>
-  </view>
-
-  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="section">
-    <view class="chip-row">
-      <view
-        wx:for="{{tabs}}"
-        wx:key="key"
-        class="chip {{activeTab === item.key ? 'active' : ''}}"
-        data-key="{{item.key}}"
-        bindtap="onTabTap"
-      >
-        {{item.label}}
+<view class="app-page tab-page community-page">
+  <block wx:if="{{mode === 'sitterMine'}}">
+    <view class="sitter-profile-page">
+      <view class="sitter-profile-cover">
+        <image wx:if="{{sitterProfileCoverSrc}}" class="sitter-profile-cover__image" src="{{sitterProfileCoverSrc}}" mode="aspectFill"></image>
+        <view class="sitter-profile-cover__shade"></view>
       </view>
-    </view>
-  </scroll-view>
 
-  <view wx:if="{{activeTab === 'feeds'}}" class="section">
-    <section-heading title="精选动态" subtitle="真实经验优先，避免社区信息流过于噪杂"></section-heading>
-    <view class="list-column">
-      <view wx:for="{{feeds}}" wx:key="title" class="community-card surface-card">
-        <view class="community-card__head">
-          <view>
-            <view class="community-card__author">{{item.author}}</view>
-            <view class="caption">{{item.role}}</view>
+      <view class="sitter-profile-content">
+        <view class="sitter-profile-hero">
+          <view class="sitter-profile-hero__top">
+            <view class="avatar-badge sitter-profile-hero__avatar-wrap">
+              <image wx:if="{{sitterProfile.avatarUrl}}" class="sitter-profile-hero__avatar" src="{{sitterProfile.avatarUrl}}" mode="aspectFill"></image>
+              <text wx:else>{{sitterProfile.initials}}</text>
+            </view>
+            <view class="sitter-profile-hero__main">
+              <view class="sitter-profile-hero__name-row">
+                <view class="sitter-profile-hero__name">{{sitterProfile.name}}</view>
+                <view class="sitter-profile-hero__status">{{sitterProfile.statusText}}</view>
+              </view>
+              <view class="sitter-profile-hero__phone">{{sitterProfile.phoneText}}</view>
+              <view class="sitter-profile-hero__intro">{{sitterProfile.intro}}</view>
+            </view>
           </view>
-          <view class="pill">{{item.stats}}</view>
+
+          <view class="sitter-profile-hero__benefits">
+            <view
+              wx:for="{{sitterProfileBenefits}}"
+              wx:key="label"
+              class="sitter-profile-hero__benefit touchable"
+              hover-class="button-hover"
+              data-action="{{item.action}}"
+              bindtap="onSitterBenefitTap"
+            >
+              <view>
+                <view class="sitter-profile-hero__benefit-label">{{item.label}}</view>
+                <view class="sitter-profile-hero__benefit-value">{{item.value}}</view>
+              </view>
+              <view class="sitter-profile-hero__benefit-arrow"></view>
+            </view>
+          </view>
         </view>
-        <view class="community-card__title">{{item.title}}</view>
-        <view class="community-card__content">{{item.content}}</view>
-        <view class="tag-list">
-          <view wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</view>
+
+        <view class="section sitter-profile-section">
+          <view class="sitter-quick-grid">
+            <view
+              wx:for="{{sitterActions}}"
+              wx:key="key"
+              class="sitter-quick-grid__item touchable"
+              hover-class="button-hover"
+              data-action="{{item.key}}"
+              bindtap="onSitterMineAction"
+            >
+              <image class="sitter-quick-grid__icon" src="{{item.icon}}" mode="aspectFit"></image>
+              <view class="sitter-quick-grid__title">{{item.title}}</view>
+            </view>
+          </view>
         </view>
+
+        <view class="section sitter-profile-section">
+          <view class="sitter-profile-section__title">账户服务</view>
+          <view class="sitter-setting-list">
+            <view
+              wx:for="{{sitterSettings}}"
+              wx:key="title"
+              class="sitter-setting-item touchable"
+              hover-class="button-hover"
+              data-action="{{item.action}}"
+              bindtap="onSitterSettingTap"
+            >
+              <view>
+                <view class="sitter-setting-item__title">{{item.title}}</view>
+                <view class="sitter-setting-item__desc">{{item.desc}}</view>
+              </view>
+              <view class="sitter-setting-item__arrow"></view>
+            </view>
+          </view>
+        </view>
+
+        <button class="sitter-profile-logout-btn" hover-class="none" bindtap="logoutSitter">退出登录</button>
       </view>
     </view>
-  </view>
+  </block>
 
-  <view wx:if="{{activeTab === 'knowledge'}}" class="section">
-    <section-heading title="养宠知识" subtitle="内容卡片必须标注来源，正式版可接外部链接"></section-heading>
-    <view class="list-column">
-      <view wx:for="{{knowledge}}" wx:key="title" class="community-card surface-card">
-        <view class="community-card__title">{{item.title}}</view>
-        <view class="community-card__content">{{item.summary}}</view>
-        <view class="community-card__source">{{item.source}}</view>
-        <button class="btn-outline community-card__button" hover-class="none" bindtap="onOpenSource">查看来源</button>
+  <block wx:else>
+    <view class="aftercare-store-page" style="padding-top: {{aftercareContentTop}}px;">
+      <view class="aftercare-location-pill touchable" style="top: {{navTop}}px; height: {{navHeight}}px;" hover-class="button-hover" bindtap="chooseAftercareLocation">
+        <view class="aftercare-location__pin"></view>
+        <text class="aftercare-location__text">{{aftercareLocationText}}</text>
+        <view class="aftercare-location__chevron"></view>
+      </view>
+
+      <view class="aftercare-store-list">
+        <view wx:for="{{visibleAftercareStores}}" wx:key="id" class="aftercare-store-card">
+          <view class="aftercare-store-card__body">
+            <view class="aftercare-store-card__image-wrap">
+              <image class="aftercare-store-card__image" src="{{item.image}}" mode="aspectFill"></image>
+              <view class="aftercare-store-card__distance">{{item.distance}}</view>
+            </view>
+
+            <view class="aftercare-store-card__main">
+              <view class="aftercare-store-card__name">{{item.name}}</view>
+              <view class="aftercare-store-card__stars">
+                <text wx:for="{{item.rating}}" wx:for-item="star" wx:key="*this">★</text>
+              </view>
+              <view class="aftercare-store-card__desc">{{item.desc}}</view>
+            </view>
+
+            <view class="aftercare-store-card__price">{{item.priceText}}</view>
+          </view>
+          <view class="aftercare-store-card__footer">
+            <button class="aftercare-store-card__button" hover-class="none" data-id="{{item.id}}" bindtap="enterAftercareStore">进入主页</button>
+          </view>
+        </view>
+
+        <view class="aftercare-store-more">更多门店距离太远，暂不显示</view>
       </view>
     </view>
-  </view>
-
-  <view wx:if="{{activeTab === 'qa'}}" class="section">
-    <role-entry-card
-      title="发布你的问题"
-      subtitle="演示版先保留提问入口和氛围样式，正式版可扩展匿名提问、回答和最佳答案。"
-      action-text="去提问"
-      tone="light"
-      bindtapcard="onPostQuestion"
-    ></role-entry-card>
-
-    <view class="section list-column">
-      <view wx:for="{{questions}}" wx:key="title" class="community-card surface-card">
-        <view class="community-card__title">{{item.title}}</view>
-        <view class="community-card__content">{{item.detail}}</view>
-        <view class="caption">{{item.replies}} 条回答</view>
-      </view>
-    </view>
-  </view>
+  </block>
 </view>

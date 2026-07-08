@@ -1,14 +1,30 @@
-<scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="feature-scroll">
-  <view class="feature-scroll__row">
+<view class="feature-grid">
+  <view
+    wx:if="{{primaryItem}}"
+    class="feature-pill feature-pill--primary"
+    data-index="{{primaryItem.featureIndex}}"
+    bindtap="onTapItem"
+  >
+    <view class="feature-pill__content">
+      <view class="feature-pill__title feature-pill__title--primary">{{primaryItem.title}}</view>
+      <view class="feature-pill__subtitle">{{primaryItem.subtitle || '完善资料，开启接单'}}</view>
+    </view>
+    <image wx:if="{{primaryDecorSrc}}" class="feature-pill__decor" src="{{primaryDecorSrc}}" mode="aspectFit"></image>
+  </view>
+
+  <view wx:if="{{secondaryItems.length}}" class="feature-grid__secondary">
     <view
-      wx:for="{{items}}"
+      wx:for="{{secondaryItems}}"
       wx:key="title"
-      class="feature-pill surface-card-soft"
-      data-index="{{index}}"
+      class="feature-pill feature-pill--secondary"
+      data-index="{{item.featureIndex}}"
       bindtap="onTapItem"
     >
+      <view class="feature-pill__icon-wrap">
+        <image wx:if="{{item.icon}}" class="feature-pill__icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <view wx:else class="feature-pill__icon-fallback">{{item.fallbackInitial}}</view>
+      </view>
       <view class="feature-pill__title">{{item.title}}</view>
-      <view wx:if="{{item.badge}}" class="feature-pill__badge">{{item.badge}}</view>
     </view>
   </view>
-</scroll-view>
+</view>

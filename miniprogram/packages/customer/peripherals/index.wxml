@@ -1,0 +1,119 @@
+<view class="app-page sub-page shop-page">
+  <sub-page-nav title="个性化宠物定制"></sub-page-nav>
+
+  <view class="shop-hero">
+    <view class="shop-hero__eyebrow">{{hero.eyebrow}}</view>
+    <view class="shop-hero__title">{{hero.title}}</view>
+    <view class="shop-hero__desc">{{hero.description}}</view>
+    <view class="shop-hero__tabs">
+      <view
+        wx:for="{{categories}}"
+        wx:key="key"
+        class="shop-hero__tab {{activeCategory === item.key ? 'selected' : ''}} touchable"
+        hover-class="button-hover"
+        data-key="{{item.key}}"
+        bindtap="onCategoryTap"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{currentCategory}}" class="custom-section">
+    <view class="custom-section__head">
+      <view class="custom-section__copy">
+        <view class="custom-section__eyebrow">{{currentCategory.eyebrow}}</view>
+        <view class="custom-section__title">{{currentCategory.title}}</view>
+        <view class="custom-section__desc">{{currentCategory.description}}</view>
+      </view>
+      <view class="custom-section__mark">{{currentCategory.label}}</view>
+    </view>
+
+    <view class="custom-service-list">
+      <view
+        wx:for="{{visibleProducts}}"
+        wx:key="id"
+        class="custom-service-card custom-service-card--{{item.category}} touchable"
+        hover-class="button-hover"
+        data-id="{{item.id}}"
+        bindtap="onProductTap"
+      >
+        <view class="custom-service-card__media">
+          <image class="custom-service-card__image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="custom-service-card__shade"></view>
+          <view class="custom-service-card__badge">{{item.badge}}</view>
+        </view>
+        <view class="custom-service-card__body">
+          <view class="custom-service-card__topline">
+            <view class="custom-service-card__title">{{item.title}}</view>
+            <view class="custom-service-card__action">
+              <text>{{item.ctaText}}</text>
+              <text class="custom-service-card__arrow"></text>
+            </view>
+          </view>
+          <view class="custom-service-card__subtitle">{{item.subtitle}}</view>
+          <view class="custom-service-card__consult">{{item.consultText}}</view>
+          <view class="custom-service-card__tags">
+            <view wx:for="{{item.tags}}" wx:key="*this" class="custom-service-card__tag">{{item}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{detailVisible}}" class="custom-product-mask" bindtap="closeProductDetail"></view>
+  <view wx:if="{{detailVisible}}" class="custom-product-sheet" catchtap="noop">
+    <scroll-view class="custom-product-sheet__scroll" scroll-y>
+      <view class="custom-product-sheet__media">
+        <image class="custom-product-sheet__image" src="{{selectedProduct.image}}" mode="aspectFill"></image>
+        <view class="custom-product-sheet__close" bindtap="closeProductDetail"></view>
+      </view>
+
+      <view class="custom-product-summary">
+        <view class="custom-product-summary__badge">{{selectedProduct.badge}}</view>
+        <view class="custom-product-summary__title">{{selectedProduct.title}}</view>
+        <view class="custom-product-summary__subtitle">{{selectedProduct.subtitle}}</view>
+        <view class="custom-product-summary__consult">{{selectedProduct.consultText}}</view>
+        <view class="custom-product-summary__tags">
+          <view wx:for="{{selectedProduct.tags}}" wx:key="*this" class="custom-product-summary__tag">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="custom-product-block">
+        <view class="custom-product-block__title">定制说明</view>
+        <view class="custom-product-block__text">{{selectedProduct.detailText}}</view>
+      </view>
+
+      <view class="custom-product-block">
+        <view class="custom-product-block__title">定制规格</view>
+        <view class="custom-product-specs">
+          <view wx:for="{{selectedProduct.specs}}" wx:key="label" class="custom-product-spec">
+            <view class="custom-product-spec__label">{{item.label}}</view>
+            <view class="custom-product-spec__value">{{item.value}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="custom-product-block custom-product-block--last">
+        <view class="custom-product-block__title">下单流程</view>
+        <view class="custom-product-steps">
+          <view wx:for="{{selectedProduct.steps}}" wx:key="*this" class="custom-product-step">
+            <view class="custom-product-step__index">{{index + 1}}</view>
+            <view class="custom-product-step__text">{{item}}</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="custom-product-bar">
+      <button
+        class="custom-product-bar__primary"
+        open-type="contact"
+        hover-class="button-hover"
+        bindtap="contactSupport"
+      >
+        联系客服定制
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,20 @@
+<view class="app-page sub-page privacy-page">
+  <sub-page-nav title="隐私与协议"></sub-page-nav>
+
+  <view class="page-hero privacy-hero">
+    <view class="page-hero__eyebrow">账号服务</view>
+    <view class="page-hero__title">隐私与协议</view>
+    <view class="page-hero__desc">查看平台服务约定、隐私使用说明和客服入口。</view>
+  </view>
+
+  <view class="section privacy-section">
+    <view wx:for="{{sections}}" wx:key="title" class="privacy-block">
+      <view class="privacy-block__title">{{item.title}}</view>
+      <view class="privacy-block__list">
+        <view wx:for="{{item.items}}" wx:for-item="text" wx:key="*this" class="privacy-block__item">{{text}}</view>
+      </view>
+    </view>
+  </view>
+
+  <button class="privacy-contact" open-type="contact" hover-class="button-hover" bindtap="contactSupport">联系客服</button>
+</view>

@@ -6,14 +6,14 @@
 
 .approval-panel.status-pending {
   background:
-    linear-gradient(145deg, rgba(249, 247, 242, 0.66), rgba(242, 228, 216, 0.36)),
-    rgba(249, 247, 242, 0.38);
+    linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(255, 245, 248, 0.52)),
+    var(--color-surface);
 }
 
 .approval-panel.status-approved {
   background:
-    linear-gradient(145deg, rgba(242, 228, 216, 0.66), rgba(249, 247, 242, 0.3)),
-    rgba(249, 247, 242, 0.38);
+    linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(242, 250, 245, 0.58)),
+    var(--color-surface);
 }
 
 .approval-panel__eyebrow {
@@ -21,21 +21,22 @@
   padding: 10rpx 16rpx;
   border-radius: 999rpx;
   font-size: 22rpx;
-  color: #b89fc9;
-  background: rgba(242, 228, 216, 0.36);
+  color: var(--color-primary-strong);
+  background: rgba(255, 250, 252, 0.74);
+  border: 1rpx solid var(--color-border);
 }
 
 .approval-panel__title {
   margin-top: 20rpx;
   font-size: 36rpx;
   font-weight: 600;
-  color: #b89fc9;
+  color: var(--color-primary-strong);
 }
 
 .approval-panel__description {
   margin-top: 14rpx;
   line-height: 1.7;
-  color: #c6c2cf;
+  color: var(--color-muted);
 }
 
 .approval-panel__button {

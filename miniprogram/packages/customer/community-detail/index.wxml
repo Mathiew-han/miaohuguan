@@ -1,0 +1,36 @@
+<view wx:if="{{article}}" class="app-page sub-page community-detail-page">
+  <sub-page-nav title="照护内容"></sub-page-nav>
+
+  <view class="community-detail-hero">
+    <view class="community-detail-hero__eyebrow">{{article.sourceTitle}}</view>
+    <view class="community-detail-hero__title">{{article.title}}</view>
+    <view class="community-detail-hero__summary">{{article.summary}}</view>
+  </view>
+
+  <view class="community-detail-card">
+    <view wx:for="{{article.paragraphs}}" wx:key="*this" class="community-detail-card__paragraph">{{item}}</view>
+  </view>
+
+  <view class="community-detail-card">
+    <view class="community-detail-card__title">照护要点</view>
+    <view class="community-detail-tips">
+      <view wx:for="{{article.tips}}" wx:key="*this" class="community-detail-tip">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="community-detail-card community-detail-source">
+    <view class="community-detail-card__title">相关链接出处</view>
+    <view class="community-detail-source__desc">{{article.source}}</view>
+    <view
+      wx:for="{{article.sourceLinks}}"
+      wx:key="url"
+      class="community-detail-source__item touchable"
+      hover-class="button-hover"
+      data-url="{{item.url}}"
+      bindtap="copySource"
+    >
+      <view class="community-detail-source__title">{{item.title}}</view>
+      <view class="community-detail-source__url">{{item.url}}</view>
+    </view>
+  </view>
+</view>

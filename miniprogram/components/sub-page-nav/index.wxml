@@ -1,0 +1,9 @@
+<view class="sub-page-nav {{compact ? 'sub-page-nav--compact' : ''}}" style="height: {{navTotalHeight}}px; min-height: {{navTotalHeight}}px;">
+  <view class="sub-page-nav__inner" style="top: {{navTop}}px; height: {{navHeight}}px;">
+    <view class="sub-page-nav__back touchable" style="width: {{navHeight}}px; height: {{navHeight}}px;" hover-class="button-hover" bindtap="navigateBack">
+      <view class="sub-page-nav__chevron"></view>
+    </view>
+    <view class="sub-page-nav__title" style="height: {{navHeight}}px;">{{title}}</view>
+    <view class="sub-page-nav__spacer" style="width: {{navHeight}}px; height: {{navHeight}}px;"></view>
+  </view>
+</view>

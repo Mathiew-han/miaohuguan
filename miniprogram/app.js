@@ -1,13 +1,12 @@
 const { getSession, getUserRole } = require("./services/session");
-const { CLOUD_ENV_ID } = require("./services/cloud-config");
 const { getDefaultAvatars } = require("./services/cloud-api");
 
 App({
   globalData: {
     theme: {
       brand: "#B89FC9",
-      accent: "#F2E4D8",
-      canvas: "#F9F7F2",
+      accent: "#FFF5F8",
+      canvas: "#FFF5F8",
       secondary: "#C6C2CF"
     },
     session: {
@@ -17,34 +16,31 @@ App({
     avatarDefaults: {
       user: "",
       sitter: ""
-    }
+    },
+    launchAdShown: false
   },
   onLaunch() {
     if (wx.cloud) {
       wx.cloud.init({
-        env: CLOUD_ENV_ID,
+        env: "cloudbase-d1gcq7iphefe233ca",
         traceUser: true
       });
-    } else {
-      console.warn("当前基础库不支持云能力，请升级微信客户端基础库。");
     }
     this.globalData.session = getSession();
     this.globalData.session.role = getUserRole();
     this.bootstrapCloudDefaults();
   },
   async bootstrapCloudDefaults() {
+    let cloudDefaults = {};
     try {
-      const res = await getDefaultAvatars();
-      this.globalData.avatarDefaults = {
-        user: res.userDefaultAvatar || "",
-        sitter: res.sitterDefaultAvatar || ""
-      };
+      cloudDefaults = await getDefaultAvatars();
     } catch (error) {
-      this.globalData.avatarDefaults = {
-        user: "",
-        sitter: ""
-      };
+      cloudDefaults = {};
     }
+    this.globalData.avatarDefaults = {
+      user: cloudDefaults.user || cloudDefaults.userDefaultAvatar || "",
+      sitter: cloudDefaults.sitter || cloudDefaults.sitterDefaultAvatar || "/assets/avatars/sitter-default.png"
+    };
   },
   setRole(role) {
     this.globalData.session.role = role;

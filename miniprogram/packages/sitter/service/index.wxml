@@ -1,12 +1,33 @@
-<view wx:if="{{detail}}" class="app-page">
-  <view class="surface-card service-card">
-    <view class="pill">{{started ? '服务进行中' : '待开始服务'}}</view>
-    <view class="service-card__title">{{detail.maskedName}} · {{detail.area}}</view>
-    <view class="service-card__desc">{{detail.schedule}} · {{detail.address}}</view>
+<view wx:if="{{detail}}" class="app-page sub-page service-page">
+  <sub-page-nav title="服务记录"></sub-page-nav>
+
+  <view class="service-hero">
+    <view class="service-hero__badge">{{started ? '服务进行中' : '待开始服务'}}</view>
+    <view class="service-hero__title">{{detail.customerName}} · {{detail.area}}</view>
+    <view class="service-hero__desc">{{detail.schedule}}</view>
+    <view class="service-hero__desc">{{detail.address}}</view>
   </view>
 
-  <view class="section surface-card service-card">
-    <view class="section-title-main">服务执行清单</view>
+  <view class="service-card">
+    <view class="service-card__title">服务对象</view>
+    <view class="soft-row"><text class="soft-row__label">客户</text><text class="soft-row__value">{{detail.customerName}}</text></view>
+    <view class="soft-row"><text class="soft-row__label">联系电话</text><text class="soft-row__value">{{detail.customerPhone}}</text></view>
+    <view class="soft-row"><text class="soft-row__label">具体位置</text><text class="soft-row__value">{{detail.address}}</text></view>
+    <view class="pet-detail-title">宠物详情</view>
+    <view class="pet-detail-list">
+      <view wx:for="{{detail.petProfiles}}" wx:key="name" class="pet-detail-item">
+        <view class="pet-detail-item__head">
+          <view class="pet-detail-item__name">{{item.name}}</view>
+          <view class="pet-detail-item__meta">{{item.meta}}</view>
+        </view>
+        <view class="pet-detail-item__note">{{item.note}}</view>
+      </view>
+    </view>
+    <button class="map-provider-button map-provider-button--primary map-provider-button--full" hover-class="none" bindtap="chooseNavigationMap">导航</button>
+  </view>
+
+  <view class="service-card">
+    <view class="service-card__title">服务执行清单</view>
     <view class="service-list">
       <view wx:for="{{checks}}" wx:key="label" class="service-list__item">
         <view class="service-list__badge {{item.done ? 'done' : ''}}">{{item.done ? '✓' : '·'}}</view>
@@ -15,21 +36,34 @@
     </view>
   </view>
 
-  <view class="section surface-card service-card">
-    <view class="section-title-main">服务提示</view>
-    <view class="service-card__desc">关键动作只保留“开始服务”和“上传凭证并结束服务”，避免执行期出现多余干扰。</view>
+  <view class="service-card">
+    <view class="service-card__title">服务提示</view>
+    <view class="service-card__desc">开始服务后按清单完成照护，结束前上传视频或图片凭证。</view>
+    <view class="service-location-row">
+      <view class="service-location-row__label">地址校验</view>
+      <view class="service-location-row__value">{{locationCheckText}}</view>
+    </view>
   </view>
 
-  <view class="bottom-bar action-bar">
-    <button class="btn-outline action-bar__button" hover-class="none" bindtap="startService">{{started ? '已开始服务' : '开始服务'}}</button>
-    <button class="btn-primary action-bar__button" hover-class="none" bindtap="uploadProof">上传凭证并结束服务</button>
+  <view class="bottom-bar action-bar action-bar--single">
+    <button
+      class="btn-primary action-bar__button action-bar__button--single"
+      hover-class="none"
+      disabled="{{locationChecking}}"
+      bindtap="onPrimaryServiceAction"
+    >
+      {{locationChecking ? '定位中' : started ? '上传凭证并结束服务' : '开始服务'}}
+    </button>
   </view>
 </view>
 
-<view wx:elif="{{accessDenied}}" class="app-page">
-  <view class="surface-card service-card">
-    <view class="page-headline">当前页面仅宠托师可访问</view>
-    <view class="page-description">如果开发者工具恢复到了服务执行页，而本地角色不是 `sitter_active`，页面主体会被拦住。这里改成了可见提示。</view>
-    <button class="btn-primary action-bar__button" hover-class="none" bindtap="goOnboarding">前往入驻页</button>
+<view wx:elif="{{accessDenied}}" class="app-page sub-page service-page">
+  <sub-page-nav title="服务记录"></sub-page-nav>
+
+  <view class="access-card">
+    <view class="access-card__badge">喵护官权限</view>
+    <view class="access-card__title">当前页面仅喵护官可访问</view>
+    <view class="access-card__desc">完成入驻并通过审核后，即可进入服务执行页。</view>
+    <button class="btn-primary access-card__button" hover-class="none" bindtap="goOnboarding">前往入驻页</button>
   </view>
 </view>

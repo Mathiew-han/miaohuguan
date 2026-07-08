@@ -2,10 +2,10 @@ const { getUserRole } = require("../../../services/session");
 
 function redirectToOnboarding() {
   wx.redirectTo({
-    url: "/packages/sitter/onboarding/index",
+    url: "/pages/sitter-entry/index",
     fail() {
       wx.navigateTo({
-        url: "/packages/sitter/onboarding/index"
+        url: "/pages/sitter-entry/index"
       });
     }
   });
@@ -19,7 +19,7 @@ function ensureActiveSitterAccess() {
   }
 
   wx.showToast({
-    title: role === "sitter_pending" ? "审核通过后可进入" : "请先完成宠托师入驻",
+    title: role === "sitter_pending" ? "审核通过后可进入" : "请先完成喵护官入驻",
     icon: "none"
   });
 

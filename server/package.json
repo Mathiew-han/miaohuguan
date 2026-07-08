@@ -4,6 +4,13 @@
   "description": "宠物小程序后端服务（API + Admin API）",
   "main": "src/index.js",
   "scripts": {
+    "db:up": "docker compose up -d postgres",
+    "db:migrate": "node src/scripts/migrate.js",
+    "verify:p0": "node src/scripts/verify-p0.js",
+    "verify:p0:mem": "node src/scripts/verify-p0-mem.js",
+    "verify:profile-sitter:mem": "node src/scripts/verify-profile-sitter-mem.js",
+    "verify:miniprogram-api:mem": "node src/scripts/verify-miniprogram-api-mem.js",
+    "verify:business-api:mem": "node src/scripts/verify-business-api-mem.js",
     "dev": "nodemon src/index.js",
     "start": "node src/index.js"
   },
@@ -13,14 +20,18 @@
   "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "busboy": "^1.6.0",
     "cors": "^2.8.6",
+    "cos-nodejs-sdk-v5": "^2.14.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.10.1",
+    "pg": "^8.22.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "pg-mem": "^3.0.14"
   }
 }

@@ -1,6 +1,3 @@
 {
-  "navigationBarTitleText": "",
-  "usingComponents": {
-    "role-entry-card": "/components/role-entry-card/index"
-  }
+  "navigationBarTitleText": ""
 }

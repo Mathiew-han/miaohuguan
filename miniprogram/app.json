@@ -1,8 +1,10 @@
 {
   "pages": [
     "pages/home/index",
+    "pages/sitter-entry/index",
     "pages/sitters/index",
     "pages/community/index",
+    "pages/memorial/index",
     "pages/orders/index",
     "pages/profile/index",
     "pages/auth/login/index"
@@ -15,12 +17,17 @@
         "booking/index",
         "payment-success/index",
         "order-detail/index",
+        "community-detail/index",
+        "profile-edit/index",
         "pets/index",
         "pet-edit-basic/index",
         "pet-edit-extra/index",
         "addresses/index",
         "settings/index",
-        "faq/index"
+        "privacy/index",
+        "faq/index",
+        "peripherals/index",
+        "miniapps/index"
       ]
     },
     {
@@ -49,6 +56,18 @@
     "backgroundColor": "#F9F7F2",
     "backgroundTextStyle": "light"
   },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于展示你与喵护官服务范围的位置关系"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "usingComponents": {
+    "sub-page-nav": "/components/sub-page-nav/index"
+  },
   "tabBar": {
     "custom": true,
     "color": "#C6C2CF",
@@ -63,26 +82,31 @@
         "selectedIconPath": "custom-tab-bar/icons/home-active.png"
       },
       {
-        "pagePath": "pages/sitters/index",
-        "text": "宠托师",
-        "iconPath": "custom-tab-bar/icons/sitter.png",
-        "selectedIconPath": "custom-tab-bar/icons/sitter-active.png"
+        "pagePath": "pages/community/index",
+        "text": "喵护善后",
+        "iconPath": "custom-tab-bar/icons/community.png",
+        "selectedIconPath": "custom-tab-bar/icons/community-active.png"
       },
       {
-        "pagePath": "pages/community/index",
-        "text": "社区",
+        "pagePath": "pages/memorial/index",
+        "text": "喵护祭祀",
         "iconPath": "custom-tab-bar/icons/community.png",
         "selectedIconPath": "custom-tab-bar/icons/community-active.png"
       },
       {
         "pagePath": "pages/profile/index",
-        "text": "我的",
+        "text": "铲屎官",
         "iconPath": "custom-tab-bar/icons/profile.png",
         "selectedIconPath": "custom-tab-bar/icons/profile-active.png"
+      },
+      {
+        "pagePath": "pages/orders/index",
+        "text": "接单",
+        "iconPath": "custom-tab-bar/icons/home.png",
+        "selectedIconPath": "custom-tab-bar/icons/home-active.png"
       }
     ]
   },
   "style": "v2",
-  "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents"
+  "sitemapLocation": "sitemap.json"
 }

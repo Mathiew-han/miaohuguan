@@ -11,7 +11,14 @@ const env = {
   nodeEnv: process.env.NODE_ENV || "development",
   port: toNumber(process.env.PORT, 3000),
   jwtSecret: process.env.JWT_SECRET || "dev-jwt-secret",
-  amapWebApiKey: process.env.AMAP_WEB_API_KEY || ""
+  databaseUrl: process.env.DATABASE_URL || "",
+  databaseSsl: process.env.DATABASE_SSL === "true",
+  usePgMem: process.env.USE_PG_MEM === "true",
+  cosSecretId: process.env.COS_SECRET_ID || "",
+  cosSecretKey: process.env.COS_SECRET_KEY || "",
+  cosBucket: process.env.COS_BUCKET || "",
+  cosRegion: process.env.COS_REGION || "",
+  cosPublicBaseUrl: process.env.COS_PUBLIC_BASE_URL || ""
 };
 
 module.exports = env;

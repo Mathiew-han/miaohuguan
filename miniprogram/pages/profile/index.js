@@ -1,142 +1,108 @@
-const { getProfileViewModel } = require("../../services/view-models");
-const { getSession, getUserRole, setSession, setUserRole, clearSession } = require("../../services/session");
+const { getSession, getUserRole, setUserRole, clearSession } = require("../../services/session");
 const { syncCustomTabBar } = require("../../utils/tab-bar");
-const { getUserProfile } = require("../../services/cloud-api");
-const { resolveAvatar, chooseAndUploadAvatar } = require("../../services/avatar-cloud");
-
-function placeholderPath(title, desc) {
-  return `/packages/common/placeholder/index?title=${encodeURIComponent(title)}&desc=${encodeURIComponent(desc)}`;
-}
+const { navigateToPage, switchTabPage } = require("../../utils/navigation");
+const { fetchProfileViewModel } = require("../../services/business-api");
 
 Page({
   data: {
     user: null,
     role: "customer",
-    roleOptions: [
-      { key: "customer", label: "普通用户" },
-      { key: "sitter_pending", label: "审核中宠托师" },
-      { key: "sitter_active", label: "已通过宠托师" }
+    profileMode: "customer",
+    profileHeroSrc: "/assets/profile/profile-hero-cat.jpg",
+    defaultAvatarSrc: "/assets/avatars/sitter-default.png",
+    sitterReviews: [
+      { user: "沈女士", rating: "5.0", text: "时间准，沟通细，视频里猫咪状态很好。" },
+      { user: "赵先生", rating: "5.0", text: "连续约了三次，整体非常专业。" },
+      { user: "周女士", rating: "4.8", text: "到家前会再次确认，很有边界感。" }
+    ],
+    sitterReviewStats: [
+      { value: "4.9", label: "综合评分" },
+      { value: "216", label: "累计好评" },
+      { value: "97%", label: "复约意愿" }
     ],
     quickActions: [
-      { title: "我的订单", icon: "/assets/icons/profile/orders.svg", path: "/pages/orders/index", tab: false },
-      { title: "我的宠物", icon: "/assets/icons/profile/pets.svg", path: "/packages/customer/pets/index", tab: false },
+      { title: "我的订单", icon: "/assets/icons/profile/orders-themed.svg", path: "/pages/orders/index", tab: true },
+      { title: "我的宠物", icon: "/assets/icons/features/pet-profile.svg", path: "/packages/customer/pets/index", tab: false },
       {
-        title: "我的收藏",
-        icon: "/assets/icons/profile/favorites.svg",
-        path: placeholderPath("我的收藏", "收藏列表已为后续商品与宠托师收藏预留位置。"),
+        title: "地址管理",
+        icon: "/assets/icons/profile/address-themed.svg",
+        path: "/packages/customer/addresses/index",
         tab: false
       }
     ],
     settings: [
-      { title: "地址管理", path: "/packages/customer/addresses/index" },
-      { title: "联系客服", path: placeholderPath("联系客服", "后续可接入企业微信、客服会话或电话热线。") },
-      { title: "隐私与协议", path: placeholderPath("隐私与协议", "正式版本由法务与运营在后台统一维护协议内容。") },
+      { title: "联系客服", action: "contact" },
+      { title: "隐私与协议", path: "/packages/customer/privacy/index" },
       { title: "账号安全", path: "/packages/customer/settings/index" }
     ]
   },
   async onShow() {
     const session = getSession();
-    let user = session.loggedIn ? getProfileViewModel() : null;
-    if (session.loggedIn && session.userId) {
-      try {
-        const cloudUser = await getUserProfile(session.userId, getUserRole());
-        if (cloudUser && cloudUser.user) {
-          user = {
-            ...user,
-            name: cloudUser.user.nickname || user.name,
-            initials: cloudUser.user.initials || user.initials,
-            avatarUrl: resolveAvatar(cloudUser.user.avatarFileId || cloudUser.user.avatarUrl || "", "user")
-          };
-        } else if (user) {
-          user.avatarUrl = resolveAvatar(user.avatarUrl || "", "user");
-        }
-      } catch (error) {
-        if (user) {
-          user.avatarUrl = resolveAvatar(user.avatarUrl || "", "user");
-        }
-      }
-    } else if (user) {
-      user.avatarUrl = resolveAvatar(user.avatarUrl || "", "user");
-    }
+    const user = session.loggedIn ? await fetchProfileViewModel() : null;
+    const role = session.loggedIn ? getUserRole() : "customer";
+    const profileMode = session.loggedIn && role === "sitter_active" && wx.getStorageSync("catCareTabContext") === "sitter" ? "reviews" : "customer";
     this.setData({
       user,
-      role: getUserRole()
+      role,
+      profileMode
     });
-    syncCustomTabBar(this, 3);
+    syncCustomTabBar(this, profileMode === "reviews" ? 1 : 3);
   },
-  async uploadAvatar() {
+  requireLogin() {
     const session = getSession();
-    if (!session.loggedIn || !session.userId) {
-      wx.showToast({
-        title: "请先登录",
-        icon: "none"
-      });
+    if (session.loggedIn) {
+      return true;
+    }
+    navigateToPage("/pages/auth/login/index");
+    return false;
+  },
+  openProfileEdit() {
+    if (!this.requireLogin()) {
       return;
     }
 
-    try {
-      wx.showLoading({ title: "上传中", mask: true });
-      const profile = await chooseAndUploadAvatar("user", session.userId);
-      const nextUser = {
-        ...(this.data.user || getProfileViewModel()),
-        avatarUrl: resolveAvatar(profile.avatarFileId || profile.avatarUrl || "", "user")
-      };
-      this.setData({
-        user: nextUser
-      });
-      wx.hideLoading();
-      wx.showToast({
-        title: "头像已更新",
-        icon: "success"
-      });
-    } catch (error) {
-      wx.hideLoading();
-      wx.showToast({
-        title: "上传失败",
-        icon: "none"
-      });
-    }
-  },
-  onSelectRole(event) {
-    const role = event.currentTarget.dataset.role;
-    const session = getSession();
-    setUserRole(role);
-    setSession({
-      ...session,
-      loggedIn: true,
-      role
-    });
-    const app = getApp();
-    app.setRole(role);
-    app.setLoggedIn(true);
-    this.setData({
-      role,
-      user: getProfileViewModel()
-    });
+    navigateToPage("/packages/customer/profile-edit/index");
   },
   onQuickTap(event) {
-    const { path, tab } = event.currentTarget.dataset;
-    if (Number(tab) === 1) {
-      wx.switchTab({ url: path });
-      return;
-    }
-    wx.navigateTo({ url: path });
-  },
-  goLogin() {
-    wx.navigateTo({
-      url: "/pages/auth/login/index"
-    });
-  },
-  openWorkbench() {
-    if (this.data.role === "sitter_active") {
-      wx.navigateTo({
-        url: "/packages/sitter/workbench/index"
+    const { action, path, tab } = event.currentTarget.dataset;
+    if (action === "contact") {
+      if (wx.openCustomerServiceChat) {
+        wx.openCustomerServiceChat({
+          extInfo: {},
+          corpId: "",
+          fail: () => {
+            wx.showToast({
+              title: "请通过微信客服入口联系平台",
+              icon: "none"
+            });
+          }
+        });
+        return;
+      }
+      wx.showToast({
+        title: "请通过微信客服入口联系平台",
+        icon: "none"
       });
       return;
     }
-    wx.navigateTo({
-      url: "/packages/sitter/onboarding/index"
-    });
+    if (path === "/packages/customer/privacy/index" || path === "/packages/customer/settings/index") {
+      navigateToPage(path);
+      return;
+    }
+    if (!this.requireLogin()) {
+      return;
+    }
+    if (path === "/pages/orders/index") {
+      wx.setStorageSync("catCareTabContext", "customer");
+    }
+    if (Number(tab) === 1) {
+      switchTabPage(path);
+      return;
+    }
+    navigateToPage(path);
+  },
+  goLogin() {
+    navigateToPage("/pages/auth/login/index");
   },
   logout() {
     clearSession();
@@ -146,10 +112,9 @@ Page({
     app.setLoggedIn(false);
     this.setData({
       user: null,
-      role: "customer"
+      role: "customer",
+      profileMode: "customer"
     });
-    wx.navigateTo({
-      url: "/pages/auth/login/index"
-    });
+    navigateToPage("/pages/auth/login/index");
   }
 });

@@ -1,10 +1,46 @@
-<view class="app-page">
-  <view>
-    <view class="page-headline">订单与服务进度</view>
-    <view class="page-description">不同状态只保留最关键的主动作，避免操作过多造成判断负担。</view>
+﻿<view class="app-page tab-page orders-page">
+  <view class="orders-nav" style="height: {{navTotalHeight}}px; min-height: {{navTotalHeight}}px; padding-top: {{navTop}}px;">
+    <view class="orders-nav__back touchable" style="width: {{navHeight}}px; height: {{navHeight}}px;" hover-class="button-hover" bindtap="navigateBack">
+      <view class="orders-nav__chevron"></view>
+    </view>
+    <view class="orders-nav__title" style="height: {{navHeight}}px; line-height: {{navHeight}}px;">{{pageTitle}}</view>
+    <view class="orders-nav__spacer" style="width: {{navHeight}}px; height: {{navHeight}}px;"></view>
   </view>
 
-  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chip-scroll">
+  <view class="orders-summary">
+    <view class="orders-summary__main">
+      <view class="orders-summary__eyebrow">{{summaryEyebrow}}</view>
+      <view class="orders-summary__title">{{summaryTitle}}</view>
+    </view>
+    <view wx:if="{{isSitterMode}}" class="orders-summary__metrics orders-summary__metrics--sitter">
+      <view wx:for="{{sitterOrderStats}}" wx:key="label" class="orders-summary__metric">
+        <view class="orders-summary__metric-value">{{item.value}}</view>
+        <view class="orders-summary__metric-label">{{item.label}}</view>
+      </view>
+    </view>
+    <view wx:else class="orders-summary__metrics">
+      <view wx:for="{{orderStats}}" wx:key="label" class="orders-summary__metric">
+        <view class="orders-summary__metric-value">{{item.value}}</view>
+        <view class="orders-summary__metric-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view wx:if="{{isSitterMode}}" scroll-x enhanced show-scrollbar="{{false}}" class="chip-scroll">
+    <view class="chip-row">
+      <view
+        wx:for="{{sitterTabs}}"
+        wx:key="key"
+        class="chip {{activeSitterTab === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onSitterTabTap"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <scroll-view wx:else scroll-x enhanced show-scrollbar="{{false}}" class="chip-scroll">
     <view class="chip-row">
       <view
         wx:for="{{tabs}}"
@@ -18,16 +54,75 @@
     </view>
   </scroll-view>
 
-  <view class="section">
-    <view wx:if="{{orders.length}}" class="list-column">
-      <view wx:for="{{orders}}" wx:key="id" class="order-card surface-card">
+  <view wx:if="{{isSitterMode}}" class="section orders-list-section">
+    <view wx:if="{{sitterOrders.length}}" class="list-column">
+      <view wx:for="{{sitterOrders}}" wx:key="id" class="order-card sitter-order-card touchable" hover-class="button-hover">
         <view class="order-card__head">
-          <view class="order-card__service">{{item.serviceName}}</view>
-          <view class="pill">{{item.status}}</view>
+          <view>
+            <view class="order-card__service">上门传膳</view>
+            <view class="order-card__sitter">{{item.maskedName}} · {{item.area}}</view>
+          </view>
+          <view class="order-card__status">{{activeSitterTab === 'serving' ? '服务中' : '待接单'}}</view>
         </view>
-        <view class="order-card__sitter">{{item.sitterName}}</view>
-        <view class="order-card__text">{{item.schedule}}</view>
-        <view class="order-card__text">{{item.addressSummary}}</view>
+        <view class="order-card__body">
+          <view class="order-card__meta">
+            <view class="order-card__icon order-card__icon--time"></view>
+            <view class="order-card__text">{{item.schedule}}</view>
+          </view>
+          <view class="order-card__meta">
+            <view class="order-card__icon order-card__icon--place"></view>
+            <view class="order-card__text">{{item.address}} · {{item.distanceText}}</view>
+          </view>
+          <view class="order-card__meta">
+            <view class="order-card__icon order-card__icon--pet"></view>
+            <view class="order-card__text">{{item.petCountText}}</view>
+          </view>
+          <view class="sitter-order-card__requirement">{{item.requirement}}</view>
+        </view>
+        <view class="order-card__footer">
+          <view class="order-card__price">{{item.incomeText}}</view>
+          <view class="order-card__actions">
+            <button
+              class="btn-primary order-card__button"
+              hover-class="none"
+              data-id="{{item.id}}"
+              data-mode="{{activeSitterTab === 'serving' ? 'serving' : 'pool'}}"
+              bindtap="onSitterPrimaryTap"
+            >
+              {{activeSitterTab === 'serving' ? '去服务' : '去接单'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="orders-empty">
+      <view class="orders-empty__icon">单</view>
+      <view class="orders-empty__title">当前没有可处理订单</view>
+      <view class="orders-empty__description">可接订单和服务中订单会在这里集中展示。</view>
+      <button class="btn-outline orders-empty__button" hover-class="none" bindtap="onGoWorkbench">查看工作台</button>
+    </view>
+  </view>
+
+  <view wx:else class="section orders-list-section">
+    <view wx:if="{{orders.length}}" class="list-column">
+      <view wx:for="{{orders}}" wx:key="id" class="order-card touchable" hover-class="button-hover">
+        <view class="order-card__head">
+          <view>
+            <view class="order-card__service">{{item.serviceName}}</view>
+            <view class="order-card__sitter">{{item.sitterName}}</view>
+          </view>
+          <view class="order-card__status">{{item.status}}</view>
+        </view>
+        <view class="order-card__body">
+          <view class="order-card__meta">
+            <view class="order-card__icon order-card__icon--time"></view>
+            <view class="order-card__text">{{item.schedule}}</view>
+          </view>
+          <view class="order-card__meta">
+            <view class="order-card__icon order-card__icon--place"></view>
+            <view class="order-card__text">{{item.addressSummary}}</view>
+          </view>
+        </view>
         <view class="order-card__footer">
           <view class="order-card__price">{{item.amountText}}</view>
           <view class="order-card__actions">
@@ -45,13 +140,14 @@
         </view>
       </view>
     </view>
-    <empty-state-panel
-      wx:else
-      icon="单"
-      title="当前状态下没有订单"
-      description="订单支付、接单或评价完成后，会在这里按状态聚合展示。"
-      action-text="去首页看看"
-      bindtapaction="onGoHome"
-    ></empty-state-panel>
+    <view wx:else class="orders-empty">
+      <view class="orders-empty__icon">单</view>
+      <view class="orders-empty__title">当前状态下没有订单</view>
+      <view class="orders-empty__description">订单支付、接单或评价完成后，会在这里按状态聚合展示。</view>
+      <button class="btn-outline orders-empty__button" hover-class="none" bindtap="onGoHome">去首页看看</button>
+    </view>
   </view>
+
+  <view wx:if="{{isSitterMode}}" class="orders-bottom-buffer"></view>
 </view>
+

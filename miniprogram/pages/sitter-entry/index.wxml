@@ -1,0 +1,160 @@
+<view class="sitter-entry-page">
+  <view class="sitter-entry-nav" style="height: {{navTotalHeight}}px;">
+    <view class="sitter-entry-nav__inner" style="top: {{navTop}}px; height: {{navHeight}}px;">
+      <view class="sitter-entry-nav__back touchable" style="width: {{navHeight}}px; height: {{navHeight}}px;" hover-class="button-hover" bindtap="navigateBack">
+        <view class="sitter-entry-nav__chevron"></view>
+      </view>
+      <view class="sitter-entry-nav__title" style="height: {{navHeight}}px;">喵护官入驻</view>
+      <view class="sitter-entry-nav__spacer" style="width: {{navHeight}}px; height: {{navHeight}}px;"></view>
+    </view>
+  </view>
+
+  <view class="sitter-entry-hero">
+    <view class="sitter-entry-hero__copy">
+      <view class="sitter-entry-hero__eyebrow">喵护官招募</view>
+      <view class="sitter-entry-hero__title">入驻喵护官</view>
+      <view class="sitter-entry-hero__desc">填写资料、选择头像、上传展示照片并托管押金后开放接单侧。</view>
+    </view>
+    <view class="sitter-entry-hero__visual">
+      <view class="sitter-entry-hero__halo"></view>
+      <image class="sitter-entry-hero__image" src="/assets/decor/sitter-onboarding-cat.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <view class="sitter-entry-notice">
+    <view class="sitter-entry-notice__head">
+      <view class="sitter-entry-notice__mark">须知</view>
+      <view class="sitter-entry-notice__title">入驻须知</view>
+    </view>
+    <view class="sitter-entry-notice__item">头像和展示照片会展示给顾客，用于建立服务可信度。</view>
+    <view class="sitter-entry-notice__item">押金用于履约托管，无待执行订单时可退回。</view>
+    <view class="sitter-entry-notice__item">存在待服务或服务中订单时，押金暂不可退。</view>
+  </view>
+
+  <view class="sitter-entry-status {{roleToneClass}}">
+    <view class="sitter-entry-status__badge">{{roleLabel}}</view>
+    <view class="sitter-entry-status__main">
+      <view class="sitter-entry-status__title">{{isApprovedSitter ? '入驻已完成' : '资料待提交'}}</view>
+      <view class="sitter-entry-status__desc">{{isApprovedSitter ? '可以进入接单侧查看订单' : '完成资料、头像、展示照片和押金后开放接单侧'}}</view>
+    </view>
+  </view>
+
+  <view class="sitter-entry-state {{roleToneClass}}">
+    <view class="sitter-entry-profile">
+      <view class="sitter-entry-profile__main">
+        <view class="sitter-entry-profile__title">喵护官资料卡</view>
+        <view class="sitter-entry-profile__desc">姓名、手机号、头像、服务区域和展示照片待完善。</view>
+      </view>
+    </view>
+    <view class="sitter-entry-state__title">{{roleTitle}}</view>
+    <view class="sitter-entry-state__desc">{{roleDesc}}</view>
+    <button class="sitter-entry-state__button" hover-class="none" bindtap="onStateAction">
+      {{roleActionText}}
+    </button>
+  </view>
+
+  <view
+    wx:if="{{onboardingFormVisible && !isApprovedSitter}}"
+    class="sitter-entry-modal"
+  >
+    <view class="sitter-entry-modal__mask" catchtap="closeOnboardingForm" catchtouchmove="preventTouchMove"></view>
+    <view class="sitter-entry-modal__sheet" catchtap="stopModalTap">
+      <view class="sitter-entry-modal__handle"></view>
+      <view class="sitter-entry-modal__head">
+        <view class="sitter-entry-modal__title">编辑资料</view>
+        <view class="sitter-entry-modal__close touchable" hover-class="button-hover" bindtap="closeOnboardingForm">x</view>
+      </view>
+
+      <scroll-view class="sitter-entry-modal__body" scroll-y="true" show-scrollbar="false">
+        <view class="sitter-entry-form">
+          <view class="sitter-entry-avatar-picker touchable" hover-class="button-hover" bindtap="chooseAvatar">
+            <view class="sitter-entry-avatar-ring {{sitterAvatarUrl ? 'has-image' : ''}}">
+              <image wx:if="{{sitterAvatarUrl}}" class="sitter-entry-avatar-image" src="{{sitterAvatarUrl}}" mode="aspectFill"></image>
+              <view wx:else class="sitter-entry-avatar-empty"></view>
+              <view class="sitter-entry-avatar-camera">
+                <view class="sitter-entry-avatar-camera__body"></view>
+              </view>
+            </view>
+            <view class="sitter-entry-avatar-text">{{sitterAvatarUrl ? '点击更换头像' : '点击选择头像'}}</view>
+          </view>
+
+          <view class="sitter-entry-form__grid">
+            <view class="sitter-entry-field">
+              <view class="sitter-entry-field__top">
+                <view class="sitter-entry-field__label">姓名</view>
+                <view class="sitter-entry-field__meta">{{sitterForm.name.length}}/12</view>
+              </view>
+              <input class="sitter-entry-field__input" value="{{sitterForm.name}}" data-field="name" maxlength="12" placeholder="请输入真实姓名" placeholder-class="sitter-entry-field__placeholder" bindinput="onFormInput" />
+            </view>
+            <view class="sitter-entry-field">
+              <view class="sitter-entry-field__top">
+                <view class="sitter-entry-field__label">手机号</view>
+                <view class="sitter-entry-field__meta">{{sitterForm.phone.length}}/11</view>
+              </view>
+              <input class="sitter-entry-field__input" value="{{sitterForm.phone}}" data-field="phone" type="number" maxlength="11" placeholder="请输入手机号" placeholder-class="sitter-entry-field__placeholder" bindinput="onFormInput" />
+            </view>
+            <view class="sitter-entry-field sitter-entry-field--picker touchable" hover-class="button-hover" bindtap="chooseServiceArea">
+              <view class="sitter-entry-field__top">
+                <view class="sitter-entry-field__label">服务区域</view>
+                <view class="sitter-entry-field__meta">地图选点</view>
+              </view>
+              <view class="sitter-entry-field__picker-value {{sitterForm.serviceArea ? '' : 'is-placeholder'}}">
+                {{sitterForm.serviceArea || '请选择可服务区域'}}
+              </view>
+              <view class="sitter-entry-field__picker-arrow"></view>
+            </view>
+            <view class="sitter-entry-field">
+              <view class="sitter-entry-field__top">
+                <view class="sitter-entry-field__label">个人简介</view>
+                <view class="sitter-entry-field__meta">{{sitterForm.intro.length}}/40</view>
+              </view>
+              <textarea class="sitter-entry-field__textarea" value="{{sitterForm.intro}}" data-field="intro" maxlength="40" placeholder="例如养猫 5 年，熟悉多猫照护" placeholder-class="sitter-entry-field__placeholder" bindinput="onFormInput"></textarea>
+            </view>
+          </view>
+
+          <view class="sitter-entry-gallery">
+            <view class="sitter-entry-gallery__head">
+              <view class="sitter-entry-gallery__copy">
+                <view class="sitter-entry-gallery__title">上传展示照片</view>
+                <view class="sitter-entry-gallery__desc">用于喵护官个人主页展示，最多五张。</view>
+              </view>
+              <view class="sitter-entry-gallery__count">{{sitterDisplayPhotos.length}}/5</view>
+            </view>
+            <view class="sitter-entry-gallery__grid">
+              <view wx:for="{{sitterDisplayPhotos}}" wx:key="*this" class="sitter-entry-gallery__item">
+                <image class="sitter-entry-gallery__image" src="{{item}}" mode="aspectFill"></image>
+                <view class="sitter-entry-gallery__remove" data-index="{{index}}" catchtap="removeDisplayPhoto">
+                  <view class="sitter-entry-gallery__remove-line sitter-entry-gallery__remove-line--left"></view>
+                  <view class="sitter-entry-gallery__remove-line sitter-entry-gallery__remove-line--right"></view>
+                </view>
+              </view>
+              <view wx:if="{{sitterDisplayPhotos.length < 5}}" class="sitter-entry-gallery__add touchable" hover-class="button-hover" bindtap="chooseDisplayPhotos">
+                <view class="sitter-entry-gallery__plus">+</view>
+              </view>
+            </view>
+          </view>
+
+          <view wx:if="{{formReady}}" class="sitter-entry-agreement touchable" hover-class="button-hover" bindtap="toggleAgreement">
+            <view class="sitter-entry-agreement__check {{agreementChecked ? 'is-checked' : ''}}">
+              <view wx:if="{{agreementChecked}}" class="sitter-entry-agreement__tick"></view>
+            </view>
+            <view class="sitter-entry-agreement__text">
+              我已阅读并同意
+              <text class="sitter-entry-agreement__link" catchtap="openSitterAgreement">《入住喵护官协议书》</text>
+            </view>
+          </view>
+          <view wx:else class="sitter-entry-agreement sitter-entry-agreement--locked">
+            <view class="sitter-entry-agreement__check"></view>
+            <view class="sitter-entry-agreement__text">资料、头像和展示照片完整后可勾选入住喵护官协议书</view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="sitter-entry-modal__footer">
+        <button class="sitter-entry-modal__submit {{formReady && agreementChecked ? '' : 'is-disabled'}}" hover-class="none" bindtap="submitDepositAndActivate">
+          交押金并入驻
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

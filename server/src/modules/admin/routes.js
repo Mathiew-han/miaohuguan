@@ -4,15 +4,19 @@ const { listPoolOrders } = require("../../lib/repository");
 
 const router = express.Router();
 
-router.get("/dashboard", auth(["sitter_active"]), (req, res) => {
-  const poolOrders = listPoolOrders();
-  return res.json({
-    metrics: {
-      poolOrderCount: poolOrders.length,
-      pendingReviewCount: 3,
-      pendingSettlementCount: 2
-    }
-  });
+router.get("/dashboard", auth(["sitter_active"]), async (req, res, next) => {
+  try {
+    const poolOrders = await listPoolOrders(req.user.sitterId);
+    return res.json({
+      metrics: {
+        poolOrderCount: poolOrders.length,
+        pendingReviewCount: 0,
+        pendingSettlementCount: 0
+      }
+    });
+  } catch (error) {
+    return next(error);
+  }
 });
 
 router.get("/sitter-approvals", auth(["sitter_active"]), (req, res) => {

@@ -4,14 +4,41 @@
   padding: 28rpx;
 }
 
+.proof-card--embedded,
+.proof-card--flat {
+  padding: 0;
+  border-radius: 0;
+}
+
 .proof-card__video {
-  padding: 24rpx;
   border-radius: 24rpx;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(184, 159, 201, 0.18), rgba(242, 228, 216, 0.38)),
+    rgba(255, 255, 255, 0.76);
+  color: #3f3547;
+  border: 1rpx solid rgba(184, 159, 201, 0.16);
+}
+
+.proof-card__native-video {
+  display: block;
+  width: 100%;
+  height: 340rpx;
+  background: #f2e4d8;
+}
+
+.proof-card__video-placeholder {
+  min-height: 164rpx;
+  padding: 24rpx;
   display: flex;
   gap: 18rpx;
   align-items: center;
-  background: linear-gradient(145deg, #223933, #52655e);
-  color: #f9f7f2;
+  box-sizing: border-box;
+}
+
+.proof-card__video-meta {
+  padding: 18rpx 22rpx 22rpx;
+  background: rgba(255, 255, 255, 0.62);
 }
 
 .proof-card__play {
@@ -21,7 +48,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(249, 247, 242, 0.16);
+  color: #fff;
+  background: var(--gradient-primary);
+  box-shadow: 0 12rpx 24rpx rgba(184, 159, 201, 0.26);
 }
 
 .proof-card__title {
@@ -40,13 +69,15 @@
   min-height: 120rpx;
   padding: 18rpx;
   border-radius: 24rpx;
-  background: rgba(242, 228, 216, 0.28);
-  color: #c6c2cf;
+  background: var(--glass-row-bg);
+  border: 1rpx solid var(--glass-border-soft);
+  color: var(--color-muted);
+  box-sizing: border-box;
 }
 
 .proof-card__note,
 .proof-card__empty {
   margin-top: 20rpx;
   line-height: 1.7;
-  color: #c6c2cf;
+  color: var(--color-muted);
 }

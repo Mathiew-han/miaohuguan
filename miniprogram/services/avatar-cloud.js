@@ -1,4 +1,5 @@
-const { bindAvatar } = require("./cloud-api");
+const { API_BASE_URL } = require("./cloud-config");
+const { getToken } = require("./session");
 
 function getAppDefaults() {
   const app = getApp();
@@ -9,23 +10,10 @@ function getAppDefaults() {
   };
 }
 
-function resolveAvatar(avatarFileId, type) {
+function resolveAvatar(avatarUrl, type) {
   const defaults = getAppDefaults();
   const fallback = type === "sitter" ? defaults.sitter : defaults.user;
-  return avatarFileId || fallback || "/assets/pets-service-image/1.png";
-}
-
-function inferExt(filePath) {
-  const text = String(filePath || "");
-  const idx = text.lastIndexOf(".");
-  if (idx < 0) {
-    return "png";
-  }
-  const ext = text.slice(idx + 1).toLowerCase();
-  if (["jpg", "jpeg", "png", "webp"].includes(ext)) {
-    return ext;
-  }
-  return "png";
+  return avatarUrl || fallback || "/assets/avatars/sitter-default.png";
 }
 
 async function chooseAndUploadAvatar(targetType, targetId) {
@@ -34,17 +22,40 @@ async function chooseAndUploadAvatar(targetType, targetId) {
     sizeType: ["compressed"],
     sourceType: ["album", "camera"]
   });
-  const tempFilePath = chooseRes.tempFilePaths[0];
-  const ext = inferExt(tempFilePath);
-  const cloudPath = `avatars/${targetType}/${targetId}_${Date.now()}.${ext}`;
 
-  const uploadRes = await wx.cloud.uploadFile({
-    cloudPath,
-    filePath: tempFilePath
+  const token = getToken();
+  const tempFilePath = chooseRes.tempFilePaths[0];
+
+  return new Promise((resolve, reject) => {
+    wx.uploadFile({
+      url: `${API_BASE_URL}/media/avatar/upload`,
+      filePath: tempFilePath,
+      name: "file",
+      formData: {
+        targetType,
+        targetId
+      },
+      header: token
+        ? {
+            Authorization: `Bearer ${token}`
+          }
+        : {},
+      success(res) {
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          reject(new Error("上传失败"));
+          return;
+        }
+
+        try {
+          const data = JSON.parse(res.data || "{}");
+          resolve(data.profile || {});
+        } catch (error) {
+          reject(error);
+        }
+      },
+      fail: reject
+    });
   });
-  const avatarFileId = uploadRes.fileID;
-  const bindRes = await bindAvatar(targetType, targetId, avatarFileId);
-  return bindRes.profile;
 }
 
 module.exports = {

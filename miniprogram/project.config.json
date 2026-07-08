@@ -12,14 +12,33 @@
       "outputPath": ""
     },
     "useCompilerPlugins": false,
-    "minifyWXML": true
+    "minifyWXML": true,
+    "compileWorklet": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "minifyWXSS": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
   },
   "compileType": "miniprogram",
   "simulatorPluginLibVersion": {},
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "file",
+        "value": "assets/buttons/pet-custom-3d.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/buttons/pet-custom-uv.png"
+      }
+    ],
     "include": []
   },
-  "appid": "wxe323dce5ed7472be",
-  "editorSetting": {}
+  "appid": "wx082bd5da6c2d77ee",
+  "editorSetting": {},
+  "libVersion": "3.15.2"
 }

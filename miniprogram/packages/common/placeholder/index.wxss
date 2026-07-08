@@ -1,29 +1,40 @@
 @import "../../../styles/common.wxss";
 
 .placeholder-page {
-  display: flex;
-  align-items: center;
+  padding-left: 0;
+  padding-right: 0;
+  background:
+    radial-gradient(circle at 50% 4%, rgba(255, 255, 255, 0.78), transparent 24%),
+    linear-gradient(180deg, rgba(242, 228, 216, 0.24), var(--color-bg) 420rpx);
+}
+
+.placeholder-page > sub-page-nav {
+  display: block;
+  margin: 0 28rpx;
 }
 
 .placeholder-card {
-  width: 100%;
-  padding: 36rpx 30rpx;
+  margin: 112rpx 56rpx 0;
+  padding: 42rpx 32rpx 34rpx;
+  border-radius: 34rpx;
+  text-align: center;
 }
 
 .placeholder-card__title {
   margin-top: 22rpx;
   font-size: 44rpx;
   line-height: 1.2;
-  font-weight: 600;
-  color: #b89fc9;
+  font-weight: 800;
+  color: #3f3547;
 }
 
 .placeholder-card__description {
   margin-top: 18rpx;
-  color: #c6c2cf;
+  color: var(--color-muted);
   line-height: 1.8;
 }
 
 .placeholder-card__button {
   margin-top: 28rpx;
+  width: 100%;
 }

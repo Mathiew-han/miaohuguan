@@ -1,11 +1,27 @@
 @import "../../../styles/common.wxss";
 
+.address-page {
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at 50% 4%, rgba(255, 255, 255, 0.78), transparent 24%),
+    linear-gradient(180deg, rgba(242, 228, 216, 0.25), var(--color-bg) 420rpx);
+}
+
 .address-card {
-  padding: 24rpx;
+  padding: 28rpx;
+  border-radius: 30rpx;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 250, 252, 0.68)),
+    rgba(255, 250, 252, 0.8);
+  border: 1rpx solid rgba(184, 159, 201, 0.22);
+  box-shadow: 0 12rpx 28rpx rgba(143, 95, 164, 0.07);
+  box-sizing: border-box;
 }
 
 .address-card.default {
-  background: linear-gradient(145deg, rgba(249, 247, 242, 0.62), rgba(242, 228, 216, 0.36));
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(242, 228, 216, 0.5)),
+    rgba(255, 250, 252, 0.82);
 }
 
 .address-card__head {
@@ -16,17 +32,260 @@
 }
 
 .address-card__title {
-  font-size: 30rpx;
-  font-weight: 600;
-  color: #b89fc9;
+  min-width: 0;
+  flex: 1;
+  color: #3f3547;
+  font-size: 32rpx;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.address-card__badge {
+  height: 42rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  background: var(--gradient-primary);
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.address-card__contact {
+  margin-top: 12rpx;
+  color: var(--color-primary-strong);
+  font-size: 25rpx;
+  font-weight: 700;
 }
 
 .address-card__detail {
   margin-top: 12rpx;
-  color: #c6c2cf;
-  line-height: 1.7;
+  color: var(--color-muted);
+  font-size: 25rpx;
+  line-height: 1.65;
 }
 
 .address-btn {
+  width: 52%;
+  max-width: 360rpx;
+  min-height: 76rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  line-height: 76rpx;
+}
+
+.address-actions {
+  margin-top: 34rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.address-form-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 80;
+  background: rgba(63, 53, 71, 0.32);
+}
+
+.address-form-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  padding: 20rpx 28rpx calc(28rpx + env(safe-area-inset-bottom));
+  border-radius: 38rpx 38rpx 0 0;
+  background:
+    radial-gradient(circle at 82% 0%, rgba(184, 159, 201, 0.24), transparent 30%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(249, 247, 242, 0.92));
+  box-shadow: 0 -18rpx 54rpx rgba(63, 53, 71, 0.16);
+  box-sizing: border-box;
+}
+
+.address-form-sheet__handle {
+  width: 72rpx;
+  height: 8rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 999rpx;
+  background: rgba(198, 194, 207, 0.72);
+}
+
+.address-form-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24rpx;
+}
+
+.address-form-sheet__title {
+  font-size: 34rpx;
+  line-height: 1.25;
+  font-weight: 800;
+  color: #3f3547;
+}
+
+.address-form-sheet__desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.address-form-sheet__close {
+  position: relative;
+  width: 54rpx;
+  height: 54rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1rpx solid rgba(184, 159, 201, 0.24);
+  box-shadow:
+    0 8rpx 18rpx rgba(143, 95, 164, 0.08),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.82);
+  box-sizing: border-box;
+}
+
+.address-form-sheet__close::before,
+.address-form-sheet__close::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20rpx;
+  height: 4rpx;
+  border-radius: 999rpx;
+  background: #8f6da4;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.address-form-sheet__close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.address-form {
+  margin-top: 28rpx;
+}
+
+.address-form__field {
+  margin-top: 18rpx;
+}
+
+.address-form__field:first-child {
+  margin-top: 0;
+}
+
+.address-form__field-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.address-form__field--half {
+  min-width: 0;
+  flex: 1;
+}
+
+.address-form__label {
+  margin-bottom: 10rpx;
+  color: rgba(95, 89, 101, 0.86);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.address-form__input,
+.address-form__input-row {
+  min-height: 84rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1rpx solid rgba(184, 159, 201, 0.2);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.86),
+    0 8rpx 20rpx rgba(143, 95, 164, 0.045);
+  box-sizing: border-box;
+}
+
+.address-form__input {
   width: 100%;
+  padding: 0 22rpx;
+  color: #3f3547;
+  font-size: 27rpx;
+}
+
+.address-form__input-row {
+  display: flex;
+  align-items: center;
+  padding-right: 10rpx;
+}
+
+.address-form__input--inline {
+  min-width: 0;
+  flex: 1;
+  min-height: 80rpx;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.address-form__map {
+  flex: 0 0 auto;
+  height: 60rpx;
+  padding: 0 20rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-strong);
+  background: rgba(184, 159, 201, 0.12);
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.address-form__placeholder {
+  color: rgba(143, 130, 154, 0.58);
+}
+
+.address-form-sheet__actions {
+  margin-top: 28rpx;
+  display: grid;
+  grid-template-columns: 200rpx minmax(0, 1fr);
+  gap: 16rpx;
+}
+
+.address-form-sheet__cancel,
+.address-form-sheet__save {
+  height: 82rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 29rpx;
+  font-weight: 800;
+  line-height: 82rpx;
+  padding: 0;
+}
+
+.address-form-sheet__cancel {
+  color: #875fa0;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1rpx solid rgba(184, 159, 201, 0.24);
+}
+
+.address-form-sheet__save {
+  color: #ffffff;
+  background: linear-gradient(135deg, #b89fc9, #d5b7d2);
+  box-shadow: 0 16rpx 30rpx rgba(143, 95, 164, 0.18);
+}
+
+.address-form-sheet__cancel::after,
+.address-form-sheet__save::after {
+  border: none;
+}
+
+.address-bottom-space {
+  height: 20vh;
 }

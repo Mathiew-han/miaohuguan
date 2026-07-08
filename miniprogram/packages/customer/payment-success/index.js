@@ -2,12 +2,17 @@ Page({
   data: {
     orderId: ""
   },
-  onLoad(query) {
+  async onLoad(query) {
     const orderId = query.fromOrder || "";
 
     if (orderId) {
       const { markOrderPaid } = require("../../../services/order-store");
-      markOrderPaid(orderId);
+      const { mockPayOrder } = require("../../../services/orders-api");
+      try {
+        await mockPayOrder(orderId);
+      } catch (error) {
+        markOrderPaid(orderId);
+      }
     }
 
     this.setData({
@@ -16,6 +21,7 @@ Page({
   },
   goOrderDetail() {
     if (!this.data.orderId) {
+      wx.setStorageSync("catCareTabContext", "customer");
       wx.switchTab({
         url: "/pages/orders/index"
       });

@@ -1,8 +1,4 @@
-function placeholderPath(title, desc) {
-  return `/packages/common/placeholder/index?title=${encodeURIComponent(title)}&desc=${encodeURIComponent(desc)}`;
-}
-
-const sitters = [
+﻿const sitters = [
   {
     id: "s1",
     name: "林知夏",
@@ -23,7 +19,7 @@ const sitters = [
     gallery: ["家庭上门记录", "服务前确认环境", "喂食后互动陪伴"],
     logs: [
       {
-        title: "昨晚按时完成上门喂猫",
+        title: "昨晚按时完成上门传膳",
         subtitle: "到达后 6 分钟完成环境检查与喂食"
       },
       {
@@ -50,7 +46,7 @@ const sitters = [
     ],
     skills: [
       {
-        name: "上门喂猫",
+        name: "上门传膳",
         price: 88,
         state: "可预约"
       },
@@ -76,7 +72,7 @@ const sitters = [
     longitude: 121.4416,
     latitude: 31.2056,
     locationName: "徐汇宜山路",
-    tags: ["准时率高", "沟通耐心", "药物辅助"],
+    tags: ["准时率高", "沟通耐心", "分碗记录"],
     bio: "偏重规则执行型服务，适合需要严格时间窗口的上门照护。",
     gallery: ["进门前消毒", "用量核对", "离开前回传视频"],
     logs: [],
@@ -92,7 +88,7 @@ const sitters = [
     rating: 4.7,
     serviceCount: 126,
     praiseCount: 113,
-    intro: "熟悉幼猫陪玩和短时安抚，互动积极。",
+    intro: "熟悉幼猫短时安抚，反馈积极。",
     summary: "幼猫陪护",
     longitude: 121.4323,
     latitude: 31.1967,
@@ -131,7 +127,7 @@ const orders = [
     id: "o1001",
     status: "待支付",
     statusCode: "PENDING_PAYMENT",
-    serviceName: "上门喂猫",
+    serviceName: "上门传膳",
     sitterId: "s1",
     sitterName: "林知夏",
     schedule: "今天 19:30-20:30",
@@ -151,11 +147,11 @@ const orders = [
     id: "o1002",
     status: "待接单",
     statusCode: "PENDING_SITTER_ACCEPT",
-    serviceName: "上门喂猫",
+    serviceName: "上门传膳",
     sitterId: "s1",
     sitterName: "林知夏",
     schedule: "明天 08:00-09:00",
-    addressSummary: "静安区 武定路近万航渡路",
+    addressSummary: "安徽师范大学花津校区 · 安徽省芜湖市弋江区九华南路189号",
     amount: 98,
     createdAt: "2026-04-19 21:10",
     updatedAt: "2026-04-20 08:10",
@@ -172,7 +168,7 @@ const orders = [
     id: "o1003",
     status: "待评价",
     statusCode: "COMPLETED",
-    serviceName: "上门喂猫",
+    serviceName: "上门传膳",
     sitterId: "s2",
     sitterName: "陈牧青",
     schedule: "04月18日 18:00-19:00",
@@ -181,10 +177,10 @@ const orders = [
     createdAt: "2026-04-17 11:26",
     updatedAt: "2026-04-18 19:06",
     pets: ["团子"],
-    notes: "猫药混进罐头，喂后请补水。",
+    notes: "罐头分量请按备注执行，喂后请补水。",
     priceBreakdown: [
       { label: "基础服务费", value: 68 },
-      { label: "药物辅助", value: 20 }
+      { label: "分碗照护", value: 20 }
     ],
     proof: {
       videoTitle: "服务视频凭证",
@@ -197,7 +193,7 @@ const orders = [
     id: "o1004",
     status: "退款中",
     statusCode: "REFUND_REQUESTED",
-    serviceName: "上门喂猫",
+    serviceName: "上门传膳",
     sitterId: "s4",
     sitterName: "何予白",
     schedule: "04月17日 20:00-21:00",
@@ -218,11 +214,11 @@ const orders = [
     id: "o1005",
     status: "待接单",
     statusCode: "PENDING_SITTER_ACCEPT",
-    serviceName: "上门喂猫",
+    serviceName: "上门传膳",
     sitterId: "s3",
     sitterName: "顾听南",
     schedule: "明天 08:00-09:00",
-    addressSummary: "徐汇区 漕溪北路近虹桥路",
+    addressSummary: "兰州大学第二医院 · 甘肃省兰州市城关区萃英门82号",
     amount: 98,
     createdAt: "2026-04-20 10:16",
     updatedAt: "2026-04-20 10:18",
@@ -230,7 +226,7 @@ const orders = [
     notes: "需要先补水，再进行定量投喂。",
     priceBreakdown: [
       { label: "基础服务费", value: 68 },
-      { label: "药物辅助", value: 20 },
+      { label: "分碗照护", value: 20 },
       { label: "早间时段加价", value: 10 }
     ],
     proof: null
@@ -239,7 +235,7 @@ const orders = [
     id: "o1006",
     status: "待服务",
     statusCode: "ACCEPTED",
-    serviceName: "上门喂猫",
+    serviceName: "上门传膳",
     sitterId: "s4",
     sitterName: "何予白",
     schedule: "今天 17:00-18:00",
@@ -325,41 +321,23 @@ const addresses = [
 const homeData = {
   banner: {
     eyebrow: "准时上门 · 全程可见",
-    title: "值得托付的精品上门喂猫服务",
+    title: "值得托付的精品上门传膳服务",
     subtitle: "按时到达、服务留痕、服务过程视频存证，让临时离家也能保持猫咪的日常秩序。",
     ctaText: "立即预约"
   },
   primaryService: {
-    title: "上门喂猫",
+    title: "上门传膳",
     price: 88,
     schedule: "今日 18:00 起可约",
     description: "按时投喂、陪伴互动、环境确认、视频留痕"
   },
   features: [
     {
-      title: "入驻宠托师",
-      badge: "招募中",
-      path: "/packages/sitter/onboarding/index"
-    },
-    {
-      title: "宠物周边",
-      badge: "即将开放",
-      path: placeholderPath("宠物周边", "首期仅保留入口与风格占位，后续按导购模式接入。")
-    },
-    {
-      title: "储值方案",
-      badge: "即将开放",
-      path: placeholderPath("储值方案", "储值方案暂不在 MVP 范围内，当前展示为品牌预告页。")
-    },
-    {
-      title: "宠物档案",
+      title: "个性化宠物定制",
+      subtitle: "3D打印，UV打印",
+      icon: "/assets/icons/features/peripherals.svg",
       badge: "",
-      path: "/packages/customer/pets/index"
-    },
-    {
-      title: "常见问题",
-      badge: "",
-      path: "/packages/customer/faq/index"
+      path: "/packages/customer/peripherals/index"
     }
   ],
   metrics: [
@@ -380,11 +358,11 @@ const homeData = {
   services: [
     {
       id: "svc-1",
-      title: "上门喂猫",
+      title: "上门传膳",
       price: 88,
       available: true,
       badge: "当前可预约",
-      description: "MVP 核心服务，支持选择宠托师和时间。"
+      description: "当前主推服务，支持选择喵护官和时间。"
     },
     {
       id: "svc-2",
@@ -392,7 +370,7 @@ const homeData = {
       price: 118,
       available: false,
       badge: "敬请期待",
-      description: "后续上线，沿用同一订单模型。"
+      description: "服务筹备中，开放后可在线预约。"
     },
     {
       id: "svc-3",
@@ -400,15 +378,15 @@ const homeData = {
       price: 188,
       available: false,
       badge: "敬请期待",
-      description: "已在架构中预留，但首期不开放。"
+      description: "适合短期离家和多日照护场景。"
     },
     {
       id: "svc-4",
-      title: "美容洗护",
+      title: "个性化宠物定制",
       price: 128,
       available: false,
       badge: "敬请期待",
-      description: "以展示位形式预留。"
+      description: "宠物照片建模、3D 打印和 UV 打印定制。"
     },
     {
       id: "svc-5",
@@ -416,7 +394,7 @@ const homeData = {
       price: 168,
       available: false,
       badge: "敬请期待",
-      description: "复杂场景服务，后续接入。"
+      description: "适合就医陪同和临时协助。"
     },
     {
       id: "svc-6",
@@ -435,6 +413,7 @@ const user = {
   avatarFileId: "",
   phone: "13800001234",
   city: "上海",
+  intro: "",
   defaultAddress: "浦东新区花木路近世纪公园",
   favoriteCount: 7
 };
@@ -445,14 +424,18 @@ const workbench = {
     { label: "今日待处理", value: "3" },
     { label: "可接订单", value: "6" },
     { label: "服务中", value: "1" },
-    { label: "本月评分", value: "4.9" }
+    { label: "本月营收", value: "¥2,468" }
   ],
   poolOrders: [
     {
       id: "sp-1",
       customerName: "林女士",
       maskedName: "林*士",
-      area: "静安区",
+      area: "芜湖市",
+      address: "安徽师范大学花津校区 · 安徽省芜湖市弋江区九华南路189号",
+      latitude: 31.2876,
+      longitude: 118.3825,
+      serviceRadiusMeters: 900,
       schedule: "今天 19:30-20:30",
       income: 88,
       distanceKm: 1.6,
@@ -463,11 +446,15 @@ const workbench = {
       id: "sp-2",
       customerName: "赵先生",
       maskedName: "赵*生",
-      area: "徐汇区",
+      area: "兰州市",
+      address: "兰州大学第二医院 · 甘肃省兰州市城关区萃英门82号",
+      latitude: 36.0574,
+      longitude: 103.8343,
+      serviceRadiusMeters: 900,
       schedule: "明天 08:00-09:00",
       income: 98,
       distanceKm: 2.8,
-      requirement: "需要混药喂食，服务结束需回传视频。",
+      requirement: "需要分碗喂食，服务结束需回传视频。",
       customerOrderId: "o1005"
     }
   ],
@@ -477,6 +464,10 @@ const workbench = {
       customerName: "周女士",
       maskedName: "周*士",
       area: "浦东新区",
+      address: "浦东新区 · 芳甸路近杨高中路高层公寓",
+      latitude: 31.2248,
+      longitude: 121.5575,
+      serviceRadiusMeters: 800,
       schedule: "今天 17:00-18:00",
       income: 88,
       distanceKm: 0.9,
@@ -484,8 +475,45 @@ const workbench = {
       customerOrderId: "o1006"
     }
   ],
+  completedOrders: [
+    {
+      id: "sp-done-1",
+      customerName: "陆女士",
+      maskedName: "陆*士",
+      area: "徐汇区",
+      address: "徐汇区 · 宜山路近南丹路公寓",
+      latitude: 31.2056,
+      longitude: 121.4416,
+      serviceRadiusMeters: 800,
+      schedule: "04月18日 18:00-19:00",
+      income: 88,
+      distanceKm: 2.4,
+      requirement: "罐头分量需要按备注执行，喂后请补水并回传视频。",
+      customerOrderId: "o1003",
+      finishedAt: "2026-04-18 19:06",
+      statusText: "已结束"
+    },
+    {
+      id: "sp-done-2",
+      customerName: "顾先生",
+      maskedName: "顾*生",
+      area: "长宁区",
+      address: "长宁区 · 茅台路近娄山关路公寓",
+      latitude: 31.2114,
+      longitude: 121.4127,
+      serviceRadiusMeters: 800,
+      schedule: "04月16日 20:00-21:00",
+      income: 108,
+      distanceKm: 4.1,
+      requirement: "夜间上门，需完成换水、投喂和猫砂盆清理。",
+      customerOrderId: "o1004",
+      finishedAt: "2026-04-16 21:02",
+      statusText: "已结束"
+    }
+  ],
   month: {
     serviceCount: 28,
+    revenueText: "¥2,468",
     onTimeRate: "99.1%",
     praiseRate: "97%"
   }
@@ -500,3 +528,4 @@ module.exports = {
   user,
   workbench
 };
+

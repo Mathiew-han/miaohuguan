@@ -1,4 +1,4 @@
-<view class="price-card surface-card">
+<view class="price-card surface-card {{variant === 'embedded' ? 'surface-card-embedded price-card--embedded' : ''}} {{variant === 'flat' ? 'surface-card-flat price-card--flat' : ''}}">
   <view class="price-card__title">{{title}}</view>
   <view wx:for="{{items}}" wx:key="label" class="price-card__row">
     <view class="caption">{{item.label}}</view>

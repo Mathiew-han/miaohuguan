@@ -1,8 +1,6 @@
 {
   "navigationBarTitleText": "",
   "usingComponents": {
-    "section-heading": "/components/section-heading/index",
-    "role-entry-card": "/components/role-entry-card/index",
-    "empty-state-panel": "/components/empty-state-panel/index"
+    "section-heading": "/components/section-heading/index"
   }
 }

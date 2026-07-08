@@ -1,40 +1,75 @@
-<view class="home-page">
-  <view class="home-poster-wrap">
-    <image class="home-poster" src="{{homePosterSrc}}" mode="widthFix"></image>
+﻿<view class="home-page">
+  <view class="home-location-fixed touchable" style="top: {{navTop}}px; height: {{navHeight}}px;" hover-class="button-hover" bindtap="chooseLocation">
+    <view class="home-location__pin"></view>
+    <text class="home-location__text">{{currentLocation}}</text>
+    <view class="home-location__chevron"></view>
   </view>
 
-  <view class="home-content-shell">
+  <view class="home-poster-wrap" style="transform: translate3d(0, {{posterOffset}}rpx, 0) scale({{posterScale}}); opacity: {{posterOpacity}};">
+    <image wx:if="{{homePosterSrc}}" class="home-poster" src="{{homePosterSrc}}" mode="aspectFill"></image>
+    <view class="home-hero-ui" style="top: {{brandTop}}px;">
+      <view class="home-brand-lockup">
+        <view class="home-brand-lockup__copy">
+          <view class="home-brand-lockup__name">喵护官</view>
+          <view class="home-brand-lockup__tagline">专业喂养 · 贴心陪伴</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="home-content-shell" style="transform: translate3d(0, {{contentLift}}rpx, 0);">
     <view class="home-content-inner">
       <view class="section">
         <view class="home-entry-row">
-          <view class="home-entry-card" bindtap="goBooking">
+          <view class="home-entry-card touchable" hover-class="button-hover" bindtap="goBooking">
             <view class="home-entry-card__media">
-              <image class="home-entry-card__image" src="{{feedCatSrc}}" mode="aspectFit"></image>
+              <image wx:if="{{feedCatSrc}}" class="home-entry-card__image" src="{{feedCatSrc}}" mode="aspectFit"></image>
             </view>
-            <view class="home-entry-card__label">上门喂猫</view>
+            <view class="home-entry-card__label">上门传膳</view>
           </view>
-          <view class="home-entry-card" bindtap="goTraining">
+          <view class="home-entry-card touchable" hover-class="button-hover" bindtap="openSitterEntry">
             <view class="home-entry-card__media">
-              <image class="home-entry-card__image" src="{{trainingSrc}}" mode="aspectFit"></image>
+              <image wx:if="{{sitterDecorSrc}}" class="home-entry-card__image" src="{{sitterDecorSrc}}" mode="aspectFit"></image>
             </view>
-            <view class="home-entry-card__label">猫咪洗护</view>
+            <view class="home-entry-card__label">喵护官入口</view>
           </view>
         </view>
       </view>
 
-      <view class="section">
-        <feature-pill-scroller items="{{features}}" binditemtap="onFeatureTap"></feature-pill-scroller>
+      <view class="section home-feature-section">
+        <feature-pill-scroller items="{{features}}" primaryDecorSrc="{{peripheralsSrc}}" binditemtap="onFeatureTap"></feature-pill-scroller>
       </view>
 
       <view class="section">
-        <section-heading title="历史服务记录" subtitle="以真实履约能力建立信任"></section-heading>
+        <section-heading title="历史服务记录"></section-heading>
         <metric-ribbon metrics="{{metrics}}"></metric-ribbon>
       </view>
 
       <view class="section">
-        <section-heading title="热门宠托师" subtitle="优选高分宠托师推荐" actionText="查看详情" bindtapaction="openSitterList"></section-heading>
+        <section-heading title="热门喵护官" actionText="查看详情" bindtapaction="openSitterList"></section-heading>
         <sitter-featured-card sitter="{{featuredSitter}}" bindtapcard="openFeaturedSitter"></sitter-featured-card>
       </view>
     </view>
   </view>
+
+  <view wx:if="{{launchAdVisible}}" class="launch-ad" catchtouchmove="noop">
+    <view class="launch-ad__top-actions" style="top: {{launchAdTop}}px; height: {{launchAdHeight}}px;">
+      <view class="launch-ad__countdown">{{launchAdCountdown}}s 后结束</view>
+      <view class="launch-ad__skip" catchtap="skipLaunchAd">跳过</view>
+    </view>
+    <view class="launch-ad__card" bindtap="openLaunchAdTarget">
+      <view class="launch-ad__eyebrow">喵护官 · 个性化定制</view>
+      <view class="launch-ad__title">宠物专属定制</view>
+      <view class="launch-ad__desc">3D 打印宠物手办和 UV 打印纪念小物，按照片定制。</view>
+      <view class="launch-ad__visual">
+        <view class="launch-ad__halo"></view>
+        <image class="launch-ad__image" src="/assets/buttons/pet-custom-uv-transparent.png" mode="aspectFit"></image>
+      </view>
+      <view class="launch-ad__cta">查看定制</view>
+      <view class="launch-ad__progress">
+        <view class="launch-ad__progress-bar" style="width: {{launchAdProgress}}%;"></view>
+      </view>
+    </view>
+  </view>
 </view>
+

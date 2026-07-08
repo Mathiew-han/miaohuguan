@@ -1,0 +1,48 @@
+<view class="app-page sub-page profile-edit-page">
+  <sub-page-nav title="个人资料"></sub-page-nav>
+
+  <view class="page-hero profile-edit-hero">
+    <view class="page-hero__eyebrow">账号资料</view>
+    <view class="page-hero__title">修改昵称、手机号和头像</view>
+    <view class="page-hero__desc">页面中的信息会保存到账号资料，后端不可用时才使用本地兜底。</view>
+  </view>
+
+  <view class="profile-edit-card">
+    <view class="profile-edit-avatar">
+      <image wx:if="{{form.avatarUrl}}" class="profile-edit-avatar__image" src="{{form.avatarUrl}}" mode="aspectFill"></image>
+      <view wx:else class="profile-edit-avatar__placeholder">{{form.nickname ? form.nickname.slice(0, 1) : "喵"}}</view>
+    </view>
+    <view class="profile-edit-avatar__main">
+      <view class="profile-edit-avatar__title">头像</view>
+      <view class="profile-edit-avatar__desc">建议使用清晰的正面照片。</view>
+    </view>
+    <button class="profile-edit-avatar__button btn-outline" hover-class="none" bindtap="chooseAvatar">更换头像</button>
+  </view>
+
+  <view class="profile-edit-card">
+    <view class="profile-edit-field">
+      <view class="profile-edit-field__label">昵称</view>
+      <input class="profile-edit-field__input" value="{{form.nickname}}" data-field="nickname" bindinput="onInput" maxlength="12" />
+    </view>
+    <view class="profile-edit-field">
+      <view class="profile-edit-field__label">电话号码</view>
+      <input class="profile-edit-field__input" value="{{form.phone}}" data-field="phone" bindinput="onInput" type="number" maxlength="11" />
+    </view>
+    <view class="profile-edit-field">
+      <view class="profile-edit-field__label">个人介绍</view>
+      <textarea
+        class="profile-edit-field__textarea"
+        value="{{form.intro}}"
+        data-field="intro"
+        bindinput="onInput"
+        maxlength="36"
+        placeholder="例如：喜欢安静、希望提前沟通服务细节。"
+        placeholder-class="profile-edit-field__placeholder"
+      ></textarea>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="btn-primary profile-edit-save" hover-class="none" bindtap="saveProfile" loading="{{saving}}" disabled="{{saving}}">保存修改</button>
+  </view>
+</view>

@@ -2,7 +2,7 @@
 
 .order-header {
   padding: 28rpx;
-  color: #f9f7f2;
+  color: #fff;
 }
 
 .tone-success {
@@ -10,7 +10,7 @@
 }
 
 .tone-warning {
-  background: linear-gradient(145deg, #d18b39, #c6c2cf);
+  background: linear-gradient(145deg, #d18b39, #c6a7d4);
 }
 
 .tone-info {
@@ -23,8 +23,8 @@
 
 .order-header__pill {
   display: inline-flex;
-  background: rgba(249, 247, 242, 0.18);
-  color: #f9f7f2;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
 }
 
 .order-header__title {
@@ -37,5 +37,5 @@
   margin-top: 12rpx;
   font-size: 24rpx;
   line-height: 1.7;
-  color: rgba(249, 247, 242, 0.82);
+  color: rgba(255, 255, 255, 0.84);
 }

@@ -1,17 +1,49 @@
 const { getSession, getUserRole, setSession, setUserRole, setToken } = require("../../../services/session");
 const { authLogin } = require("../../../services/cloud-api");
+const { navigateToPage, switchTabPage } = require("../../../utils/navigation");
 
 Page({
   data: {
-    agreed: true
+    agreed: true,
+    navTop: 48,
+    navHeight: 32,
+    navTotalHeight: 80
+  },
+  onLoad() {
+    this.syncNavLayout();
   },
   onShow() {
     const session = getSession();
     if (session.loggedIn) {
-      wx.switchTab({
-        url: "/pages/home/index"
-      });
+      switchTabPage("/pages/profile/index");
     }
+  },
+  syncNavLayout() {
+    if (!wx.getMenuButtonBoundingClientRect) {
+      return;
+    }
+
+    try {
+      const menuButton = wx.getMenuButtonBoundingClientRect();
+      if (!menuButton || !menuButton.top || !menuButton.height) {
+        return;
+      }
+      this.setData({
+        navTop: menuButton.top,
+        navHeight: menuButton.height,
+        navTotalHeight: menuButton.bottom || menuButton.top + menuButton.height
+      });
+    } catch (error) {
+      // Keep fallback metrics.
+    }
+  },
+  goBack() {
+    const pages = getCurrentPages();
+    if (pages.length > 1) {
+      wx.navigateBack();
+      return;
+    }
+    switchTabPage("/pages/profile/index");
   },
   toggleAgreement() {
     this.setData({
@@ -22,12 +54,7 @@ Page({
     this.login("微信快捷登录");
   },
   onPhoneLogin() {
-    this.login("手机号登录");
-  },
-  goHome() {
-    wx.switchTab({
-      url: "/pages/home/index"
-    });
+    this.login("登录/注册");
   },
   async login(channel) {
     if (!this.data.agreed) {
@@ -38,40 +65,43 @@ Page({
       return;
     }
 
+    const app = getApp();
+    const role = getUserRole() || "customer";
+    let result;
     try {
-      await wx.login();
-      const app = getApp();
-      const role = getUserRole() || "customer";
-      const result = await authLogin(role);
-
-      const session = {
-        loggedIn: true,
-        role,
-        channel,
-        userId: result.profile && result.profile.userId,
-        userAvatarFileId: result.profile && (result.profile.avatarFileId || result.profile.avatarUrl),
-        sitterId: role.indexOf("sitter") === 0 ? "s1" : ""
-      };
-
-      setUserRole(role);
-      setToken(result.token || "");
-      setSession(session);
-      app.setLoggedIn(true);
-      app.setRole(role);
-      wx.switchTab({
-        url: "/pages/home/index"
-      });
+      result = await authLogin(role);
     } catch (error) {
       wx.showToast({
-        title: "登录失败，请稍后再试",
+        title: error.message || "登录失败，请检查后端服务",
+        icon: "none"
+      });
+      return;
+    }
+
+    const session = {
+      loggedIn: true,
+      role: (result.profile && result.profile.role) || role,
+      channel,
+      userId: result.profile && result.profile.userId,
+      userAvatarUrl: result.profile && result.profile.avatarUrl,
+      sitterId: (result.profile && result.profile.sitterId) || ""
+    };
+
+    setUserRole(session.role);
+    setToken(result.token || "");
+    setSession(session);
+    app.setLoggedIn(true);
+    app.setRole(session.role);
+    if (result.offline) {
+      wx.showToast({
+        title: "已离线登录，后端恢复后自动同步",
         icon: "none"
       });
     }
+    switchTabPage("/pages/profile/index");
   },
   openPolicy(event) {
     const title = event.currentTarget.dataset.title;
-    wx.navigateTo({
-      url: `/packages/common/placeholder/index?title=${encodeURIComponent(title)}&desc=${encodeURIComponent("演示版仅提供协议入口样式，正式内容后续由法务与运营配置。")}`
-    });
+    navigateToPage(`/packages/common/placeholder/index?title=${encodeURIComponent(title)}&desc=${encodeURIComponent("协议内容会在这里统一展示。")}`);
   }
 });

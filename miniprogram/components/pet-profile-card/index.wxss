@@ -6,6 +6,17 @@
   padding: 24rpx;
 }
 
+.pet-card--embedded,
+.pet-card--flat {
+  padding: 20rpx 0;
+  border-radius: 0;
+}
+
+.pet-card--embedded + .pet-card--embedded,
+.pet-card--flat + .pet-card--flat {
+  border-top: 1rpx solid rgba(184, 159, 201, 0.14);
+}
+
 .pet-card__main {
   flex: 1;
 }
@@ -20,16 +31,16 @@
 .pet-card__name {
   font-size: 32rpx;
   font-weight: 600;
-  color: #b89fc9;
+  color: var(--color-primary-strong);
 }
 
 .pet-card__action {
   font-size: 24rpx;
-  color: #b89fc9;
+  color: var(--color-primary-strong);
 }
 
 .pet-card__text {
   margin-top: 16rpx;
-  color: #c6c2cf;
+  color: var(--color-muted);
   line-height: 1.6;
 }

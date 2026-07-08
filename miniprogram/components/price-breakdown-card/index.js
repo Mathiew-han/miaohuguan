@@ -8,6 +8,10 @@ Component({
       type: Array,
       value: []
     },
-    totalText: String
+    totalText: String,
+    variant: {
+      type: String,
+      value: "standalone"
+    }
   }
 });

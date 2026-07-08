@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": ""
+  "navigationBarTitleText": "",
+  "usingComponents": {
+    "sub-page-nav": "/components/sub-page-nav/index"
+  }
 }

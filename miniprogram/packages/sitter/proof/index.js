@@ -1,16 +1,25 @@
 const { getSitterWorkbenchOrderDetail } = require("../../../services/view-models");
 const { ensureActiveSitterAccess } = require("../common/role-guard");
 const { completeOrderWithProof } = require("../../../services/order-store");
+const { getSitterOrderDetail, uploadProof: uploadBackendProof } = require("../../../services/orders-api");
+
+function formatDuration(seconds) {
+  const totalSeconds = Math.max(0, Math.round(Number(seconds || 0)));
+  const minutes = Math.floor(totalSeconds / 60);
+  const remainSeconds = String(totalSeconds % 60).padStart(2, "0");
+  return `${minutes}:${remainSeconds}`;
+}
 
 Page({
   data: {
     detail: null,
     accessDenied: false,
     videoTitle: "",
-    photos: [],
-    note: "18:03 到达，18:09 完成投喂，18:25 结束陪伴并清理猫砂。"
+    videoPath: "",
+    videoDuration: "",
+    diaryText: "到达后先确认猫咪状态，已完成投喂、换水和猫砂盆清理，服务视频同步记录本次照护过程。"
   },
-  onLoad(query) {
+  async onLoad(query) {
     if (!ensureActiveSitterAccess()) {
       this.setData({
         accessDenied: true
@@ -18,13 +27,20 @@ Page({
       return;
     }
 
+    let detail;
+    try {
+      detail = await getSitterOrderDetail(query.id);
+    } catch (error) {
+      detail = getSitterWorkbenchOrderDetail(query.id);
+    }
+
     this.setData({
-      detail: getSitterWorkbenchOrderDetail(query.id)
+      detail
     });
   },
   goOnboarding() {
     wx.redirectTo({
-      url: "/packages/sitter/onboarding/index"
+      url: "/pages/sitter-entry/index"
     });
   },
   chooseVideo() {
@@ -33,39 +49,34 @@ Page({
       maxDuration: 60,
       success: (res) => {
         this.setData({
-          videoTitle: res.tempFilePath.split("\\").pop().split("/").pop()
+          videoTitle: res.tempFilePath.split("\\").pop().split("/").pop(),
+          videoPath: res.tempFilePath,
+          videoDuration: formatDuration(res.duration)
         });
       },
       fail: () => {
-        this.setData({
-          videoTitle: "service-proof-demo.mp4"
-        });
-      }
-    });
-  },
-  choosePhotos() {
-    wx.chooseMedia({
-      count: 3,
-      mediaType: ["image"],
-      success: (res) => {
-        const photos = res.tempFiles.map((item, index) => item.tempFilePath.split("\\").pop().split("/").pop() || `image-${index + 1}.jpg`);
-        this.setData({
-          photos: photos.slice(0, 3)
-        });
-      },
-      fail: () => {
-        this.setData({
-          photos: ["feeding.jpg", "water.jpg"]
+        wx.showToast({
+          title: "未选择视频",
+          icon: "none"
         });
       }
     });
   },
   onInput(event) {
     this.setData({
-      note: event.detail.value
+      diaryText: event.detail.value
     });
   },
-  submitProof() {
+  async submitProof() {
+    const diaryText = String(this.data.diaryText || "").trim();
+    if (!diaryText) {
+      wx.showToast({
+        title: "请填写宠托日记文案",
+        icon: "none"
+      });
+      return;
+    }
+
     if (!this.data.videoTitle) {
       wx.showToast({
         title: "请先上传视频凭证",
@@ -76,13 +87,19 @@ Page({
 
     const proof = {
       videoTitle: this.data.videoTitle,
-      videoDuration: "00:45",
-      photos: this.data.photos,
-      note: this.data.note
+      videoPath: this.data.videoPath,
+      videoDuration: this.data.videoDuration || "",
+      photos: [],
+      diaryText,
+      note: diaryText
     };
 
     if (this.data.detail && this.data.detail.customerOrderId) {
-      completeOrderWithProof(this.data.detail.customerOrderId, proof);
+      try {
+        await uploadBackendProof(this.data.detail.customerOrderId, proof);
+      } catch (error) {
+        completeOrderWithProof(this.data.detail.customerOrderId, proof);
+      }
     }
 
     wx.showToast({

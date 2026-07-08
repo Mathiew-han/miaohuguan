@@ -1,13 +1,26 @@
-<view class="app-page">
-  <view>
-    <view class="page-headline">账号安全</view>
-    <view class="page-description">保留手机号换绑和注销入口，不再展示传统“修改密码”文案。</view>
+<view class="app-page sub-page settings-page">
+  <sub-page-nav title="账号安全"></sub-page-nav>
+
+  <view class="page-hero settings-hero">
+    <view class="page-hero__eyebrow">账号服务</view>
+    <view class="page-hero__title">安全与资料管理</view>
+    <view class="page-hero__desc">手机号、注销申请和登录设备都会集中在这里管理。</view>
   </view>
 
-  <view class="section list-column">
-    <view wx:for="{{items}}" wx:key="title" class="setting-card surface-card" bindtap="showTip">
-      <view class="setting-card__title">{{item.title}}</view>
-      <view class="setting-card__desc">{{item.desc}}</view>
+  <view class="section settings-list">
+    <view
+      wx:for="{{items}}"
+      wx:key="title"
+      class="setting-card touchable"
+      hover-class="button-hover"
+      data-key="{{item.key}}"
+      bindtap="handleSettingTap"
+    >
+      <view>
+        <view class="setting-card__title">{{item.title}}</view>
+        <view class="setting-card__desc">{{item.desc}}</view>
+      </view>
+      <view class="setting-card__arrow"></view>
     </view>
   </view>
 </view>

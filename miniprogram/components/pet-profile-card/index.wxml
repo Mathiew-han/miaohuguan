@@ -1,9 +1,9 @@
-<view class="pet-card surface-card">
+<view class="pet-card surface-card {{variant === 'embedded' ? 'surface-card-embedded pet-card--embedded' : ''}} {{variant === 'flat' ? 'surface-card-flat pet-card--flat' : ''}}">
   <view class="avatar-badge">{{pet.initials}}</view>
   <view class="pet-card__main">
     <view class="pet-card__title-row">
       <view class="pet-card__name">{{pet.name}}</view>
-      <view class="pet-card__action" bindtap="onTapAction">{{actionText}}</view>
+      <view wx:if="{{actionText}}" class="pet-card__action" bindtap="onTapAction">{{actionText}}</view>
     </view>
     <view class="meta-row">
       <view class="pill">{{pet.type}}</view>

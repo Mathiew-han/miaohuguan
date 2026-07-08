@@ -1,13 +1,19 @@
-<view class="app-page">
-  <view>
-    <view class="page-headline">常见问题</view>
-    <view class="page-description">把高频解释集中处理，减少用户在下单前的心理成本。</view>
+<view class="app-page sub-page faq-page">
+  <sub-page-nav title="常见问题"></sub-page-nav>
+
+  <view class="page-hero faq-hero">
+    <view class="page-hero__eyebrow">服务帮助</view>
+    <view class="page-hero__title">常见问题</view>
+    <view class="page-hero__desc">集中查看接单、凭证、服务入口相关说明。</view>
   </view>
 
   <view class="section list-column">
-    <view wx:for="{{items}}" wx:key="q" class="faq-card surface-card">
-      <view class="faq-card__q">{{item.q}}</view>
-      <view class="faq-card__a">{{item.a}}</view>
+    <view wx:for="{{items}}" wx:key="q" class="faq-card">
+      <view class="faq-card__index">Q{{index + 1}}</view>
+      <view class="faq-card__main">
+        <view class="faq-card__q">{{item.q}}</view>
+        <view class="faq-card__a">{{item.a}}</view>
+      </view>
     </view>
   </view>
 </view>

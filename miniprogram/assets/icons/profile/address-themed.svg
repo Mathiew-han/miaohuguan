@@ -1,0 +1,8 @@
+<!-- @license lucide-static v1.16.0 - ISC -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M32 58s18-14.2 18-31.5C50 16.6 42 9 32 9s-18 7.6-18 17.5C14 43.8 32 58 32 58Z" fill="#F9F7F2" stroke="#875FA0" stroke-width="2.8"/>
+  <path d="M21 29.2 32 20l11 9.2v13.2H21z" fill="#F2E4D8" stroke="#875FA0" stroke-width="2.6"/>
+  <path d="M27.5 42.4v-8.6h9v8.6" stroke="#B89FC9" stroke-width="3"/>
+  <path d="M24.5 30.5 32 24.2l7.5 6.3" stroke="#B89FC9" stroke-width="3"/>
+  <circle cx="32" cy="27" r="17" fill="#B89FC9" opacity="0.08"/>
+</svg>

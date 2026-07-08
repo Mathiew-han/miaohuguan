@@ -1,7 +1,6 @@
 {
   "navigationBarTitleText": "",
   "usingComponents": {
-    "order-status-header": "/components/order-status-header/index",
     "price-breakdown-card": "/components/price-breakdown-card/index",
     "proof-media-card": "/components/proof-media-card/index",
     "pet-profile-card": "/components/pet-profile-card/index"

@@ -319,22 +319,6 @@ async function adminDashboard() {
   });
 }
 
-async function mapStatic(event) {
-  const key = event.amapKey || "";
-  const longitude = Number(event.longitude || 121.4737);
-  const latitude = Number(event.latitude || 31.2304);
-  const zoom = Number(event.zoom || 15);
-  const size = event.size || "750*320";
-  const markerLabel = encodeURIComponent(event.markerLabel || "宠托师");
-  const location = `${longitude},${latitude}`;
-
-  const staticMapUrl = key
-    ? `https://restapi.amap.com/v3/staticmap?location=${location}&zoom=${zoom}&size=${size}&markers=mid,0xB89FC9,${markerLabel}:${location}&key=${key}`
-    : "";
-
-  return ok({ staticMapUrl, hasKey: Boolean(staticMapUrl) });
-}
-
 const handlers = {
   authLogin,
   getUserProfile,
@@ -346,7 +330,6 @@ const handlers = {
   acceptOrder,
   listPoolOrders,
   adminDashboard,
-  mapStatic,
   bindAvatar,
   getDefaultAvatars,
   ensureSeed

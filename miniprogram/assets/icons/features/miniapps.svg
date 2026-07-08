@@ -1,0 +1,9 @@
+<!-- @license lucide-static v1.16.0 - ISC -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="13" y="13" width="16" height="16" rx="5" fill="#F9F7F2" stroke="#875FA0" stroke-width="2.8"/>
+  <rect x="35" y="13" width="16" height="16" rx="5" fill="#F2E4D8" stroke="#875FA0" stroke-width="2.8"/>
+  <rect x="13" y="35" width="16" height="16" rx="5" fill="#F2E4D8" stroke="#875FA0" stroke-width="2.8"/>
+  <rect x="35" y="35" width="16" height="16" rx="5" fill="#F9F7F2" stroke="#875FA0" stroke-width="2.8"/>
+  <path d="M21 21h.1M43 21h.1M21 43h.1" stroke="#B89FC9" stroke-width="4"/>
+  <path d="M39 43h8M43 39v8" stroke="#B89FC9" stroke-width="3.2"/>
+</svg>

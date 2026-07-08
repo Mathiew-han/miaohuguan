@@ -1,5 +1,6 @@
 const { getUserRole } = require("../../../services/session");
 const { getWorkbenchViewModel } = require("../../../services/view-models");
+const { getSitterWorkbench } = require("../../../services/orders-api");
 
 Page({
   data: {
@@ -9,18 +10,19 @@ Page({
     servingOrders: [],
     month: {}
   },
-  onShow() {
+  async onShow() {
     const role = getUserRole();
     this.setData({
       role
     });
     if (role === "sitter_active") {
-      this.setData(getWorkbenchViewModel());
+      const data = await getSitterWorkbench().catch(() => getWorkbenchViewModel());
+      this.setData(data);
     }
   },
   openOnboarding() {
     wx.redirectTo({
-      url: "/packages/sitter/onboarding/index"
+      url: "/pages/sitter-entry/index"
     });
   },
   openPool() {

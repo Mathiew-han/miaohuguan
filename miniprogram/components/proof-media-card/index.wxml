@@ -1,13 +1,27 @@
-<view class="proof-card surface-card">
+<view class="proof-card surface-card {{variant === 'embedded' ? 'surface-card-embedded proof-card--embedded' : ''}} {{variant === 'flat' ? 'surface-card-flat proof-card--flat' : ''}}">
   <view wx:if="{{proof}}">
     <view class="proof-card__video">
-      <view class="proof-card__play">▶</view>
-      <view>
+      <video
+        wx:if="{{proof.videoPath}}"
+        class="proof-card__native-video"
+        src="{{proof.videoPath}}"
+        controls="{{true}}"
+        object-fit="cover"
+        show-center-play-btn="{{true}}"
+      ></video>
+      <view wx:else class="proof-card__video-placeholder">
+        <view class="proof-card__play">▶</view>
+        <view>
+          <view class="proof-card__title">{{proof.videoTitle}}</view>
+          <view wx:if="{{proof.videoDuration}}" class="caption">时长 {{proof.videoDuration}}</view>
+        </view>
+      </view>
+      <view wx:if="{{proof.videoPath}}" class="proof-card__video-meta">
         <view class="proof-card__title">{{proof.videoTitle}}</view>
-        <view class="caption">时长 {{proof.videoDuration}}</view>
+        <view wx:if="{{proof.videoDuration}}" class="caption">时长 {{proof.videoDuration}}</view>
       </view>
     </view>
-    <view class="proof-card__gallery">
+    <view wx:if="{{proof.photos && proof.photos.length}}" class="proof-card__gallery">
       <view wx:for="{{proof.photos}}" wx:key="*this" class="proof-card__photo">{{item}}</view>
     </view>
     <view class="proof-card__note">{{proof.note}}</view>

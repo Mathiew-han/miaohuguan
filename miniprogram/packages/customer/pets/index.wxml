@@ -1,27 +1,52 @@
-<view class="app-page">
-  <view>
-    <view class="page-headline">宠物档案</view>
-    <view class="page-description">用卡片而不是传统长表单展示宠物信息，降低浏览和编辑压力。</view>
+<view class="app-page sub-page pets-page">
+  <sub-page-nav title="宠物档案" compact="{{true}}"></sub-page-nav>
+
+  <view class="pets-summary">
+    <view>
+      <view class="pets-summary__eyebrow">我的宠物</view>
+      <view class="pets-summary__title">猫咪档案</view>
+    </view>
+    <view class="pets-summary__count">
+      <view class="pets-summary__count-value">{{pets.length}}</view>
+      <view class="pets-summary__count-label">已建档</view>
+    </view>
   </view>
 
-  <view wx:if="{{pets.length}}" class="section list-column">
-    <pet-profile-card
+  <view wx:if="{{pets.length}}" class="pets-list">
+    <view
       wx:for="{{pets}}"
       wx:key="id"
-      pet="{{item}}"
-      action-text="编辑"
-      bindtapaction="editPet"
-    ></pet-profile-card>
+      class="pet-record-card touchable"
+      hover-class="button-hover"
+      data-id="{{item.id}}"
+      bindtap="editPet"
+    >
+      <view class="pet-record-card__avatar">
+        <image class="pet-record-card__avatar-image" src="/assets/pets-service-image/1.png" mode="aspectFill"></image>
+      </view>
+      <view class="pet-record-card__main">
+        <view class="pet-record-card__head">
+          <view class="pet-record-card__name">{{item.name}}</view>
+        </view>
+        <view class="pet-record-card__meta">
+          <view class="pet-record-card__pill">{{item.type}}</view>
+          <view class="pet-record-card__text">{{item.age}}</view>
+          <view class="pet-record-card__text">{{item.gender}}</view>
+        </view>
+        <view class="pet-record-card__note">{{item.personality}}</view>
+      </view>
+      <view class="pet-record-card__chevron"></view>
+    </view>
   </view>
 
-  <empty-state-panel
-    wx:else
-    icon="宠"
-    title="还没有宠物档案"
-    description="添加宠物后，下单页可以直接选择，不需要重复填写基础信息。"
-  ></empty-state-panel>
+  <view wx:else class="section soft-empty-card">
+    <view class="pets-empty__title">还没有宠物档案</view>
+    <view class="pets-empty__desc">添加后，下单页可以直接选择，不需要重复填写。</view>
+  </view>
 
-  <view class="bottom-bar">
+  <view class="pets-actions">
     <button class="btn-primary pets-btn" hover-class="none" bindtap="addPet">新增宠物</button>
   </view>
+
+  <view class="pets-bottom-space"></view>
 </view>

@@ -1,21 +1,88 @@
-<view class="app-page">
-  <view>
-    <view class="page-headline">地址管理</view>
-    <view class="page-description">默认地址置顶，卡片内保留标签化结构，减少纯文本列表疲劳。</view>
+<view class="app-page sub-page address-page">
+  <sub-page-nav title="地址管理" compact="{{true}}"></sub-page-nav>
+
+  <view class="page-hero address-hero">
+    <view class="page-hero__eyebrow">常用地址</view>
+    <view class="page-hero__title">选择服务上门位置</view>
+    <view class="page-hero__desc">下单时会优先使用默认地址，也可以按服务场景切换。</view>
+    <view class="page-hero__metrics">
+      <view class="page-hero__metric">
+        <view class="page-hero__metric-value">{{addresses.length}}</view>
+        <view class="page-hero__metric-label">已保存</view>
+      </view>
+      <view class="page-hero__metric">
+        <view class="page-hero__metric-value">{{defaultAddressCount}}</view>
+        <view class="page-hero__metric-label">默认地址</view>
+      </view>
+      <view class="page-hero__metric">
+        <view class="page-hero__metric-value">可选</view>
+        <view class="page-hero__metric-label">服务位置</view>
+      </view>
+    </view>
   </view>
 
   <view class="section list-column">
-    <view wx:for="{{addresses}}" wx:key="id" class="address-card surface-card {{item.isDefault ? 'default' : ''}}">
+    <view wx:for="{{addresses}}" wx:key="id" class="address-card {{item.isDefault ? 'default' : ''}}">
       <view class="address-card__head">
         <view class="address-card__title">{{item.title}}</view>
-        <view wx:if="{{item.isDefault}}" class="pill">默认地址</view>
+        <view wx:if="{{item.isDefault}}" class="address-card__badge">默认</view>
       </view>
-      <view class="caption">{{item.contact}}</view>
+      <view class="address-card__contact">{{item.contact}}</view>
       <view class="address-card__detail">{{item.detail}}</view>
     </view>
   </view>
 
-  <view class="bottom-bar">
+  <view class="address-actions">
     <button class="btn-primary address-btn" hover-class="none" bindtap="addAddress">新增地址</button>
   </view>
+
+  <view wx:if="{{addressFormVisible}}" class="address-form-mask" catchtap="closeAddressForm"></view>
+  <view wx:if="{{addressFormVisible}}" class="address-form-sheet" catchtap="noop">
+    <view class="address-form-sheet__handle"></view>
+    <view class="address-form-sheet__head">
+      <view>
+        <view class="address-form-sheet__title">新增服务地址</view>
+        <view class="address-form-sheet__desc">补全门牌、联系人和电话，下单时会直接使用。</view>
+      </view>
+      <view class="address-form-sheet__close" bindtap="closeAddressForm"></view>
+    </view>
+
+    <view class="address-form">
+      <view class="address-form__field">
+        <view class="address-form__label">地址名称</view>
+        <input class="address-form__input" value="{{addressForm.title}}" data-field="title" placeholder="例如家里、公司附近" placeholder-class="address-form__placeholder" bindinput="onAddressFormInput" />
+      </view>
+
+      <view class="address-form__field">
+        <view class="address-form__label">服务位置</view>
+        <view class="address-form__input-row">
+          <input class="address-form__input address-form__input--inline" value="{{addressForm.baseAddress}}" data-field="baseAddress" placeholder="小区 / 街道 / 楼栋" placeholder-class="address-form__placeholder" bindinput="onAddressFormInput" />
+          <view class="address-form__map" bindtap="chooseLocationForForm">定位</view>
+        </view>
+      </view>
+
+      <view class="address-form__field">
+        <view class="address-form__label">门牌号</view>
+        <input class="address-form__input" value="{{addressForm.houseNumber}}" data-field="houseNumber" placeholder="例如 12 号 803" placeholder-class="address-form__placeholder" bindinput="onAddressFormInput" />
+      </view>
+
+      <view class="address-form__field-row">
+        <view class="address-form__field address-form__field--half">
+          <view class="address-form__label">联系人</view>
+          <input class="address-form__input" value="{{addressForm.contactName}}" data-field="contactName" placeholder="姓名" placeholder-class="address-form__placeholder" bindinput="onAddressFormInput" />
+        </view>
+        <view class="address-form__field address-form__field--half">
+          <view class="address-form__label">联系电话</view>
+          <input class="address-form__input" value="{{addressForm.phone}}" data-field="phone" type="number" maxlength="11" placeholder="手机号" placeholder-class="address-form__placeholder" bindinput="onAddressFormInput" />
+        </view>
+      </view>
+    </view>
+
+    <view class="address-form-sheet__actions">
+      <button class="address-form-sheet__cancel" hover-class="none" bindtap="closeAddressForm">取消</button>
+      <button class="address-form-sheet__save" hover-class="none" bindtap="saveAddress">保存地址</button>
+    </view>
+  </view>
+
+  <view class="address-bottom-space"></view>
 </view>

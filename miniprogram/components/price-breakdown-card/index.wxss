@@ -4,10 +4,16 @@
   padding: 28rpx;
 }
 
+.price-card--embedded,
+.price-card--flat {
+  padding: 0;
+  border-radius: 0;
+}
+
 .price-card__title {
   font-size: 32rpx;
   font-weight: 600;
-  color: #b89fc9;
+  color: var(--color-primary-strong);
   margin-bottom: 18rpx;
 }
 
@@ -16,11 +22,15 @@
   justify-content: space-between;
   align-items: center;
   padding: 14rpx 0;
-  color: #c6c2cf;
+  color: var(--color-muted);
+}
+
+.price-card__row + .price-card__row {
+  border-top: 1rpx solid rgba(184, 159, 201, 0.12);
 }
 
 .price-card__row--strong {
   font-size: 30rpx;
   font-weight: 600;
-  color: #b89fc9;
+  color: var(--color-primary-strong);
 }

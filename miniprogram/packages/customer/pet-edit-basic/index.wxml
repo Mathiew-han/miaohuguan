@@ -1,27 +1,82 @@
-<view class="app-page">
-  <view class="form-card surface-card">
-    <view class="page-headline">基础信息</view>
-    <view class="page-description">第一屏只保留高频字段，避免一次性压满表单。</view>
+<view class="pet-add-page">
+  <sub-page-nav title="添加宠物" compact="{{true}}"></sub-page-nav>
 
-    <view class="form-item">
-      <view class="form-label">宠物名字</view>
-      <input class="form-input" value="{{form.name}}" data-field="name" bindinput="onInput" />
+  <view class="pet-add-warning">* 每次请填写一只爱宠档案，多只爱宠请分开添加档案，喵护官上门后发现多只宠物有权拒绝服务并不予退还服务费。</view>
+
+  <view class="pet-add-cover">
+    <image class="pet-add-cover__image" src="/assets/profile/profile-hero-cat.jpg" mode="aspectFill"></image>
+    <button class="pet-add-avatar" hover-class="none" bindtap="chooseAvatar">
+      <view class="pet-add-avatar__camera">
+        <view class="pet-add-avatar__camera-body"></view>
+      </view>
+      <view class="pet-add-avatar__text">上传头像</view>
+    </button>
+  </view>
+
+  <view class="pet-add-form-card">
+    <view class="pet-add-row">
+      <view class="pet-add-label required">类型</view>
+      <view class="pet-add-options">
+        <view
+          wx:for="{{typeOptions}}"
+          wx:key="value"
+          class="pet-add-option {{form.petType === item.value ? 'active' : ''}}"
+          data-field="petType"
+          data-value="{{item.value}}"
+          bindtap="onOptionTap"
+        >
+          <view class="pet-add-radio"></view>
+          <view>{{item.label}}</view>
+        </view>
+      </view>
     </view>
-    <view class="form-item">
-      <view class="form-label">品种</view>
-      <input class="form-input" value="{{form.type}}" data-field="type" bindinput="onInput" />
+
+    <view class="pet-add-row">
+      <view class="pet-add-label required">名字</view>
+      <input class="pet-add-input" value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="请输入宠物名字" placeholder-class="pet-add-placeholder" />
     </view>
-    <view class="form-item">
-      <view class="form-label">年龄</view>
-      <input class="form-input" value="{{form.age}}" data-field="age" bindinput="onInput" />
+
+    <view class="pet-add-row touchable" hover-class="button-hover" bindtap="chooseBirthday">
+      <view class="pet-add-label required">生日</view>
+      <view class="pet-add-value {{form.birthday ? '' : 'placeholder'}}">{{form.birthday || '请选择宠物生日'}}</view>
+      <view class="pet-add-chevron"></view>
     </view>
-    <view class="form-item">
-      <view class="form-label">性别</view>
-      <input class="form-input" value="{{form.gender}}" data-field="gender" bindinput="onInput" />
+
+    <view class="pet-add-row">
+      <view class="pet-add-label required">性别</view>
+      <view class="pet-add-options">
+        <view
+          wx:for="{{genderOptions}}"
+          wx:key="value"
+          class="pet-add-option {{form.gender === item.value ? 'active' : ''}}"
+          data-field="gender"
+          data-value="{{item.value}}"
+          bindtap="onOptionTap"
+        >
+          <view class="pet-add-radio"></view>
+          <view>{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="pet-add-row">
+      <view class="pet-add-label required">体重</view>
+      <input class="pet-add-input pet-add-input--right" type="digit" value="{{form.weight}}" data-field="weight" bindinput="onInput" placeholder="请输入宠物体重 KG" placeholder-class="pet-add-placeholder" />
+    </view>
+
+    <view class="pet-add-row">
+      <view class="pet-add-label required">品种</view>
+      <input class="pet-add-input pet-add-input--right" value="{{form.breed}}" data-field="breed" bindinput="onInput" placeholder="请输入宠物品种" placeholder-class="pet-add-placeholder" />
+    </view>
+
+    <view class="pet-add-row touchable pet-add-row--last" hover-class="button-hover" bindtap="chooseTags">
+      <view class="pet-add-label">标签</view>
+      <view class="pet-add-value {{form.tag ? '' : 'placeholder'}}">{{form.tag || '请选择宠物标签'}}</view>
+      <view class="pet-add-chevron"></view>
     </view>
   </view>
 
-  <view class="bottom-bar">
-    <button class="btn-primary form-submit" hover-class="none" bindtap="goNext">下一步</button>
+  <view class="pet-add-bottom">
+    <button class="pet-add-save" hover-class="none" bindtap="savePet">保存</button>
   </view>
 </view>

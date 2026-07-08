@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cat-care-postgres
+    environment:
+      POSTGRES_USER: catcare
+      POSTGRES_PASSWORD: catcare
+      POSTGRES_DB: catcare
+    ports:
+      - "54329:5432"
+    volumes:
+      - cat-care-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catcare -d catcare"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  cat-care-postgres-data:

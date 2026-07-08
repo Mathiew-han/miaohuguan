@@ -1,6 +1,3 @@
 {
-  "navigationBarTitleText": "",
-  "usingComponents": {
-    "approval-status-panel": "/components/approval-status-panel/index"
-  }
+  "navigationBarTitleText": ""
 }

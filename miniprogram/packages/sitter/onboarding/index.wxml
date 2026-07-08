@@ -1,44 +1,93 @@
-<view class="app-page">
-  <view>
-    <view class="page-headline">宠托师入驻</view>
-    <view class="page-description">入口保持克制，不抢用户主流程，但一旦进入应快速感知审核状态与下一步动作。</view>
+<view class="app-page sub-page onboarding-page">
+  <view class="onboarding-nav">
+    <view class="onboarding-nav__back touchable" hover-class="button-hover" bindtap="navigateBack">
+      <view class="onboarding-nav__chevron"></view>
+    </view>
+    <view class="onboarding-nav__title">喵护官入驻</view>
+    <view class="onboarding-nav__spacer"></view>
   </view>
 
-  <view class="surface-card onboarding-avatar">
-    <view class="onboarding-avatar__title">宠托师头像</view>
-    <view class="onboarding-avatar__desc">支持上传真实头像，未上传时使用匿名默认头像。</view>
-    <view class="onboarding-avatar__body">
-      <image class="onboarding-avatar__image" src="{{sitterAvatarUrl}}" mode="aspectFill"></image>
-      <button class="btn-outline onboarding-avatar__button" hover-class="none" bindtap="uploadSitterAvatar">上传头像</button>
+  <view class="onboarding-hero">
+    <view class="onboarding-hero__copy">
+      <view class="onboarding-hero__eyebrow">喵护官招募</view>
+      <view class="onboarding-hero__title">把可靠照护变成稳定接单</view>
+      <view class="onboarding-hero__desc">上传头像并托管 99 元押金后即可开放订单池、接单和服务凭证。</view>
+    </view>
+    <view class="onboarding-hero__visual">
+      <view class="onboarding-hero__halo"></view>
+      <image wx:if="{{decorSrc}}" class="onboarding-hero__image" src="{{decorSrc}}" mode="aspectFit"></image>
     </view>
   </view>
 
-  <approval-status-panel
-    wx:if="{{role === 'sitter_active'}}"
-    status="approved"
-    title="审核已通过"
-    description="你已获得宠托师角色，可进入工作台查看订单池、服务中订单和本月数据。"
-    next-action-text="进入工作台"
-    bindtapaction="openWorkbench"
-  ></approval-status-panel>
-
-  <approval-status-panel
-    wx:elif="{{role === 'sitter_pending'}}"
-    status="pending"
-    title="资料审核中"
-    description="审核中账号只能查看进度页。演示版可直接切换到“已通过”状态预览后续工作台。"
-    next-action-text="切换为已通过预览"
-    bindtapaction="approveDemo"
-  ></approval-status-panel>
-
-  <view wx:else class="surface-card onboarding-card">
-    <view class="onboarding-card__title">提交入驻资料</view>
-    <view class="onboarding-card__desc">正式版本会接入实名认证、资质上传、服务范围与服务时段配置。这里先保留设计骨架和流程入口。</view>
-    <view class="tag-list">
-      <view class="tag">实名认证</view>
-      <view class="tag">服务半径</view>
-      <view class="tag">可预约时段</view>
+  <view class="onboarding-metrics">
+    <view wx:for="{{highlightMetrics}}" wx:key="label" class="onboarding-metric">
+      <view class="onboarding-metric__value">{{item.value}}</view>
+      <view class="onboarding-metric__label">{{item.label}}</view>
     </view>
-    <button class="btn-primary onboarding-card__button" hover-class="none" bindtap="submitDemo">提交入驻申请</button>
+  </view>
+
+  <view class="onboarding-notice">
+    <view class="onboarding-notice__head">
+      <view class="onboarding-notice__mark">须知</view>
+      <view class="onboarding-notice__title">入驻须知</view>
+    </view>
+    <view class="onboarding-notice__list">
+      <view class="onboarding-notice__item">需先上传头像，头像会作为喵护官资料展示给顾客。</view>
+      <view class="onboarding-notice__item">需托管 99 元履约押金；没有待执行订单时可在我的-押金中退回。</view>
+      <view class="onboarding-notice__item">只要存在待服务或服务中订单，押金暂不可退。</view>
+    </view>
+  </view>
+
+  <view class="onboarding-state {{roleToneClass}}">
+    <view class="onboarding-state__head">
+      <view class="onboarding-state__badge">{{roleLabel}}</view>
+      <view class="onboarding-state__line"></view>
+    </view>
+    <view class="onboarding-state__profile">
+      <view class="onboarding-profile__info">
+        <view class="onboarding-profile__name">喵护官资料卡</view>
+        <view class="onboarding-profile__meta">服务说明、可服务范围会展示给顾客</view>
+      </view>
+      <button class="onboarding-upload" hover-class="none" bindtap="uploadSitterAvatar">{{avatarUploadText}}</button>
+    </view>
+    <view class="onboarding-state__title">{{roleTitle}}</view>
+    <view class="onboarding-state__desc">{{roleDesc}}</view>
+    <button class="onboarding-state__button" hover-class="none" bindtap="onStateAction">{{roleActionText}}</button>
+  </view>
+
+  <view class="onboarding-service">
+    <view class="onboarding-section-head">
+      <view>
+        <view class="onboarding-section-head__title">可开放服务</view>
+        <view class="onboarding-section-head__desc">通过后可按能力逐步开放接单项目</view>
+      </view>
+    </view>
+    <view class="onboarding-service__tags">
+      <view wx:for="{{serviceTags}}" wx:key="*this" class="onboarding-service__tag">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="onboarding-steps">
+    <view class="onboarding-section-head">
+      <view>
+        <view class="onboarding-section-head__title">入驻资料流程</view>
+        <view class="onboarding-section-head__desc">头像与押金完成后开放接单</view>
+      </view>
+    </view>
+
+    <view class="onboarding-step-list">
+      <view wx:for="{{requirementSteps}}" wx:key="index" class="onboarding-step">
+        <view class="onboarding-step__index">{{item.index}}</view>
+        <view class="onboarding-step__main">
+          <view class="onboarding-step__title">{{item.title}}</view>
+          <view class="onboarding-step__desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="onboarding-tip">
+    <view class="onboarding-tip__title">押金退回规则</view>
+    <view class="onboarding-tip__desc">喵护官没有待执行订单时可以申请退回 99 元押金；订单处于待服务或服务中时，需要先完成服务并提交凭证。</view>
   </view>
 </view>

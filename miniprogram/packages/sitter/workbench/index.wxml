@@ -1,66 +1,66 @@
-<view class="app-page">
-  <view wx:if="{{role !== 'sitter_active'}}">
-    <approval-status-panel
-      status="pending"
-      title="当前暂未开放完整工作台"
-      description="只有审核通过的宠托师才可进入工作台。你可以先回到入驻页查看进度。"
-      next-action-text="查看入驻进度"
-      bindtapaction="openOnboarding"
-    ></approval-status-panel>
+<view class="app-page sub-page workbench-page">
+  <sub-page-nav title="工作台"></sub-page-nav>
+
+  <view wx:if="{{role !== 'sitter_active'}}" class="workbench-state">
+    <view class="workbench-state__badge">喵护官工作台</view>
+    <view class="workbench-state__title">当前暂未开放完整工作台</view>
+    <view class="workbench-state__desc">审核通过后即可查看订单池、服务执行和凭证上传。</view>
+    <button class="btn-primary workbench-state__button" hover-class="none" bindtap="openOnboarding">查看入驻进度</button>
   </view>
 
   <view wx:else>
-    <view>
-      <view class="page-headline">工作台</view>
-      <view class="page-description">把接单、服务执行、凭证上传三段路径压缩到最少层级，避免关键动作被埋深。</view>
-    </view>
-
-    <view class="section stats-grid">
-      <view wx:for="{{stats}}" wx:key="label" class="stats-grid__item surface-card">
-        <view class="stats-grid__value">{{item.value}}</view>
-        <view class="caption">{{item.label}}</view>
+    <view class="workbench-hero">
+      <view class="workbench-hero__eyebrow">喵护官工作台</view>
+      <view class="workbench-hero__title">今日服务概览</view>
+      <view class="workbench-hero__desc">接单、服务中和本月数据都集中在这里。</view>
+      <view class="workbench-hero__metrics">
+        <view wx:for="{{stats}}" wx:key="label" class="workbench-hero__metric">
+          <view class="workbench-hero__metric-value">{{item.value}}</view>
+          <view class="workbench-hero__metric-label">{{item.label}}</view>
+        </view>
       </view>
     </view>
 
-    <view class="section surface-card workbench-block">
-      <view class="section-title">
-        <view class="section-title-main">可接订单</view>
-        <view class="section-title-sub" bindtap="openPool">查看全部</view>
+    <view class="workbench-block">
+      <view class="workbench-block__head">
+        <view class="workbench-block__title">可接订单</view>
+        <view class="workbench-block__link" bindtap="openPool">查看全部</view>
       </view>
       <view class="list-column">
-        <view wx:for="{{poolOrders}}" wx:key="id" class="pool-card" data-id="{{item.id}}" bindtap="openPoolDetail">
+        <view wx:for="{{poolOrders}}" wx:key="id" class="pool-card touchable" hover-class="button-hover" data-id="{{item.id}}" bindtap="openPoolDetail">
           <view class="pool-card__head">
-            <view>{{item.maskedName}} · {{item.area}}</view>
-            <view class="pill">{{item.incomeText}}</view>
+            <view class="pool-card__title">{{item.maskedName}} · {{item.area}}</view>
+            <view class="pool-card__income">{{item.incomeText}}</view>
           </view>
-          <view class="pool-card__meta">{{item.schedule}} · {{item.distanceText}}</view>
+          <view class="pool-card__meta">{{item.schedule}} · {{item.distanceText}} · {{item.petCountText}}</view>
           <view class="pool-card__desc">{{item.requirement}}</view>
         </view>
       </view>
     </view>
 
-    <view class="section surface-card workbench-block">
-      <view class="section-title">
-        <view class="section-title-main">我的服务中</view>
+    <view class="workbench-block">
+      <view class="workbench-block__head">
+        <view class="workbench-block__title">我的服务中</view>
       </view>
       <view class="list-column">
-        <view wx:for="{{servingOrders}}" wx:key="id" class="pool-card" data-id="{{item.id}}" bindtap="openService">
+        <view wx:for="{{servingOrders}}" wx:key="id" class="pool-card touchable" hover-class="button-hover" data-id="{{item.id}}" bindtap="openService">
           <view class="pool-card__head">
-            <view>{{item.maskedName}} · {{item.area}}</view>
-            <view class="pill">{{item.incomeText}}</view>
+            <view class="pool-card__title">{{item.maskedName}} · {{item.area}}</view>
+            <view class="pool-card__income">{{item.incomeText}}</view>
           </view>
-          <view class="pool-card__meta">{{item.schedule}} · {{item.distanceText}}</view>
+          <view class="pool-card__meta">{{item.schedule}} · {{item.distanceText}} · {{item.petCountText}}</view>
           <view class="pool-card__desc">{{item.requirement}}</view>
         </view>
       </view>
     </view>
 
-    <view class="section month-card surface-card">
-      <view class="section-title-main">本月数据</view>
+    <view class="month-card">
+      <view class="workbench-block__title">本月数据</view>
       <view class="month-card__grid">
-        <view><view class="month-card__value">{{month.serviceCount}}</view><view class="caption">服务次数</view></view>
-        <view><view class="month-card__value">{{month.onTimeRate}}</view><view class="caption">准时率</view></view>
-        <view><view class="month-card__value">{{month.praiseRate}}</view><view class="caption">好评率</view></view>
+        <view><view class="month-card__value">{{month.serviceCount}}</view><view class="month-card__label">服务次数</view></view>
+        <view><view class="month-card__value">{{month.revenueText}}</view><view class="month-card__label">本月营收</view></view>
+        <view><view class="month-card__value">{{month.onTimeRate}}</view><view class="month-card__label">准时率</view></view>
+        <view><view class="month-card__value">{{month.praiseRate}}</view><view class="month-card__label">好评率</view></view>
       </view>
     </view>
   </view>

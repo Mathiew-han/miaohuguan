@@ -1,4 +1,4 @@
-<view class="metric-ribbon">
+<view class="metric-ribbon {{variant === 'embedded' ? 'metric-ribbon--embedded' : ''}} {{variant === 'flat' ? 'metric-ribbon--flat' : ''}}">
   <view wx:for="{{metrics}}" wx:key="label" class="metric-ribbon__item">
     <image class="metric-ribbon__blob" src="/assets/icons/metrics/blob-shape.svg" mode="aspectFill"></image>
     <view class="metric-ribbon__content">

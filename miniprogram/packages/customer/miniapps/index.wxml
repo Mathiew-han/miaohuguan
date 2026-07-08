@@ -1,0 +1,47 @@
+<view class="app-page sub-page miniapps-page">
+  <sub-page-nav title="喵护善后"></sub-page-nav>
+
+  <view class="miniapps-hero">
+    <view class="pill pill-dark">{{hero.eyebrow}}</view>
+    <view class="miniapps-hero__title">{{hero.title}}</view>
+    <view class="miniapps-hero__desc">{{hero.description}}</view>
+  </view>
+
+  <view class="section">
+    <section-heading title="善后服务" subtitle="宠物殡葬与纪念留存"></section-heading>
+    <view class="miniapp-list">
+      <view
+        wx:for="{{apps}}"
+        wx:key="id"
+        class="miniapp-card touchable"
+        hover-class="button-hover"
+        data-id="{{item.id}}"
+        bindtap="onAppTap"
+      >
+        <view class="miniapp-card__icon miniapp-card__icon--{{item.tone}}">{{item.initial}}</view>
+        <view class="miniapp-card__main">
+          <view class="miniapp-card__title">{{item.title}}</view>
+          <view class="miniapp-card__desc">{{item.description}}</view>
+          <view class="tag-list miniapp-card__tags">
+            <view wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</view>
+          </view>
+        </view>
+        <view class="miniapp-card__action">{{item.actionText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <section-heading title="服务范围" subtitle="接送、告别、火化和纪念"></section-heading>
+    <view class="partner-grid">
+      <view wx:for="{{partners}}" wx:key="label" class="partner-card">
+        <view class="partner-card__label">{{item.label}}</view>
+        <view class="partner-card__value">{{item.value}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="btn-primary miniapps-contact" hover-class="button-hover" bindtap="onPartnerTap">联系喵护善后</button>
+  </view>
+</view>
