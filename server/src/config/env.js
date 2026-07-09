@@ -18,7 +18,9 @@ const env = {
   cosSecretKey: process.env.COS_SECRET_KEY || "",
   cosBucket: process.env.COS_BUCKET || "",
   cosRegion: process.env.COS_REGION || "",
-  cosPublicBaseUrl: process.env.COS_PUBLIC_BASE_URL || ""
+  cosPublicBaseUrl: process.env.COS_PUBLIC_BASE_URL || "",
+  uploadDir: process.env.UPLOAD_DIR || "uploads",
+  uploadPublicBaseUrl: process.env.UPLOAD_PUBLIC_BASE_URL || ""
 };
 
 module.exports = env;

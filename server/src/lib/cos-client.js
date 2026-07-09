@@ -3,13 +3,20 @@ const env = require("../config/env");
 
 let cosClient = null;
 
+function isConfiguredValue(value) {
+  const text = String(value || "").trim();
+  return Boolean(text) &&
+    !text.startsWith("replace-") &&
+    !text.includes("example.com");
+}
+
 function hasCosConfig() {
   return Boolean(
-    env.cosSecretId &&
-      env.cosSecretKey &&
-      env.cosBucket &&
-      env.cosRegion &&
-      env.cosPublicBaseUrl
+    isConfiguredValue(env.cosSecretId) &&
+      isConfiguredValue(env.cosSecretKey) &&
+      isConfiguredValue(env.cosBucket) &&
+      isConfiguredValue(env.cosRegion) &&
+      isConfiguredValue(env.cosPublicBaseUrl)
   );
 }
 

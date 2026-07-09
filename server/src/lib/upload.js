@@ -19,6 +19,7 @@ function parseMultipart(req, { maxFileSize = 2 * 1024 * 1024 } = {}) {
     const fields = {};
     let file = null;
     let hasFile = false;
+    let failed = false;
 
     busboy.on("field", (name, value) => {
       fields[name] = value;
@@ -35,6 +36,7 @@ function parseMultipart(req, { maxFileSize = 2 * 1024 * 1024 } = {}) {
       });
 
       stream.on("limit", () => {
+        failed = true;
         reject(new Error("Uploaded file exceeds size limit"));
       });
 
@@ -53,6 +55,10 @@ function parseMultipart(req, { maxFileSize = 2 * 1024 * 1024 } = {}) {
     busboy.on("error", reject);
 
     busboy.on("finish", () => {
+      if (failed) {
+        return;
+      }
+
       if (!hasFile || !file) {
         reject(new Error("No file uploaded"));
         return;

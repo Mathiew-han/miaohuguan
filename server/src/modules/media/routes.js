@@ -4,6 +4,7 @@ const express = require("express");
 const { z } = require("zod");
 const { auth } = require("../../middlewares/auth");
 const { uploadBuffer, hasCosConfig } = require("../../lib/cos-client");
+const { saveUploadBuffer } = require("../../lib/local-storage");
 const { parseMultipart } = require("../../lib/upload");
 const {
   getAvatarDefaults,
@@ -93,10 +94,6 @@ router.put("/avatar-defaults", auth(["sitter_active"]), async (req, res, next) =
 
 router.post("/avatar/upload", auth(), async (req, res, next) => {
   try {
-    if (!hasCosConfig()) {
-      return res.status(503).json({ message: "头像存储未配置 COS/CDN" });
-    }
-
     const { fields, file } = await parseMultipart(req, { maxFileSize: 2 * 1024 * 1024 });
     const targetType = String(fields.targetType || "").trim();
     const targetId = String(fields.targetId || "").trim();
@@ -116,11 +113,17 @@ router.post("/avatar/upload", auth(), async (req, res, next) => {
     }
 
     const key = buildAvatarKey(targetType, targetId, ext);
-    const uploaded = await uploadBuffer({
-      key,
-      body: file.buffer,
-      contentType: file.mimeType || "application/octet-stream"
-    });
+    const uploaded = hasCosConfig()
+      ? await uploadBuffer({
+          key,
+          body: file.buffer,
+          contentType: file.mimeType || "application/octet-stream"
+        })
+      : await saveUploadBuffer({
+          key,
+          body: file.buffer,
+          contentType: file.mimeType || "application/octet-stream"
+        });
 
     const profile =
       targetType === "user"

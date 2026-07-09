@@ -11,6 +11,7 @@
     "verify:profile-sitter:mem": "node src/scripts/verify-profile-sitter-mem.js",
     "verify:miniprogram-api:mem": "node src/scripts/verify-miniprogram-api-mem.js",
     "verify:business-api:mem": "node src/scripts/verify-business-api-mem.js",
+    "verify:avatar-upload-local:mem": "node src/scripts/verify-avatar-upload-local-mem.js",
     "dev": "nodemon src/index.js",
     "start": "node src/index.js"
   },

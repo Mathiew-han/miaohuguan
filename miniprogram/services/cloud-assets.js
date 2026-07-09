@@ -1,13 +1,13 @@
 const CLOUD_FILE_PREFIX = "cloud://cloudbase-d1gcq7iphefe233ca.636c-cloudbase-d1gcq7iphefe233ca-1435850696/assets";
 
 const CLOUD_ASSET_FILE_IDS = {
-  homePoster: fileId("posters/home-poster.png"),
+  homePoster: fileId("posters/home-poster.jpg"),
   feedCat: fileId("buttons/feed-cat.png"),
   petPeripherals: fileId("buttons/pet-peripherals.png"),
   catCarrier: fileId("buttons/cat-carrier.png"),
   sitterDecor: fileId("decor/sitter-onboarding-cat.png"),
   communityPerchCat: fileId("decor/community-perch-cat.png"),
-  profileHeroCat: fileId("profile/profile-hero-cat.png"),
+  profileHeroCat: fileId("profile/profile-hero-cat.jpg"),
   sitterDefaultAvatar: fileId("avatars/sitter-default.png")
 };
 
